@@ -557,7 +557,7 @@ async function getLandmarker(){
   $('status').textContent='자세 인식 모델을 불러오는 중입니다. 처음 한 번만 몇 초 걸립니다.';
   const base=new URL('.',location.href).href;
   const v=await import(base+'vision_bundle.mjs');
-  const files=await v.FilesetResolver.forVisionTasks(base+'wasm');
+  const files=await v.FilesetResolver.forVisionTasks(base.replace(/\/$/,''));
   const model=new Uint8Array(await (await fetch(base+'pose_model.wasm')).arrayBuffer());
   const opts=d=>({baseOptions:{modelAssetBuffer:model,delegate:d},runningMode:'VIDEO',numPoses:1});
   try{landmarker=await v.PoseLandmarker.createFromOptions(files,opts('GPU'))}
