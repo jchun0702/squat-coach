@@ -242,7 +242,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   </div>
 </div>
 
-<video id="vid" playsinline muted style="display:none"></video>
+<video id="vid" playsinline webkit-playsinline muted preload="auto" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1"></video>
 
 <script>
 {
@@ -565,25 +565,43 @@ async function getLandmarker(){
   const opts=d=>({baseOptions:{modelAssetBuffer:model,delegate:d},runningMode:'VIDEO',numPoses:1});
   try{landmarker=await v.PoseLandmarker.createFromOptions(files,opts('GPU'))}
   catch(e){landmarker=await v.PoseLandmarker.createFromOptions(files,opts('CPU'))}
+  lmMake=()=>v.PoseLandmarker.createFromOptions(files,opts('CPU'));
   return landmarker;
 }
+let lmMake=null;
 const toLm=p=>p?Object.fromEntries(Object.entries(IDX).map(([k,i])=>[k,{x:p[i].x,y:p[i].y,v:p[i].visibility??1}])):null;
-const seek=t=>new Promise(r=>{const done=()=>{vid.removeEventListener('seeked',done);r()};vid.addEventListener('seeked',done);vid.currentTime=t});
+// Seek and wait until the frame is really decoded. Phones sometimes never fire 'seeked' (same time, or a slow decoder), so cap the wait.
+const seek=t=>new Promise(r=>{
+  let fin=false;const done=()=>{if(fin)return;fin=true;vid.removeEventListener('seeked',done);clearTimeout(to);r()};
+  const to=setTimeout(done,2500);vid.addEventListener('seeked',done);
+  if(Math.abs(vid.currentTime-t)<1e-3&&vid.readyState>=2){done();return}
+  vid.currentTime=t});
+const fcv=document.createElement('canvas'),fcx=fcv.getContext('2d',{willReadFrequently:true});
+// Copy the frame into a small canvas: works the same on iOS Safari and Android Chrome, and is much faster than a 4K frame.
+function grab(){const w=vid.videoWidth,h=vid.videoHeight,k=Math.min(1,640/Math.max(w,h));
+  fcv.width=Math.round(w*k);fcv.height=Math.round(h*k);fcx.drawImage(vid,0,0,fcv.width,fcv.height);return fcv}
+// iOS decodes nothing until a video has played once inside a tap, so play and pause right away while the tap still counts.
+function unlockVideo(){try{const p=vid.play();if(p&&p.then)p.then(()=>vid.pause()).catch(()=>{})}catch(e){}}
 async function loadVideo(file){
   if(!file)return;
   if(stream)stopLive(true);
   S.playing=false;
   try{
-    vid.srcObject=null;vid.src=URL.createObjectURL(file);
-    await new Promise((r,j)=>{vid.onloadedmetadata=r;vid.onerror=()=>j(new Error('영상을 열 수 없습니다'))});
-    const lm=await getLandmarker();
-    const dur=Math.min(vid.duration||0,90),step=1/15,F=[];
+    $('status').textContent='영상을 여는 중입니다.';$('bar').style.width='0%';
+    vid.srcObject=null;
+    const ready=new Promise((r,j)=>{vid.onloadeddata=r;vid.onerror=()=>j(new Error('이 폰에서 열 수 없는 영상 형식입니다. 폰 기본 카메라로 다시 찍어 보세요'));setTimeout(()=>j(new Error('영상을 여는 데 너무 오래 걸립니다. 더 짧은 영상으로 해 보세요')),20000)});
+    vid.src=URL.createObjectURL(file);vid.load();unlockVideo();
+    await ready;vid.pause();
+    let lm=await getLandmarker();
+    const D0=vid.duration&&isFinite(vid.duration)?vid.duration:0;if(!D0)throw new Error('영상 길이를 읽지 못했습니다');
+    const dur=Math.min(D0,90),step=dur>30?1/10:1/15,F=[];
     S={...S,src:'video',frames:[],reps:[],dur,aspect:vid.videoWidth/vid.videoHeight,t:0};
     $('tag').textContent='내 영상';
     let ts=1;
     for(let t=0;t<dur;t+=step){
       await seek(t);
-      const res=lm.detectForVideo(vid,ts+=Math.round(step*1000));
+      let res;const img=grab();ts+=Math.round(step*1000);
+      try{res=lm.detectForVideo(img,ts)}catch(e){if(!lmMake)throw e;landmarker=lm=await lmMake();lmMake=null;res=lm.detectForVideo(img,ts+=1)}
       F.push({t,lm:toLm(res.landmarks&&res.landmarks[0])});
       $('bar').style.width=(t/dur*100)+'%';$('status').textContent=`분석 중 ${Math.round(t/dur*100)}%`;
       if(F.length%6===0){S.frames=F;S.t=t;draw()}
@@ -602,7 +620,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='0.5';
+const APP_VER='0.6';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let anonId=store.get('anonId');if(!anonId){anonId='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);store.set('anonId',anonId)}
 let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',sid=null,sendTimer=null;
@@ -688,8 +706,8 @@ function setExercise(k){
 }
 $('exs').innerHTML=Object.entries(EX).map(([k,e])=>`<button class="ex" type="button" data-k="${k}" aria-pressed="false">${e.name}</button>`).join('');
 $('exs').querySelectorAll('.ex').forEach(b=>b.onclick=()=>setExercise(b.dataset.k));
-$('pick').onchange=e=>loadVideo(e.target.files[0]);
-$('rec').onchange=e=>loadVideo(e.target.files[0]);
+$('pick').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
+$('rec').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
 $('demoBtn').onclick=makeDemo;
 $('liveBtn').onclick=()=>stream?stopLive():startLive();
 $('flip').onclick=()=>{facing=facing==='environment'?'user':'environment';startLive()};
