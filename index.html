@@ -48,6 +48,15 @@ h2{font-size:clamp(22px,3vw,28px);margin:0 0 12px}
 .tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 10px;border-radius:6px}
 .prog{position:absolute;inset:auto 0 0 0;height:6px;background:rgba(255,255,255,.12)}
 .prog i{display:block;height:100%;width:0;background:#ff4d55}
+.ovl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(10,10,10,.62);color:#fff;text-align:center;z-index:3}
+.ovl[hidden]{display:none}
+.ovl .step{font-size:14px;opacity:.8}.ovl .msg{font-size:20px;font-weight:700;line-height:1.35}
+.ovl .big{width:min(320px,80%);height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.ovl .big i{display:block;height:100%;width:0;background:#ff4d55;transition:width .2s}
+.ovl .btn{border-color:#fff;color:#fff}
+.btn,.ex{-webkit-tap-highlight-color:rgba(209,36,44,.25);touch-action:manipulation;transition:transform .08s,background-color .08s}
+.btn:active,.ex:active,.btn.pressed{transform:scale(.96);background-color:color-mix(in srgb,var(--ink) 12%,transparent)}
+.ctop{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--mute)}.ctop input{width:20px;height:20px;flex:0 0 auto}.ctop a{color:inherit}
 .ctrl{position:absolute;right:10px;bottom:14px;left:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .ctrl button{min-height:40px;min-width:44px;border:0;border-radius:8px;background:rgba(255,255,255,.92);color:#111;font:500 14px "IBM Plex Sans KR",sans-serif;padding:0 12px;cursor:pointer}
 .side{display:grid;gap:12px;align-content:start}
@@ -133,6 +142,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
       <button class="btn" id="shareBtn" type="button">친구에게 보내기</button>
     </div>
   </div>
+  <label class="ctop" id="ctop" hidden><input type="checkbox" id="cTop"><span>익명 숫자 기록 보내기 (영상은 안 보냄, 만 14세 이상) <a href="#dataSec">자세히</a></span></label>
   <div class="exs" id="exs" role="group" aria-label="운동 선택"></div>
   <p class="camhint" id="camhint"></p>
 </section>
@@ -173,6 +183,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
       <span class="tag" id="tag">예시 (가상 인물)</span>
       <div class="ctrl"><button id="play" type="button">일시정지</button><button id="speed" type="button">1x</button><button id="flip" type="button" hidden>카메라 전환</button><button id="voice" type="button">음성 켬</button></div>
       <div class="prog"><i id="bar"></i></div>
+      <div class="ovl" id="ovl" hidden aria-live="polite"><div class="step" id="ovStep"></div><div class="msg" id="ovMsg"></div><div class="big" id="ovBigW"><i id="ovBig"></i></div><button class="btn" id="ovBtn" type="button" hidden>결과 보기</button></div>
     </div>
     <div class="side">
       <div class="count"><span class="num" id="cnt">0</span><span id="cntOf">회</span></div>
@@ -237,7 +248,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
     <h3 id="cTitle">앱을 더 정확하게 만드는 데 도와주시겠어요?</h3>
     <p>동의하시면 분석이 끝날 때마다 <b>영상이 아닌 숫자 요약</b>만 익명으로 보내집니다. 운동 종류, 반복 횟수, 반복마다 잰 관절 각도와 속도, 앱이 알려 준 고칠 점입니다. 이름, 얼굴, 영상, 키나 cm 길이는 보내지 않습니다.</p>
     <label class="chk"><input type="checkbox" id="cBody"> 체형 비율도 함께 보내기 (예: 넙다리 대 몸통 1.04, 선택)</label>
-    <p class="small">만 14세 미만은 동의할 수 없습니다. 언제든 화면 맨 아래 "익명 기록 설정"에서 바꿀 수 있습니다. 자세한 내용은 아래 개인정보 처리 안내를 봐 주세요.</p>
+    <p class="small">만 14세 미만은 동의할 수 없습니다. 한 번만 묻고, 화면 위 체크칸이나 맨 아래 "익명 기록 설정"에서 언제든 바꿀 수 있습니다. 자세한 내용은 아래 개인정보 처리 안내를 봐 주세요.</p>
     <div class="btns"><button class="btn pri" id="cYes" type="button">동의하고 보내기</button><button class="btn" id="cNo" type="button">보내지 않기</button></div>
   </div>
 </div>
@@ -248,6 +259,14 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 {
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),vid=$('vid');
+// Big overlay on the stage so phone users always see what is happening.
+function ov(step,msg,pct,btn){const o=$('ovl');o.hidden=false;$('ovStep').textContent=step||'';$('ovMsg').textContent=msg||'';
+  $('ovBigW').hidden=pct==null;if(pct!=null)$('ovBig').style.width=Math.max(2,pct)+'%';$('ovBtn').hidden=!btn}
+function ovHide(){$('ovl').hidden=true}
+function toStage(){const st=$('stage'),r=st.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)st.scrollIntoView({behavior:'smooth',block:'center'})}
+window.addEventListener('error',e=>{try{$('status').textContent='오류: '+e.message;ov('문제가 생겼습니다','오류: '+e.message+'. 이 화면을 캡처해 보내 주세요.',null,false)}catch(_){}});
+window.addEventListener('unhandledrejection',e=>{try{$('status').textContent='오류: '+(e.reason&&e.reason.message||e.reason)}catch(_){}});
+document.addEventListener('touchstart',()=>{},{passive:true});
 const IDX={nose:0,lsh:11,rsh:12,lel:13,rel:14,lwr:15,rwr:16,lhip:23,rhip:24,lkn:25,rkn:26,lan:27,ran:28,lhe:29,rhe:30,lft:31,rft:32};
 const BONES=[['sh','el'],['el','wr'],['sh','hip'],['hip','kn'],['kn','an'],['an','he'],['he','ft'],['an','ft']];
 let S={src:'demo',frames:[],reps:[],view:'side',dur:0,aspect:4/5,t:0,playing:true,rate:1,side:'l',face:1};
@@ -588,10 +607,12 @@ async function loadVideo(file){
   S.playing=false;
   try{
     $('status').textContent='영상을 여는 중입니다.';$('bar').style.width='0%';
+    ov('1/3 단계','영상을 여는 중입니다',3);toStage();
     vid.srcObject=null;
     const ready=new Promise((r,j)=>{vid.onloadeddata=r;vid.onerror=()=>j(new Error('이 폰에서 열 수 없는 영상 형식입니다. 폰 기본 카메라로 다시 찍어 보세요'));setTimeout(()=>j(new Error('영상을 여는 데 너무 오래 걸립니다. 더 짧은 영상으로 해 보세요')),20000)});
     vid.src=URL.createObjectURL(file);vid.load();unlockVideo();
     await ready;vid.pause();
+    draw();ov('2/3 단계',landmarker?'자세 인식 준비 완료':'자세 인식 엔진을 준비하는 중입니다. 처음 한 번만 10초쯤 걸려요',8);
     let lm=await getLandmarker();
     const D0=vid.duration&&isFinite(vid.duration)?vid.duration:0;if(!D0)throw new Error('영상 길이를 읽지 못했습니다');
     const dur=Math.min(D0,90),step=dur>30?1/10:1/15,F=[];
@@ -603,7 +624,7 @@ async function loadVideo(file){
       let res;const img=grab();ts+=Math.round(step*1000);
       try{res=lm.detectForVideo(img,ts)}catch(e){if(!lmMake)throw e;landmarker=lm=await lmMake();lmMake=null;res=lm.detectForVideo(img,ts+=1)}
       F.push({t,lm:toLm(res.landmarks&&res.landmarks[0])});
-      $('bar').style.width=(t/dur*100)+'%';$('status').textContent=`분석 중 ${Math.round(t/dur*100)}%`;
+      $('bar').style.width=(t/dur*100)+'%';$('status').textContent=`분석 중 ${Math.round(t/dur*100)}%`;ov('3/3 단계',`영상을 분석하는 중입니다 ${Math.round(t/dur*100)}%`,10+t/dur*90);
       if(F.length%6===0){S.frames=F;S.t=t;draw()}
     }
     S.frames=F;analyse();
@@ -611,8 +632,11 @@ async function loadVideo(file){
     $('status').textContent=found<F.length*.5?'사람을 잘 찾지 못한 구간이 많습니다. 몸 전체가 보이게 다시 찍어 보세요.':`${EX[EXK].name}로 분석했습니다.${EX[EXK].views?(S.view==='side'?' 옆모습 영상으로 판단했습니다.':' 정면 영상으로 판단했습니다.'):''} 운동을 바꾸면 같은 영상을 다시 분석합니다.`;
     S.t=0;vid.currentTime=0;S.playing=true;vid.playbackRate=S.rate;vid.play().catch(()=>{});
     renderAll();afterAnalysis();
+    if(found<F.length*.5)ov('분석 끝','사람을 잘 찾지 못했습니다. 머리부터 발끝까지 보이게 다시 찍어 보세요',null,false),setTimeout(ovHide,5000);
+    else{ov('분석 끝',S.reps.length?`${S.reps.length}회를 찾았습니다`:'반복을 찾지 못했습니다. 동작 전체가 보이게 찍어 주세요',100,!!S.reps.length);setTimeout(ovHide,4000)}
   }catch(e){
     $('status').textContent='분석하지 못했습니다: '+(e&&e.message?e.message:'알 수 없는 오류')+'. 예시는 계속 볼 수 있습니다.';
+    ov('분석하지 못했습니다',(e&&e.message?e.message:'알 수 없는 오류'),null,false);setTimeout(ovHide,6000);
     makeDemo();
   }
 }
@@ -627,9 +651,11 @@ let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',sid=null,
 function showConsent(){if(!DATA_URL||embedded)return;$('cBody').checked=bodyOk;$('consent').hidden=false}
 function renderData(){if(!DATA_URL||embedded)return;$('dataSec').hidden=false;
   $('dataState').textContent=(consent==='yes'?'익명 기록을 보내고 있습니다'+(bodyOk?' (체형 비율 포함).':' (체형 비율 제외).'):'익명 기록을 보내지 않습니다.')+' 익명 기기 번호: '+anonId}
-$('cYes').onclick=()=>{consent='yes';bodyOk=$('cBody').checked;store.set('consent','yes');store.set('consentBody',bodyOk?'1':'0');$('consent').hidden=true;renderData();queueSend()};
-$('cNo').onclick=()=>{consent='no';store.set('consent','no');$('consent').hidden=true;renderData()};
+$('cYes').onclick=()=>{consent='yes';bodyOk=$('cBody').checked;store.set('consent','yes');store.set('consentBody',bodyOk?'1':'0');$('consent').hidden=true;renderData();syncTop();queueSend()};
+$('cNo').onclick=()=>{consent='no';store.set('consent','no');$('consent').hidden=true;renderData();syncTop()};
 $('dataChange').onclick=showConsent;
+function syncTop(){if(!DATA_URL||embedded)return;$('ctop').hidden=false;$('cTop').checked=consent==='yes'}
+$('cTop').onchange=e=>{consent=e.target.checked?'yes':'no';store.set('consent',consent);renderData();syncTop();queueSend()};
 $('shareBtn').onclick=async()=>{const url=new URL('./',location.href).href,text='폰을 세워 두면 운동 자세를 재서 고칠 점을 알려 주는 앱이야. 영상은 폰 밖으로 안 나가.';
   try{if(navigator.share){await navigator.share({title:'운동 자세 코치',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+' '+url);$('shareBtn').textContent='주소 복사됨';setTimeout(()=>$('shareBtn').textContent='친구에게 보내기',2000)}catch(e){prompt('이 주소를 복사해 보내 주세요',url)}};
@@ -648,7 +674,7 @@ function queueSend(){
     fetch(DATA_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body}).catch(()=>{});
   },3000);
 }
-function afterAnalysis(){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,5);if(DATA_URL&&!embedded&&consent==null&&S.reps.length)showConsent();queueSend()}
+function afterAnalysis(){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,5);queueSend()}
 
 // ---------- live camera ----------
 let stream=null,liveT0=0,lastDet=0,lastAna=0,spoken=0,voiceOn=true,facing='environment';
@@ -708,8 +734,9 @@ $('exs').innerHTML=Object.entries(EX).map(([k,e])=>`<button class="ex" type="but
 $('exs').querySelectorAll('.ex').forEach(b=>b.onclick=()=>setExercise(b.dataset.k));
 $('pick').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
 $('rec').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
-$('demoBtn').onclick=makeDemo;
-$('liveBtn').onclick=()=>stream?stopLive():startLive();
+$('demoBtn').onclick=()=>{makeDemo();ovHide();toStage();$('status').textContent='예시를 재생하고 있습니다.'};
+$('ovBtn').onclick=()=>{ovHide();$('sumTitle').scrollIntoView({behavior:'smooth',block:'start'})};
+$('liveBtn').onclick=()=>{if(stream)stopLive();else{toStage();startLive()}};
 $('flip').onclick=()=>{facing=facing==='environment'?'user':'environment';startLive()};
 $('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').textContent=voiceOn?'음성 켬':'음성 끔';if(!voiceOn&&'speechSynthesis' in window)speechSynthesis.cancel()};
 $('play').onclick=()=>{S.playing=!S.playing;if(S.src==='video'){S.playing?vid.play().catch(()=>{}):vid.pause()}$('play').textContent=S.playing?'일시정지':'재생'};
@@ -833,7 +860,7 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 if(!EX[EXK])EXK='squat';
-renderData();
+renderData();syncTop();if(DATA_URL&&!embedded&&consent==null)setTimeout(showConsent,1200);
 setExercise(EXK);requestAnimationFrame(loop);
 }
 </script>
