@@ -48,8 +48,8 @@ h2{font-size:clamp(22px,3vw,28px);margin:0 0 12px}
 .tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 10px;border-radius:6px}
 .prog{position:absolute;inset:auto 0 0 0;height:6px;background:rgba(255,255,255,.12)}
 .prog i{display:block;height:100%;width:0;background:#ff4d55}
-.ovl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(10,10,10,.62);color:#fff;text-align:center;z-index:3}
-.ovl[hidden]{display:none}
+.ovl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(10,10,10,.78);color:#fff;text-align:center;z-index:3}
+.ovl[hidden],.ovl [hidden]{display:none!important}
 .ovl .step{font-size:14px;opacity:.8}.ovl .msg{font-size:20px;font-weight:700;line-height:1.35}
 .ovl .big{width:min(320px,80%);height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
 .ovl .big i{display:block;height:100%;width:0;background:#ff4d55;transition:width .2s}
@@ -142,7 +142,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
       <button class="btn" id="shareBtn" type="button">친구에게 보내기</button>
     </div>
   </div>
-  <label class="ctop" id="ctop" hidden><input type="checkbox" id="cTop"><span>익명 숫자 기록 보내기 (영상은 안 보냄, 만 14세 이상) <a href="#dataSec">자세히</a></span></label>
+  <label class="ctop" id="ctop" hidden><input type="checkbox" id="cTop"><span>익명 숫자 기록 보내기 (영상은 안 보냄, 만 14세 이상) <a href="info.html#privacy">자세히</a></span></label>
   <div class="exs" id="exs" role="group" aria-label="운동 선택"></div>
   <p class="camhint" id="camhint"></p>
 </section>
@@ -214,32 +214,17 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   <div class="tips" id="tips"></div>
 </section>
 
-<section class="band wrap">
-  <h2 id="rulesTitle">기준과 근거</h2>
-  <div class="scroll"><table class="rules stack" id="rules"></table></div>
-  <ol class="srcs" id="srcs"></ol>
-</section>
+<div hidden><h2 id="rulesTitle"></h2><table id="rules"></table><ol id="srcs"></ol></div>
 
 <section class="band wrap fine" id="dataSec" hidden>
   <h2 style="font-size:20px">익명 기록 설정</h2>
   <p id="dataState"></p>
   <div class="btns"><button class="btn" id="dataChange" type="button">설정 바꾸기</button></div>
-  <details style="margin-top:12px"><summary><b>개인정보 처리 안내</b></summary>
-    <ul>
-      <li>수집 항목: 무작위로 만든 익명 기기 번호, 운동 종류, 촬영 방향, 분석 방식(영상 또는 실시간), 반복 횟수, 반복마다 잰 관절 각도와 바 위치와 속도, 앱이 알려 준 고칠 점, 앱 버전. 체형 비율은 따로 동의한 경우에만 보냅니다.</li>
-      <li>수집하지 않는 것: 영상과 사진, 이름, 연락처, 얼굴, 키와 cm 단위 길이, 위치. 영상 분석은 모두 이 기기 안에서 이루어집니다.</li>
-      <li>목적: 자세 판단 기준을 실제 사용자 데이터로 검증하고 고치기 위한 서비스 개선.</li>
-      <li>보관 기간: 받은 날부터 2년. 기간이 지나거나 목적을 다하면 지웁니다.</li>
-      <li>보관 장소: 운영자의 구글 스프레드시트 (Google 서버).</li>
-      <li>삭제 요청: 아래 익명 기기 번호를 운영자에게 알려 주시면 그 번호로 들어온 기록을 모두 지웁니다.</li>
-      <li>동의하지 않아도 앱의 모든 기능을 그대로 쓸 수 있습니다. 만 14세 미만은 기록을 보낼 수 없습니다.</li>
-      <li>운영자: <span id="opName">진</span> (문의는 이 앱을 알려 준 경로로)</li>
-    </ul>
-  </details>
+  <p style="margin-top:12px"><a href="info.html#privacy">개인정보 처리 안내</a></p>
 </section>
 
 <section class="band wrap fine">
-  <p><a href="guide.html">처음 쓰는 분을 위한 설명서</a></p>
+  <p><a href="guide.html">처음 쓰는 분을 위한 설명서</a><br><a href="info.html">판단 기준과 근거 논문</a><br><a href="info.html#privacy">개인정보 처리 안내</a></p>
   <p>이 도구는 일반적인 운동 코칭용입니다. 통증이나 부상을 진단하지 않으며, 운동 중 통증이 있으면 멈추고 전문가와 상담하세요. 관절 위치는 카메라 영상으로 추정한 값이라 실제와 몇 도 차이가 날 수 있고, 등이 둥글게 말리는지처럼 관절 점만으로 알 수 없는 부분은 재지 않습니다. 무거운 무게는 혼자 하지 말고 보조자와 함께 하세요. 기준 숫자 중 논문에 직접 나오지 않는 값은 앱 기준이라고 따로 밝혔습니다. 분석은 MediaPipe 자세 인식 모델로 이 기기 안에서만 이루어지며 영상은 어디에도 전송되지 않습니다.</p>
 </section>
 
@@ -248,7 +233,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
     <h3 id="cTitle">앱을 더 정확하게 만드는 데 도와주시겠어요?</h3>
     <p>동의하시면 분석이 끝날 때마다 <b>영상이 아닌 숫자 요약</b>만 익명으로 보내집니다. 운동 종류, 반복 횟수, 반복마다 잰 관절 각도와 속도, 앱이 알려 준 고칠 점입니다. 이름, 얼굴, 영상, 키나 cm 길이는 보내지 않습니다.</p>
     <label class="chk"><input type="checkbox" id="cBody"> 체형 비율도 함께 보내기 (예: 넙다리 대 몸통 1.04, 선택)</label>
-    <p class="small">만 14세 미만은 동의할 수 없습니다. 한 번만 묻고, 화면 위 체크칸이나 맨 아래 "익명 기록 설정"에서 언제든 바꿀 수 있습니다. 자세한 내용은 아래 개인정보 처리 안내를 봐 주세요.</p>
+    <p class="small">만 14세 미만은 동의할 수 없습니다. 한 번만 묻고, 화면 위 체크칸이나 맨 아래 "익명 기록 설정"에서 언제든 바꿀 수 있습니다. 자세한 내용은 <a href="info.html#privacy" style="color:inherit">개인정보 처리 안내</a>에 있습니다.</p>
     <div class="btns"><button class="btn pri" id="cYes" type="button">동의하고 보내기</button><button class="btn" id="cNo" type="button">보내지 않기</button></div>
   </div>
 </div>

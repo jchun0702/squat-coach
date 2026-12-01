@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="icon" href="icon-192.png">
+<title>기준과 개인정보</title>
+<meta name="description" content="운동별 판단 기준과 근거 논문, 익명 기록과 개인정보 처리 안내">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#141414,#f1f1f1);--mute:light-dark(#5b5b5b,#a9a9a9);--line:light-dark(#e2e2e2,#2b2b2d);--panel:light-dark(#f5f5f4,#18181a);--red:light-dark(#d1242c,#ff4d55);--blue:light-dark(#1d58d0,#5b8dff);--yel:light-dark(#b98700,#f2c230);--grn:light-dark(#11864a,#3fcf80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(30px,6vw,40px);margin:0 0 8px}
+h2{font-size:24px;margin:40px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+.lede{color:var(--mute);margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);color:var(--ink);font-weight:500;text-decoration:none}
+.exd{border-bottom:1px solid var(--line);padding:6px 0}
+.exd summary{cursor:pointer;font-weight:700;font-size:18px;padding:8px 0}
+code{background:var(--panel);padding:2px 8px;border-radius:6px;font-size:15px}
+ul{padding-left:22px}li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+.rules{width:100%;border-collapse:collapse;font-size:15px}
+.rules th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+.rules td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+.rules td:first-child{font-weight:700;white-space:nowrap}
+.rules sup{color:var(--blue);font-weight:700}
+.srcs{margin:16px 0 0;padding-left:22px;font-size:14px;color:var(--mute)}
+.srcs li{margin-bottom:6px;overflow-wrap:anywhere}
+.srcs a{color:var(--blue)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;white-space:normal!important}.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:500;color:var(--mute)}}
+</style>
+</head><body>
+<main>
+<h1>기준과 개인정보</h1>
+<p class="lede">앱이 무엇을 기준으로 판정하는지, 어떤 논문을 참고했는지, 익명 기록을 어떻게 다루는지 모아 둔 페이지입니다.</p>
+<a class="btn" href="./">앱으로 돌아가기</a>
+
+<h2 id="rules">운동별 기준과 근거</h2>
+<p class="lede">운동 이름을 누르면 펼쳐집니다. 숫자 중 논문에 직접 나오지 않는 값은 앱 기준이라고 따로 밝혔습니다.</p>
+<details class="exd" open><summary>백스쿼트</summary>
+<div class="scroll"><table class="rules stack"><thead><tr><th>항목</th><th>정석 자세</th><th>앱이 쓰는 기준</th><th>근거</th></tr></thead><tbody><tr><td data-l="항목">깊이</td><td data-l="정석 자세">허벅지가 바닥과 평행하거나 그 아래까지</td><td data-l="앱이 쓰는 기준">허벅지 각도 0° 이하 좋음, 10° 이내 근처</td><td data-l="근거"><sup>[1]</sup> <sup>[2]</sup></td></tr><tr><td data-l="항목">상체와 정강이</td><td data-l="정석 자세">상체와 정강이가 거의 평행</td><td data-l="앱이 쓰는 기준">참고 기준으로 표시</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">체형 반영 상체 각도</td><td data-l="정석 자세">넙다리가 길고 몸통이나 정강이가 짧을수록 상체가 더 숙여지는 것이 자연스러움</td><td data-l="앱이 쓰는 기준">내 넙다리, 정강이, 몸통 길이와 실제 정강이 각도로 어깨가 발 중앙 위에 오는 상체 각도를 계산해, 그보다 12° 넘게 숙이면 알림</td><td data-l="근거"><sup>[3]</sup> <sup>[4]</sup> <sup>[5]</sup></td></tr><tr><td data-l="항목">바 위치에 따른 차이</td><td data-l="정석 자세">로우바는 하이바보다 상체가 더 숙여지는 것이 정상</td><td data-l="앱이 쓰는 기준">로우바라면 상체 알림을 참고만 하세요</td><td data-l="근거"><sup>[6]</sup></td></tr><tr><td data-l="항목">뒤꿈치</td><td data-l="정석 자세">발 전체가 바닥에 붙어 있음</td><td data-l="앱이 쓰는 기준">뒤꿈치가 다리 길이의 4% 넘게 뜨면 알림</td><td data-l="근거"><sup>[1]</sup> <sup>[2]</sup></td></tr><tr><td data-l="항목">일어설 때</td><td data-l="정석 자세">엉덩이와 가슴이 함께 올라옴</td><td data-l="앱이 쓰는 기준">올라오는 초반에 상체가 8° 넘게 더 숙여지면 알림</td><td data-l="근거"><sup>[1]</sup> <sup>[5]</sup></td></tr><tr><td data-l="항목">무릎 방향 (정면)</td><td data-l="정석 자세">무릎이 발끝 방향을 따라감</td><td data-l="앱이 쓰는 기준">무릎 간격이 발목 간격의 85% 아래면 알림</td><td data-l="근거"><sup>[1]</sup> <sup>[2]</sup></td></tr></tbody></table></div>
+<ol class="srcs"><li>Myer GD 외 (2014). The back squat: a proposed assessment of functional deficits and technical factors that limit performance. Strength and Conditioning Journal 36(6):4-27. <a href="https://pubmed.ncbi.nlm.nih.gov/25506270/">링크</a></li><li>Haff GG, Triplett NT 편 (2016). Essentials of Strength Training and Conditioning, 4판. NSCA, Human Kinetics. 저항 운동 기술 장.</li><li>Fuglsang EI, Telling AS, Sørensen H (2017). Effect of ankle mobility and segment ratios on trunk lean in the barbell back squat. J Strength Cond Res. <a href="https://www.bisp-surf.de/Record/PU201711009563">링크</a></li><li>Winter DA (2009). Biomechanics and Motor Control of Human Movement, 4판. Wiley. 키 대비 분절 길이 (Drillis, Contini 자료).</li><li>앱 기준: 논문에 숫자가 없어 일반 코칭 원리를 바탕으로 정한 값입니다. 영상으로 맞춰 가며 조정할 수 있습니다.</li><li>Glassbrook DJ 외 (2017). A review of the biomechanical differences between the high-bar and low-bar back-squat. J Strength Cond Res 31(9):2618-2634. <a href="https://pubmed.ncbi.nlm.nih.gov/28570490/">링크</a></li></ol></details>
+<details class="exd"><summary>불가리안 스플릿 스쿼트</summary>
+<div class="scroll"><table class="rules stack"><thead><tr><th>항목</th><th>정석 자세</th><th>앱이 쓰는 기준</th><th>근거</th></tr></thead><tbody><tr><td data-l="항목">깊이</td><td data-l="정석 자세">앞무릎이 약 90° 굽혀질 때까지 (연구에서 실제 평균 96°)</td><td data-l="앱이 쓰는 기준">앞무릎 안쪽 각도 100° 이하 좋음, 115° 이하 근처</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">앞발 위치</td><td data-l="정석 자세">바닥 지점에서 무릎이 앞발 발끝 바로 위</td><td data-l="앱이 쓰는 기준">무릎이 발끝보다 다리 길이의 8% 넘게 나가면 알림</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">뒷발 높이</td><td data-l="정석 자세">뒷발은 무릎뼈 아래 높이의 상자나 벤치 위</td><td data-l="앱이 쓰는 기준">촬영 안내로만 표시</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">상체 숙임</td><td data-l="정석 자세">앞으로 숙이면 엉덩이 근육 쓰임과 엉덩이 부담이 커지고, 무릎 쪽 부담은 줄지 않음</td><td data-l="앱이 쓰는 기준">40° 넘으면 알림 (엉덩이 위주라면 무시해도 됨)</td><td data-l="근거"><sup>[2]</sup></td></tr></tbody></table></div>
+<ol class="srcs"><li>Mackey ER, Riemann BL (2021). Biomechanical differences between the Bulgarian split-squat and back squat. Int J Exerc Sci 14(1):533-543. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8136570/">링크</a></li><li>Farrokhi S 외 (2008). Trunk position influences the kinematics, kinetics, and muscle activity of the lead lower extremity during the forward lunge exercise. J Orthop Sports Phys Ther 38(7):403-409. <a href="https://pubmed.ncbi.nlm.nih.gov/18591759/">링크</a></li></ol></details>
+<details class="exd"><summary>벤치프레스</summary>
+<div class="scroll"><table class="rules stack"><thead><tr><th>항목</th><th>정석 자세</th><th>앱이 쓰는 기준</th><th>근거</th></tr></thead><tbody><tr><td data-l="항목">바 닿는 곳</td><td data-l="정석 자세">가슴 가운데로 내림 (숙련자는 가슴 아래쪽에 가깝게)</td><td data-l="앱이 쓰는 기준">어깨에서 엉덩이까지를 100%로 볼 때 15~45%</td><td data-l="근거"><sup>[1]</sup> <sup>[2]</sup></td></tr><tr><td data-l="항목">전완</td><td data-l="정석 자세">바닥 지점에서 바닥과 수직</td><td data-l="앱이 쓰는 기준">수직에서 20° 넘게 기울면 알림</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">엉덩이</td><td data-l="정석 자세">벤치에서 떨어지지 않음</td><td data-l="앱이 쓰는 기준">엉덩이가 몸통 길이의 8% 넘게 뜨면 알림</td><td data-l="근거"><sup>[1]</sup> <sup>[3]</sup></td></tr><tr><td data-l="항목">가동 범위</td><td data-l="정석 자세">바가 가슴에 닿을 때까지</td><td data-l="앱이 쓰는 기준">팔꿈치 95° 이하 좋음, 115° 이하 근처</td><td data-l="근거"><sup>[1]</sup> <sup>[4]</sup></td></tr><tr><td data-l="항목">맨 위</td><td data-l="정석 자세">팔을 끝까지 폄</td><td data-l="앱이 쓰는 기준">팔꿈치 155° 아래면 알림</td><td data-l="근거"><sup>[3]</sup></td></tr><tr><td data-l="항목">팔 길이</td><td data-l="정석 자세">위팔이 길수록 같은 가슴 높이에서 팔꿈치가 더 깊이 굽혀지고 바가 움직이는 거리가 길어짐</td><td data-l="앱이 쓰는 기준">가동 범위는 바가 가슴에 닿았는지로 보고, 내 팔 비율은 아래 내 몸 비율에 설명</td><td data-l="근거"><sup>[5]</sup> <sup>[4]</sup></td></tr></tbody></table></div>
+<ol class="srcs"><li>Faigenbaum A, Westcott W. Youth Strength Training (Human Kinetics), 벤치프레스 동작 안내 발췌. <a href="https://us.humankinetics.com/blogs/excerpt/a-step-by-step-guide-for-a-proper-bench-press">링크</a></li><li>Madsen N, McLaughlin T (1984). Kinematic factors influencing performance and injury risk in the bench press exercise. Med Sci Sports Exerc 16(4):376-381. <a href="https://pubmed.ncbi.nlm.nih.gov/6493018/">링크</a></li><li>Haff GG, Triplett NT 편 (2016). Essentials of Strength Training and Conditioning, 4판. NSCA, Human Kinetics. 저항 운동 기술 장.</li><li>앱 기준: 논문에 숫자가 없어 일반 코칭 원리를 바탕으로 정한 값입니다. 영상으로 맞춰 가며 조정할 수 있습니다.</li><li>Winter DA (2009). Biomechanics and Motor Control of Human Movement, 4판. Wiley. 키 대비 분절 길이 (Drillis, Contini 자료).</li></ol></details>
+<details class="exd"><summary>데드리프트</summary>
+<div class="scroll"><table class="rules stack"><thead><tr><th>항목</th><th>정석 자세</th><th>앱이 쓰는 기준</th><th>근거</th></tr></thead><tbody><tr><td data-l="항목">바 궤적</td><td data-l="정석 자세">바가 정강이와 허벅지 가까이, 발 중앙 위로 움직임</td><td data-l="앱이 쓰는 기준">바와 발 중앙의 거리가 다리 길이의 12% 넘으면 알림</td><td data-l="근거"><sup>[1]</sup> <sup>[2]</sup></td></tr><tr><td data-l="항목">시작 자세</td><td data-l="정석 자세">어깨가 바 바로 위나 조금 앞</td><td data-l="앱이 쓰는 기준">어깨가 바보다 뒤에 있으면 알림</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">등 각도 유지</td><td data-l="정석 자세">바가 무릎을 지날 때까지 엉덩이와 어깨가 같은 속도로 올라옴</td><td data-l="앱이 쓰는 기준">올라오는 초반에 등이 8° 넘게 더 숙여지면 알림</td><td data-l="근거"><sup>[1]</sup> <sup>[3]</sup></td></tr><tr><td data-l="항목">맨 위</td><td data-l="정석 자세">엉덩이와 무릎을 끝까지 펴고 똑바로 섬</td><td data-l="앱이 쓰는 기준">엉덩이 각도 165° 아래면 알림</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">스모와 컨벤셔널</td><td data-l="정석 자세">컨벤셔널은 스모보다 상체가 더 숙여지는 것이 정상</td><td data-l="앱이 쓰는 기준">컨벤셔널 기준으로 판단</td><td data-l="근거"><sup>[4]</sup></td></tr><tr><td data-l="항목">체형 반영</td><td data-l="정석 자세">넙다리가 길수록 시작 자세에서 등이 더 숙여짐. 몸통이 긴 사람은 스모가 조금 유리할 수 있으나 근거는 약함</td><td data-l="앱이 쓰는 기준">내 비율로 어깨가 바 위에 오는 등 각도를 계산해 반복 카드에 함께 표시</td><td data-l="근거"><sup>[5]</sup> <sup>[6]</sup> <sup>[3]</sup></td></tr></tbody></table></div>
+<ol class="srcs"><li>Haff GG, Triplett NT 편 (2016). Essentials of Strength Training and Conditioning, 4판. NSCA, Human Kinetics. 저항 운동 기술 장.</li><li>Hales ME 외 (2009). Kinematic analysis of the powerlifting style squat and the conventional deadlift during competition. J Strength Cond Res 23(9):2574-2580. <a href="https://pubmed.ncbi.nlm.nih.gov/19910816/">링크</a></li><li>앱 기준: 논문에 숫자가 없어 일반 코칭 원리를 바탕으로 정한 값입니다. 영상으로 맞춰 가며 조정할 수 있습니다.</li><li>Escamilla RF 외 (2000). A three-dimensional biomechanical analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 32(7):1265-1275. <a href="https://pubmed.ncbi.nlm.nih.gov/10912892/">링크</a></li><li>Cholewa JM 외 (2019). Anthropometrical determinants of deadlift variant performance. J Sports Sci Med 18(3):448-453. <a href="https://jssm.org/jssm-18-448.xml-Fulltext">링크</a></li><li>Winter DA (2009). Biomechanics and Motor Control of Human Movement, 4판. Wiley. 키 대비 분절 길이 (Drillis, Contini 자료).</li></ol></details>
+<details class="exd"><summary>오버헤드 프레스</summary>
+<div class="scroll"><table class="rules stack"><thead><tr><th>항목</th><th>정석 자세</th><th>앱이 쓰는 기준</th><th>근거</th></tr></thead><tbody><tr><td data-l="항목">시작</td><td data-l="정석 자세">바가 쇄골과 어깨 앞에 얹힘</td><td data-l="앱이 쓰는 기준">바닥에서 손목이 어깨보다 몸통 길이의 20% 넘게 높으면 알림</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">맨 위</td><td data-l="정석 자세">팔꿈치를 끝까지 펴고 바가 머리 위, 발 중앙 위</td><td data-l="앱이 쓰는 기준">팔꿈치 165° 아래면 알림, 바와 발 중앙 거리 10% 넘으면 알림</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">몸통</td><td data-l="정석 자세">허리를 뒤로 젖히지 않고 몸통을 곧게 세움</td><td data-l="앱이 쓰는 기준">몸통이 뒤로 10° 넘게 젖혀지면 알림</td><td data-l="근거"><sup>[1]</sup> <sup>[2]</sup></td></tr><tr><td data-l="항목">무릎</td><td data-l="정석 자세">스트릭트 프레스는 무릎 반동 없이</td><td data-l="앱이 쓰는 기준">무릎이 160° 아래로 굽혀지면 알림 (푸시 프레스라면 무시)</td><td data-l="근거"><sup>[1]</sup></td></tr></tbody></table></div>
+<ol class="srcs"><li>Haff GG, Triplett NT 편 (2016). Essentials of Strength Training and Conditioning, 4판. NSCA, Human Kinetics. 저항 운동 기술 장.</li><li>Saeterbakken AH, Fimland MS (2013). Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res 27(7):1824-1831. <a href="https://pubmed.ncbi.nlm.nih.gov/23096062/">링크</a></li></ol></details>
+<details class="exd"><summary>바벨 로우</summary>
+<div class="scroll"><table class="rules stack"><thead><tr><th>항목</th><th>정석 자세</th><th>앱이 쓰는 기준</th><th>근거</th></tr></thead><tbody><tr><td data-l="항목">상체 각도</td><td data-l="정석 자세">상체를 바닥과 거의 평행하게, 그보다 조금 위로 숙임</td><td data-l="앱이 쓰는 기준">수직 기준 60° 이상 좋음, 45~60° 확인, 45° 아래는 너무 섬</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">상체 고정</td><td data-l="정석 자세">당기는 동안 상체가 들리지 않음 (반동 없이)</td><td data-l="앱이 쓰는 기준">당길 때 상체가 10° 넘게 들리면 알림</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">당김 끝</td><td data-l="정석 자세">바가 가슴 아래나 배 위쪽 몸통에 닿음</td><td data-l="앱이 쓰는 기준">바와 몸통 거리가 몸통 길이의 15% 넘으면 알림</td><td data-l="근거"><sup>[1]</sup></td></tr><tr><td data-l="항목">허리 부담</td><td data-l="정석 자세">숙인 자세의 바벨 로우는 다른 로우보다 허리 부담이 큼</td><td data-l="앱이 쓰는 기준">배에 힘을 주고 허리를 고정하라는 안내</td><td data-l="근거"><sup>[2]</sup></td></tr></tbody></table></div>
+<ol class="srcs"><li>Haff GG, Triplett NT 편 (2016). Essentials of Strength Training and Conditioning, 4판. NSCA, Human Kinetics. 저항 운동 기술 장.</li><li>Fenwick CMJ, Brown SHM, McGill SM (2009). Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness. J Strength Cond Res 23(5):1408-1417. <a href="https://pubmed.ncbi.nlm.nih.gov/19197209/">링크</a></li></ol></details>
+
+<h2 id="privacy">익명 기록과 개인정보 처리 안내</h2>
+<p>이 기기의 익명 기록 설정: <b id="st">확인 중</b><br>익명 기기 번호: <code id="aid">없음</code></p>
+    <ul>
+      <li>수집 항목: 무작위로 만든 익명 기기 번호, 운동 종류, 촬영 방향, 분석 방식(영상 또는 실시간), 반복 횟수, 반복마다 잰 관절 각도와 바 위치와 속도, 앱이 알려 준 고칠 점, 앱 버전. 체형 비율은 따로 동의한 경우에만 보냅니다.</li>
+      <li>수집하지 않는 것: 영상과 사진, 이름, 연락처, 얼굴, 키와 cm 단위 길이, 위치. 영상 분석은 모두 이 기기 안에서 이루어집니다.</li>
+      <li>목적: 자세 판단 기준을 실제 사용자 데이터로 검증하고 고치기 위한 서비스 개선.</li>
+      <li>보관 기간: 받은 날부터 2년. 기간이 지나거나 목적을 다하면 지웁니다.</li>
+      <li>보관 장소: 운영자의 구글 스프레드시트 (Google 서버).</li>
+      <li>삭제 요청: 아래 익명 기기 번호를 운영자에게 알려 주시면 그 번호로 들어온 기록을 모두 지웁니다.</li>
+      <li>동의하지 않아도 앱의 모든 기능을 그대로 쓸 수 있습니다. 만 14세 미만은 기록을 보낼 수 없습니다.</li>
+      <li>운영자: <span id="opName">진</span> (문의는 이 앱을 알려 준 경로로)</li>
+    </ul>
+
+<h2>주의</h2>
+<p>이 도구는 일반적인 운동 코칭용입니다. 통증이나 부상을 진단하지 않으며, 운동 중 통증이 있으면 멈추고 전문가와 상담하세요. 관절 위치는 카메라 영상으로 추정한 값이라 실제와 몇 도 차이가 날 수 있고, 등이 둥글게 말리는지처럼 관절 점만으로 알 수 없는 부분은 재지 않습니다. 무거운 무게는 혼자 하지 말고 보조자와 함께 하세요. 분석은 MediaPipe 자세 인식 모델로 이 기기 안에서만 이루어지며 영상은 어디에도 전송되지 않습니다.</p>
+<a class="btn" href="./">앱으로 돌아가기</a>
+</main>
+<script>
+try{const c=localStorage.getItem('consent'),b=localStorage.getItem('consentBody')==='1',id=localStorage.getItem('anonId');
+document.getElementById('st').textContent=c==='yes'?'보내는 중'+(b?' (체형 비율 포함)':''):'보내지 않음';if(id)document.getElementById('aid').textContent=id}catch(e){document.getElementById('st').textContent='알 수 없음'}
+</script>
+</body></html>
