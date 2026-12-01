@@ -50,6 +50,13 @@ h2{font-size:clamp(22px,3vw,28px);margin:0 0 12px}
 .prog i{display:block;height:100%;width:0;background:#ff4d55}
 .ovl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(10,10,10,.78);color:#fff;text-align:center;z-index:3}
 .ovl[hidden],.ovl [hidden]{display:none!important}
+.tprog{position:fixed;left:0;right:0;top:0;z-index:30;background:#141414;color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;box-shadow:0 2px 14px rgba(0,0,0,.35);cursor:pointer}
+.tprog[hidden]{display:none}
+.tprog .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;max-width:900px;margin:0 auto}
+.tprog .row span:last-child{font-weight:400;opacity:.75;white-space:nowrap}
+.tprog .tb{max-width:900px;margin:8px auto 0;height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.tprog .tb i{display:block;height:100%;width:0;background:#ff4d55;transition:width .2s}
+.ver{font-size:12px;color:var(--mute);margin:4px 0 0}
 .ovl .step{font-size:14px;opacity:.8}.ovl .msg{font-size:20px;font-weight:700;line-height:1.35}
 .ovl .big{width:min(320px,80%);height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
 .ovl .big i{display:block;height:100%;width:0;background:#ff4d55;transition:width .2s}
@@ -131,6 +138,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   <div class="top" style="padding:0">
     <div>
       <h1>운동 자세 코치</h1>
+      <p class="ver" id="ver"></p>
       <p class="lede">프리웨이트 여섯 가지를 고르고 폰을 세워 두면 반복마다 관절 각도와 바 위치를 재서, 논문과 지침에 근거한 기준으로 고칠 점을 알려 드립니다. 영상은 이 기기 밖으로 나가지 않습니다.</p>
     </div>
     <div class="btns">
@@ -238,6 +246,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   </div>
 </div>
 
+<div class="tprog" id="tprog" hidden role="status" aria-live="polite"><div class="row"><span id="tpMsg"></span><span id="tpStep"></span></div><div class="tb"><i id="tpBar"></i></div></div>
 <video id="vid" playsinline webkit-playsinline muted preload="auto" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1"></video>
 
 <script>
@@ -245,9 +254,10 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),vid=$('vid');
 // Big overlay on the stage so phone users always see what is happening.
-function ov(step,msg,pct,btn){const o=$('ovl');o.hidden=false;$('ovStep').textContent=step||'';$('ovMsg').textContent=msg||'';
+function ov(step,msg,pct,btn){const t=$('tprog');t.hidden=false;$('tpMsg').textContent=msg||'';$('tpStep').textContent=step||'';$('tpBar').style.width=(pct==null?100:Math.max(2,pct))+'%';
+  const o=$('ovl');o.hidden=false;$('ovStep').textContent=step||'';$('ovMsg').textContent=msg||'';
   $('ovBigW').hidden=pct==null;if(pct!=null)$('ovBig').style.width=Math.max(2,pct)+'%';$('ovBtn').hidden=!btn}
-function ovHide(){$('ovl').hidden=true}
+function ovHide(){$('ovl').hidden=true;$('tprog').hidden=true}
 function toStage(){const st=$('stage'),r=st.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)st.scrollIntoView({behavior:'smooth',block:'center'})}
 window.addEventListener('error',e=>{try{$('status').textContent='오류: '+e.message;ov('문제가 생겼습니다','오류: '+e.message+'. 이 화면을 캡처해 보내 주세요.',null,false)}catch(_){}});
 window.addEventListener('unhandledrejection',e=>{try{$('status').textContent='오류: '+(e.reason&&e.reason.message||e.reason)}catch(_){}});
@@ -567,9 +577,11 @@ async function getLandmarker(){
   const files=await v.FilesetResolver.forVisionTasks(base.replace(/\/$/,''));
   const model=new Uint8Array(await (await fetch(base+'pose_model.wasm')).arrayBuffer());
   const opts=d=>({baseOptions:{modelAssetBuffer:model,delegate:d},runningMode:'VIDEO',numPoses:1});
-  try{landmarker=await v.PoseLandmarker.createFromOptions(files,opts('GPU'))}
-  catch(e){landmarker=await v.PoseLandmarker.createFromOptions(files,opts('CPU'))}
-  lmMake=()=>v.PoseLandmarker.createFromOptions(files,opts('CPU'));
+  // iPhone and iPad: the GPU path can return no people at all, so start on CPU there.
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  try{if(ios)throw 0;landmarker=await v.PoseLandmarker.createFromOptions(files,opts('GPU'));engine='GPU'}
+  catch(e){landmarker=await v.PoseLandmarker.createFromOptions(files,opts('CPU'));engine='CPU'}
+  lmMake=engine==='GPU'?()=>v.PoseLandmarker.createFromOptions(files,opts('CPU')):null;
   return landmarker;
 }
 let lmMake=null;
@@ -585,6 +597,8 @@ const fcv=document.createElement('canvas'),fcx=fcv.getContext('2d',{willReadFreq
 function grab(){const w=vid.videoWidth,h=vid.videoHeight,k=Math.min(1,640/Math.max(w,h));
   fcv.width=Math.round(w*k);fcv.height=Math.round(h*k);fcx.drawImage(vid,0,0,fcv.width,fcv.height);return fcv}
 // iOS decodes nothing until a video has played once inside a tap, so play and pause right away while the tap still counts.
+let engine='GPU',diag='';
+function isBlank(c){try{const d=fcx.getImageData(0,0,c.width,c.height).data;let m=0,m2=0,n=0;for(let i=0;i<d.length;i+=4*61){const v=d[i]+d[i+1]+d[i+2];m+=v;m2+=v*v;n++}m/=n;return m2/n-m*m<40}catch(e){return false}}
 function unlockVideo(){try{const p=vid.play();if(p&&p.then)p.then(()=>vid.pause()).catch(()=>{})}catch(e){}}
 async function loadVideo(file){
   if(!file)return;
@@ -603,20 +617,45 @@ async function loadVideo(file){
     const dur=Math.min(D0,90),step=dur>30?1/10:1/15,F=[];
     S={...S,src:'video',frames:[],reps:[],dur,aspect:vid.videoWidth/vid.videoHeight,t:0};
     $('tag').textContent='내 영상';
-    let ts=1;
-    for(let t=0;t<dur;t+=step){
-      await seek(t);
-      let res;const img=grab();ts+=Math.round(step*1000);
-      try{res=lm.detectForVideo(img,ts)}catch(e){if(!lmMake)throw e;landmarker=lm=await lmMake();lmMake=null;res=lm.detectForVideo(img,ts+=1)}
-      F.push({t,lm:toLm(res.landmarks&&res.landmarks[0])});
-      $('bar').style.width=(t/dur*100)+'%';$('status').textContent=`분석 중 ${Math.round(t/dur*100)}%`;ov('3/3 단계',`영상을 분석하는 중입니다 ${Math.round(t/dur*100)}%`,10+t/dur*90);
+    let ts=1,base=1,found=0,blanks=0,mode='seek',restarts=0;
+    const pct=t=>Math.round(t/dur*100);
+    const one=async t=>{
+      const img=grab();ts=Math.max(ts+1,base+Math.round(t*1000));
+      const bl=isBlank(img);if(bl)blanks++;
+      let res;try{res=lm.detectForVideo(img,ts)}catch(e){if(!lmMake)throw e;landmarker=lm=await lmMake();lmMake=null;engine='CPU';res=lm.detectForVideo(img,ts+=1)}
+      const l=res.landmarks&&res.landmarks[0];if(l)found++;
+      F.push({t,lm:toLm(l)});
+      $('bar').style.width=(t/dur*100)+'%';$('status').textContent=`분석 중 ${pct(t)}%`;
+      ov('3/3 단계',`분석 중 ${pct(t)}%  사람 인식 ${found}/${F.length}`+(bl?'  (화면이 비어 있음)':''),10+t/dur*90);
       if(F.length%6===0){S.frames=F;S.t=t;draw()}
+    };
+    for(;;){
+      F.length=0;found=0;blanks=0;let redo=false;base=ts+1000;
+      if(mode==='seek'){
+        for(let t=0;t<dur;t+=step){await seek(t);await one(t);
+          if(F.length===12){
+            if(blanks>=10){mode='play';redo=true;break}            // frames come out empty: read the video while it plays instead
+            if(!found&&lmMake&&restarts<1){landmarker=lm=await lmMake();lmMake=null;engine='CPU';restarts++;redo=true;break}  // GPU gives nothing: retry on CPU
+          }}
+      }else{
+        ov('3/3 단계','영상을 재생하면서 읽는 중입니다',10);
+        await seek(0);vid.playbackRate=.5;try{await vid.play()}catch(e){throw new Error('영상을 재생하지 못했습니다')}
+        let last=-1;
+        await new Promise((res,rej)=>{let busy=false,end=false;const fin=()=>{end=true;clearInterval(iv);res()};vid.onended=fin;
+          const iv=setInterval(async()=>{if(busy||end)return;busy=true;try{
+            const t=vid.currentTime;if(vid.ended||t>=dur-.02){fin();return}
+            if(t-last>=step*.9){last=t;await one(t)}}catch(e){end=true;clearInterval(iv);rej(e)}busy=false},20)});
+        vid.pause();
+      }
+      if(!redo&&!found&&lmMake&&restarts<1){landmarker=lm=await lmMake();lmMake=null;engine='CPU';restarts++;redo=true}  // nothing found at all: try once more on CPU
+      if(!redo)break;
     }
+    diag=`읽은 방식 ${mode==='seek'?'장면 이동':'재생'}, 엔진 ${engine}, 사람 인식 ${found}/${F.length} 프레임, 빈 화면 ${blanks}`;
     S.frames=F;analyse();
-    const found=F.filter(f=>f.lm).length;
+
     $('status').textContent=found<F.length*.5?'사람을 잘 찾지 못한 구간이 많습니다. 몸 전체가 보이게 다시 찍어 보세요.':`${EX[EXK].name}로 분석했습니다.${EX[EXK].views?(S.view==='side'?' 옆모습 영상으로 판단했습니다.':' 정면 영상으로 판단했습니다.'):''} 운동을 바꾸면 같은 영상을 다시 분석합니다.`;
     S.t=0;vid.currentTime=0;S.playing=true;vid.playbackRate=S.rate;vid.play().catch(()=>{});
-    renderAll();afterAnalysis();
+    renderAll();afterAnalysis();$('status').textContent+=' ('+diag+')';
     if(found<F.length*.5)ov('분석 끝','사람을 잘 찾지 못했습니다. 머리부터 발끝까지 보이게 다시 찍어 보세요',null,false),setTimeout(ovHide,5000);
     else{ov('분석 끝',S.reps.length?`${S.reps.length}회를 찾았습니다`:'반복을 찾지 못했습니다. 동작 전체가 보이게 찍어 주세요',100,!!S.reps.length);setTimeout(ovHide,4000)}
   }catch(e){
@@ -629,7 +668,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='0.6';
+const APP_VER='0.7';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let anonId=store.get('anonId');if(!anonId){anonId='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);store.set('anonId',anonId)}
 let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',sid=null,sendTimer=null;
@@ -683,12 +722,15 @@ function stopLive(silent){
   vid.srcObject=null;$('liveBtn').textContent='실시간 분석';$('flip').hidden=true;
   if(S.src==='live'&&!silent){S.src='review';S.playing=false;S.t=S.dur;analyse();renderAll();$('tag').textContent='방금 한 세트';$('status').textContent=`${S.reps.length}회를 기록했습니다. 아래 반복 카드를 누르면 그 순간의 자세를 볼 수 있습니다.`;afterAnalysis()}
 }
+let liveMiss=0;
 function liveStep(now){
   if(!stream||!landmarker||vid.readyState<2||now-lastDet<45)return;
   lastDet=now;const t=(now-liveT0)/1000;
-  let res;try{res=landmarker.detectForVideo(vid,now)}catch(e){return}
+  let res;try{res=landmarker.detectForVideo(grab(),Math.round(now))}catch(e){return}
   S.aspect=vid.videoWidth/vid.videoHeight;
-  const f={t,lm:toLm(res.landmarks&&res.landmarks[0])};S.frames.push(f);
+  const l0=res.landmarks&&res.landmarks[0];liveMiss=l0?0:liveMiss+1;$('tag').textContent=l0?'실시간: 사람 인식됨':'실시간: 사람을 찾는 중';
+  if(liveMiss===60&&lmMake){lmMake().then(x=>{landmarker=x;engine='CPU'});lmMake=null}
+  const f={t,lm:toLm(l0)};S.frames.push(f);
   S.t=t;S.dur=t;
   if(S.frames.length>4000)S.frames.splice(0,1000);
   if(now-lastAna>400){lastAna=now;analyse();drawChart();
@@ -720,6 +762,7 @@ $('exs').querySelectorAll('.ex').forEach(b=>b.onclick=()=>setExercise(b.dataset.
 $('pick').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
 $('rec').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
 $('demoBtn').onclick=()=>{makeDemo();ovHide();toStage();$('status').textContent='예시를 재생하고 있습니다.'};
+$('tprog').onclick=()=>$('stage').scrollIntoView({behavior:'smooth',block:'center'});
 $('ovBtn').onclick=()=>{ovHide();$('sumTitle').scrollIntoView({behavior:'smooth',block:'start'})};
 $('liveBtn').onclick=()=>{if(stream)stopLive();else{toStage();startLive()}};
 $('flip').onclick=()=>{facing=facing==='environment'?'user':'environment';startLive()};
@@ -845,6 +888,8 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 if(!EX[EXK])EXK='squat';
+$('ver').textContent='버전 '+APP_VER+(navigator.standalone||matchMedia('(display-mode: standalone)').matches?' (홈 화면 앱)':'');
+if('serviceWorker' in navigator){let reloaded=false;const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloaded||S.src==='video'||S.src==='review'||stream||!$('tprog').hidden)return;reloaded=true;location.reload()})}
 renderData();syncTop();if(DATA_URL&&!embedded&&consent==null)setTimeout(showConsent,1200);
 setExercise(EXK);requestAnimationFrame(loop);
 }
