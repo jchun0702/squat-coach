@@ -57,13 +57,16 @@ h2{font-size:clamp(22px,3vw,28px);margin:0 0 12px}
 .tprog .tb{max-width:900px;margin:8px auto 0;height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
 .tprog .tb i{display:block;height:100%;width:0;background:#ff4d55;transition:width .2s}
 .ver{font-size:12px;color:var(--mute);margin:4px 0 0}
-body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 [data-tab][hidden]{display:none!important}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabbar button{display:flex;align-items:center;min-height:58px;justify-content:center;border:0;background:none;color:var(--mute);font:700 15px "IBM Plex Sans KR",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.tabbar button b{font-size:18px;line-height:1}
-.tabbar button[aria-current=page]{color:var(--red);box-shadow:inset 0 3px 0 var(--red)}
-.tabbar button:active{background:var(--panel)}
+.hdr{padding-bottom:0}.hrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.hrow h1{font-size:clamp(26px,5vw,40px)}
+.steps4{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;padding:8px 0;background:var(--bg)}
+.steps4 button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--mute);font:700 15px "IBM Plex Sans KR",sans-serif;cursor:pointer;touch-action:manipulation}
+.steps4 i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:13px}
+.steps4 button[aria-current=page]{border-color:var(--red);color:var(--ink);background:var(--bg)}.steps4 button[aria-current=page] i{background:var(--red);color:#fff}
+.steps4 button:active{transform:scale(.97)}
+.exs.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;overflow:visible}
+.exs.grid .ex{min-height:72px;border-radius:14px;font-size:17px;font-weight:700;white-space:normal}
 .ovl .step{font-size:14px;opacity:.8}.ovl .msg{font-size:20px;font-weight:700;line-height:1.35}
 .ovl .big{width:min(320px,80%);height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
 .ovl .big i{display:block;height:100%;width:0;background:#ff4d55;transition:width .2s}
@@ -141,23 +144,26 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 </style>
 </head><body>
 
-<section class="band top wrap" style="display:block" data-tab="an">
-  <div class="top" style="padding:0">
-    <div>
-      <h1>운동 자세 코치</h1>
-      <p class="ver" id="ver"></p>
-      <p class="lede">운동을 고르고 폰을 세워 찍으면 반복마다 고칠 점을 알려 드립니다. 영상은 폰 밖으로 나가지 않습니다.</p>
-    </div>
-    <div class="btns">
-      <button class="btn pri" id="liveBtn" type="button">실시간 분석</button>
-      <label class="btn" id="recBtn">지금 촬영하기<input type="file" id="rec" accept="video/*" capture="environment"></label>
-      <label class="btn">영상 불러오기<input type="file" id="pick" accept="video/*"></label>
-      <button class="btn" id="demoBtn" type="button">예시 보기</button>
-    </div>
-  </div>
+<header class="band wrap hdr">
+  <div class="hrow"><h1>운동 자세 코치</h1><p class="ver" id="ver"></p></div>
+  <nav class="steps4" aria-label="단계"><button type="button" data-go="pick"><i>1</i>운동</button><button type="button" data-go="how"><i>2</i>방법</button><button type="button" data-go="an"><i>3</i>분석</button><button type="button" data-go="res"><i>4</i>결과</button></nav>
+</header>
+
+<section class="band wrap" data-tab="pick">
+  <p class="lede" style="margin-top:0">어떤 운동을 할까요? 고르면 하는 방법부터 보여 드려요. 영상은 폰 밖으로 나가지 않습니다.</p>
+  <div class="exs grid" id="exs" role="group" aria-label="운동 선택"></div>
   <label class="ctop" id="ctop" hidden><input type="checkbox" id="cTop"><span>익명 숫자 기록 보내기 (영상은 안 보냄, 만 14세 이상) <a href="info.html#privacy">자세히</a></span></label>
-  <div class="exs" id="exs" role="group" aria-label="운동 선택"></div>
-  <p class="camhint" id="camhint"></p>
+</section>
+
+<section class="band wrap" data-tab="an" hidden>
+  <h2 id="anTitle">분석</h2>
+  <p class="camhint" id="camhint" style="margin:0 0 12px"></p>
+  <div class="btns">
+    <label class="btn pri">영상 불러오기<input type="file" id="pick" accept="video/*"></label>
+    <label class="btn" id="recBtn">지금 촬영하기<input type="file" id="rec" accept="video/*" capture="environment"></label>
+    <button class="btn" id="liveBtn" type="button">실시간 분석</button>
+    <button class="btn" id="demoBtn" type="button">예시 보기</button>
+  </div>
 </section>
 
 <section class="band wrap prep" data-tab="how" hidden>
@@ -220,18 +226,20 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
     <div><p id="sumMain" style="font-size:18px;font-weight:700;margin:0 0 10px"></p><ul id="sumList"></ul></div>
     <div class="reps" id="reps"></div>
   </div>
+  <div class="btns" style="margin-top:20px"><button class="btn pri" type="button" data-go="an">다시 분석하기</button><button class="btn" type="button" data-go="how">운동 방법 다시 보기</button><button class="btn" type="button" data-go="pick">다른 운동 고르기</button></div>
 </section>
 
 <section class="band wrap" data-tab="how" hidden>
   <h2 id="tipsTitle">정확하게 재려면</h2>
   <div class="tips" id="tips"></div>
+  <div class="btns" style="margin-top:20px"><button class="btn pri" type="button" data-go="an">이 운동 분석하러 가기</button><button class="btn" type="button" data-go="pick">다른 운동 고르기</button></div>
 </section>
 
 <div hidden><h2 id="rulesTitle"></h2><table id="rules"></table><ol id="srcs"></ol></div>
 
-<div data-tab="more" hidden>
+<div data-tab="pick">
 <section class="band wrap">
-  <h2>더보기</h2>
+  <h2 style="font-size:20px">더보기</h2>
   <div class="btns"><a class="btn" href="guide.html" style="text-decoration:none">설명서</a><a class="btn" href="info.html" style="text-decoration:none">기준과 근거 논문</a><button class="btn" id="shareBtn" type="button">친구에게 보내기</button></div>
 </section>
 <section class="band wrap fine" id="dataSec" hidden>
@@ -245,7 +253,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   <p>이 도구는 일반적인 운동 코칭용입니다. 통증이나 부상을 진단하지 않으며, 운동 중 통증이 있으면 멈추고 전문가와 상담하세요. 관절 위치는 카메라 영상으로 추정한 값이라 실제와 몇 도 차이가 날 수 있고, 등이 둥글게 말리는지처럼 관절 점만으로 알 수 없는 부분은 재지 않습니다. 무거운 무게는 혼자 하지 말고 보조자와 함께 하세요. 기준 숫자 중 논문에 직접 나오지 않는 값은 앱 기준이라고 따로 밝혔습니다. 분석은 MediaPipe 자세 인식 모델로 이 기기 안에서만 이루어지며 영상은 어디에도 전송되지 않습니다.</p>
 </section>
 </div>
-<nav class="tabbar" aria-label="화면 바꾸기"><button type="button" data-go="an" aria-current="page">분석</button><button type="button" data-go="res">결과</button><button type="button" data-go="how">운동 방법</button><button type="button" data-go="more">더보기</button></nav>
+
 
 <div class="consent" id="consent" hidden role="dialog" aria-labelledby="cTitle">
   <div class="cbox">
@@ -270,9 +278,9 @@ function ov(step,msg,pct,btn){const t=$('tprog');t.hidden=false;$('tpMsg').textC
   $('ovBigW').hidden=pct==null;if(pct!=null)$('ovBig').style.width=Math.max(2,pct)+'%';$('ovBtn').hidden=!btn}
 function ovHide(){$('ovl').hidden=true;$('tprog').hidden=true}
 function setTab(k){document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=e.dataset.tab!==k);
-  document.querySelectorAll('.tabbar button').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('.steps4 button').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));curTab=k;
   scrollTo(0,0);requestAnimationFrame(()=>{try{drawChart();draw()}catch(e){}})}
-document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>setTab(b.dataset.go));
+let curTab='pick';document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setTab(b.dataset.go));
 function toStage(){if($('stage').offsetParent===null)setTab('an');const st=$('stage'),r=st.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)st.scrollIntoView({behavior:'smooth',block:'center'})}
 window.addEventListener('error',e=>{try{$('status').textContent='오류: '+e.message;ov('문제가 생겼습니다','오류: '+e.message+'. 이 화면을 캡처해 보내 주세요.',null,false)}catch(_){}});
 window.addEventListener('unhandledrejection',e=>{try{$('status').textContent='오류: '+(e.reason&&e.reason.message||e.reason)}catch(_){}});
@@ -609,12 +617,16 @@ const seek=t=>new Promise(r=>{
   vid.currentTime=t});
 const fcv=document.createElement('canvas'),fcx=fcv.getContext('2d',{willReadFrequently:true});
 // Copy the frame into a small canvas: works the same on iOS Safari and Android Chrome, and is much faster than a 4K frame.
-function grab(){const w=vid.videoWidth,h=vid.videoHeight,k=Math.min(1,640/Math.max(w,h));
-  fcv.width=Math.round(w*k);fcv.height=Math.round(h*k);fcx.drawImage(vid,0,0,fcv.width,fcv.height);return fcv}
+let LTS=0;  // last timestamp given to the pose engine; it must always grow, across videos and live mode
+let rot=0;  // extra turn applied to frames when a phone video comes out sideways
+function grab(r=rot){const w=vid.videoWidth,h=vid.videoHeight,k=Math.min(1,640/Math.max(w,h)),W=Math.round(w*k),H=Math.round(h*k);
+  if(!r){fcv.width=W;fcv.height=H;fcx.drawImage(vid,0,0,W,H);return fcv}
+  fcv.width=H;fcv.height=W;fcx.save();fcx.translate(H/2,W/2);fcx.rotate(r*Math.PI/180);fcx.drawImage(vid,-W/2,-H/2,W,H);fcx.restore();return fcv}
 // iOS decodes nothing until a video has played once inside a tap, so play and pause right away while the tap still counts.
 let engine='GPU',diag='';
 function isBlank(c){try{const d=fcx.getImageData(0,0,c.width,c.height).data;let m=0,m2=0,n=0;for(let i=0;i<d.length;i+=4*61){const v=d[i]+d[i+1]+d[i+2];m+=v;m2+=v*v;n++}m/=n;return m2/n-m*m<40}catch(e){return false}}
-function unlockVideo(){try{const p=vid.play();if(p&&p.then)p.then(()=>vid.pause()).catch(()=>{})}catch(e){}}
+let playTok=0;
+function unlockVideo(){const tok=++playTok;try{const p=vid.play();if(p&&p.then)p.then(()=>{if(tok===playTok)vid.pause()}).catch(()=>{})}catch(e){}}
 async function loadVideo(file){
   if(!file)return;
   if(stream)stopLive(true);
@@ -632,12 +644,17 @@ async function loadVideo(file){
     const dur=Math.min(D0,90),step=dur>30?1/10:1/15,F=[];
     S={...S,src:'video',frames:[],reps:[],dur,aspect:vid.videoWidth/vid.videoHeight,t:0};
     $('tag').textContent='내 영상';
-    let ts=1,base=1,found=0,blanks=0,mode='seek',restarts=0;
+    rot=0;const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    let ts=LTS+1,base=LTS+1,found=0,blanks=0,mode=IOS?'play':'seek',restarts=0,rotTried=false;
     const pct=t=>Math.round(t/dur*100);
+    // Nobody found: try the current frame turned 90 degrees either way. A sideways phone video shows up as a lying person.
+    const probeRot=async()=>{rotTried=true;const hit=r=>{ts+=50;LTS=ts;const res=lm.detectForVideo(grab(r),ts);return res.landmarks&&res.landmarks[0]?1:0};
+      const ts0=[.2,.45,.7].map(x=>x*dur);let best=0,bestN=0;for(const r of [0,90,270,180]){let n=0;for(const t of ts0){await seek(t);n+=hit(r)}if(n>bestN){bestN=n;best=r}}
+      await seek(0);if(best&&bestN){rot=best;S.aspect=best===180?S.aspect:1/S.aspect;return true}return false};
     const one=async t=>{
       const img=grab();ts=Math.max(ts+1,base+Math.round(t*1000));
       const bl=isBlank(img);if(bl)blanks++;
-      let res;try{res=lm.detectForVideo(img,ts)}catch(e){if(!lmMake)throw e;landmarker=lm=await lmMake();lmMake=null;engine='CPU';res=lm.detectForVideo(img,ts+=1)}
+      LTS=ts;let res;try{res=lm.detectForVideo(img,ts)}catch(e){if(!lmMake)throw e;landmarker=lm=await lmMake();lmMake=null;engine='CPU';res=lm.detectForVideo(img,LTS=ts+=1)}
       const l=res.landmarks&&res.landmarks[0];if(l)found++;
       F.push({t,lm:toLm(l)});
       $('bar').style.width=(t/dur*100)+'%';$('status').textContent=`분석 중 ${pct(t)}%`;
@@ -650,29 +667,33 @@ async function loadVideo(file){
         for(let t=0;t<dur;t+=step){await seek(t);await one(t);
           if(F.length===12){
             if(blanks>=10){mode='play';redo=true;break}            // frames come out empty: read the video while it plays instead
+            if(found<4&&!rotTried&&await probeRot()){redo=true;break}
             if(!found&&lmMake&&restarts<1){landmarker=lm=await lmMake();lmMake=null;engine='CPU';restarts++;redo=true;break}  // GPU gives nothing: retry on CPU
           }}
       }else{
         ov('3/3 단계','영상을 재생하면서 읽는 중입니다',10);
-        await seek(0);vid.playbackRate=.5;try{await vid.play()}catch(e){throw new Error('영상을 재생하지 못했습니다')}
+        ++playTok;await seek(0);vid.playbackRate=.5;let ok=true;try{await vid.play()}catch(e){ok=false}
+        if(!ok){mode='seek';continue}
         let last=-1;
         await new Promise((res,rej)=>{let busy=false,end=false;const fin=()=>{end=true;clearInterval(iv);res()};vid.onended=fin;
           const iv=setInterval(async()=>{if(busy||end)return;busy=true;try{
             const t=vid.currentTime;if(vid.ended||t>=dur-.02){fin();return}
+            if(vid.paused){vid.play().catch(()=>{})}
             if(t-last>=step*.9){last=t;await one(t)}}catch(e){end=true;clearInterval(iv);rej(e)}busy=false},20)});
         vid.pause();
       }
+      if(!redo&&found<F.length*.3&&!rotTried&&await probeRot())redo=true;
       if(!redo&&!found&&lmMake&&restarts<1){landmarker=lm=await lmMake();lmMake=null;engine='CPU';restarts++;redo=true}  // nothing found at all: try once more on CPU
       if(!redo)break;
     }
-    diag=`읽은 방식 ${mode==='seek'?'장면 이동':'재생'}, 엔진 ${engine}, 사람 인식 ${found}/${F.length} 프레임, 빈 화면 ${blanks}`;
+    diag=`읽은 방식 ${mode==='seek'?'장면 이동':'재생'}${rot?', '+rot+'도 돌림':''}, 엔진 ${engine}, 사람 인식 ${found}/${F.length} 프레임, 빈 화면 ${blanks}`;
     S.frames=F;analyse();
 
     $('status').textContent=found<F.length*.5?'사람을 잘 찾지 못한 구간이 많습니다. 몸 전체가 보이게 다시 찍어 보세요.':`${EX[EXK].name}로 분석했습니다.${EX[EXK].views?(S.view==='side'?' 옆모습 영상으로 판단했습니다.':' 정면 영상으로 판단했습니다.'):''} 운동을 바꾸면 같은 영상을 다시 분석합니다.`;
-    S.t=0;vid.currentTime=0;S.playing=true;vid.playbackRate=S.rate;vid.play().catch(()=>{});
+    S.t=0;vid.currentTime=0;S.playing=true;vid.playbackRate=S.rate;vid.play().catch(()=>{S.playing=false;S.t=Math.max(0,S.dur-.05);$('play').textContent='재생';draw()});
     renderAll();afterAnalysis();$('status').textContent+=' ('+diag+')';
     if(found<F.length*.5)ov('분석 끝','사람을 잘 찾지 못했습니다. 머리부터 발끝까지 보이게 다시 찍어 보세요',null,false),setTimeout(ovHide,5000);
-    else{ov('분석 끝',S.reps.length?`${S.reps.length}회를 찾았습니다`:'반복을 찾지 못했습니다. 동작 전체가 보이게 찍어 주세요',100,!!S.reps.length);setTimeout(ovHide,4000)}
+    else{ov('분석 끝',S.reps.length?`${S.reps.length}회를 찾았습니다. 잠시 뒤 결과로 넘어갑니다`:'반복을 찾지 못했습니다. 동작 전체가 보이게 찍어 주세요',100,!!S.reps.length);setTimeout(()=>{const go=!$('ovBtn').hidden;ovHide();if(go&&curTab==='an')setTab('res')},3000)}
   }catch(e){
     $('status').textContent='분석하지 못했습니다: '+(e&&e.message?e.message:'알 수 없는 오류')+'. 예시는 계속 볼 수 있습니다.';
     ov('분석하지 못했습니다',(e&&e.message?e.message:'알 수 없는 오류'),null,false);setTimeout(ovHide,6000);
@@ -683,7 +704,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='0.7';
+const APP_VER='0.8';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let anonId=store.get('anonId');if(!anonId){anonId='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);store.set('anonId',anonId)}
 let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',sid=null,sendTimer=null;
@@ -741,7 +762,7 @@ let liveMiss=0;
 function liveStep(now){
   if(!stream||!landmarker||vid.readyState<2||now-lastDet<45)return;
   lastDet=now;const t=(now-liveT0)/1000;
-  let res;try{res=landmarker.detectForVideo(grab(),Math.round(now))}catch(e){return}
+  LTS=Math.max(LTS+1,Math.round(now));let res;try{res=landmarker.detectForVideo(grab(),LTS)}catch(e){return}
   S.aspect=vid.videoWidth/vid.videoHeight;
   const l0=res.landmarks&&res.landmarks[0];liveMiss=l0?0:liveMiss+1;$('tag').textContent=l0?'실시간: 사람 인식됨':'실시간: 사람을 찾는 중';
   if(liveMiss===60&&lmMake){lmMake().then(x=>{landmarker=x;engine='CPU'});lmMake=null}
@@ -762,7 +783,7 @@ function setExercise(k){
   ex.gauges.forEach((g,i)=>$('gl'+i).textContent=g[0]);
   $('mLabel').textContent=ex.meter[0];$('mMark').textContent=ex.meter[1];
   $('tips').innerHTML=ex.tips.map(([h,p])=>`<div class="tip"><h3>${h}</h3><p>${p}</p></div>`).join('');
-  $('tipsTitle').textContent=ex.name+' 정확하게 재려면';
+  $('tipsTitle').textContent=ex.name+' 정확하게 재려면';$('anTitle').textContent=ex.name+' 분석';
   $('howTitle').textContent=ex.name+' 하는 방법';
   $('howSteps').innerHTML=ex.how.map(t=>`<li>${t}</li>`).join('');
   renderBody();
@@ -773,7 +794,7 @@ function setExercise(k){
   if(S.src==='demo')makeDemo();else{analyse();spoken=S.reps.length;renderAll();if(typeof queueSend==='function')queueSend()}
 }
 $('exs').innerHTML=Object.entries(EX).map(([k,e])=>`<button class="ex" type="button" data-k="${k}" aria-pressed="false">${e.name}</button>`).join('');
-$('exs').querySelectorAll('.ex').forEach(b=>b.onclick=()=>setExercise(b.dataset.k));
+$('exs').querySelectorAll('.ex').forEach(b=>b.onclick=()=>{setExercise(b.dataset.k);setTab('how')});
 $('pick').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
 $('rec').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
 $('demoBtn').onclick=()=>{makeDemo();ovHide();toStage();$('status').textContent='예시를 재생하고 있습니다.'};
@@ -798,7 +819,7 @@ function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#1a1a1a';ctx.fillRect(0,0,W,H);
   let bw=W,bh=W/S.aspect;if(bh>H){bh=H;bw=H*S.aspect}const ox=(W-bw)/2,oy=(H-bh)/2;
   const X=p=>ox+p.x*bw,Y=p=>oy+p.y*bh,R=u=>u*bh;
-  if((S.src==='video'||S.src==='live')&&vid.readyState>=2)ctx.drawImage(vid,ox,oy,bw,bh);
+  if((S.src==='video'||S.src==='live')&&vid.readyState>=2){if(rot&&S.src==='video'){const sw=rot===180?bw:bh,sh=rot===180?bh:bw;ctx.save();ctx.translate(ox+bw/2,oy+bh/2);ctx.rotate(rot*Math.PI/180);ctx.drawImage(vid,-sw/2,-sh/2,sw,sh);ctx.restore()}else ctx.drawImage(vid,ox,oy,bw,bh)}
   else{ctx.fillStyle='#232323';ctx.fillRect(ox,oy+bh*.885,bw,bh*.115);
     ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ox+bw*.05,oy+bh*.885);ctx.lineTo(ox+bw*.95,oy+bh*.885);ctx.stroke()}
   const f=frameAt(S.t);
@@ -906,7 +927,7 @@ if(!EX[EXK])EXK='squat';
 $('ver').textContent='버전 '+APP_VER+(navigator.standalone||matchMedia('(display-mode: standalone)').matches?' (홈 화면 앱)':'');
 if('serviceWorker' in navigator){let reloaded=false;const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloaded||S.src==='video'||S.src==='review'||stream||!$('tprog').hidden)return;reloaded=true;location.reload()})}
 renderData();syncTop();if(DATA_URL&&!embedded&&consent==null)setTimeout(showConsent,1200);
-setExercise(EXK);requestAnimationFrame(loop);
+setExercise(EXK);setTab('pick');requestAnimationFrame(loop);
 }
 </script>
 </body></html>
