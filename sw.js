@@ -3,10 +3,13 @@ const CACHE='squat-coach-v9';
 const FILES=['./','./index.html','./guide.html','./manifest.json','./icon-192.png','./icon-512.png','./vision_bundle.mjs','./pose_model.wasm','./vision_wasm_internal.js','./vision_wasm_internal.wasm','./vision_wasm_nosimd_internal.js','./vision_wasm_nosimd_internal.wasm'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+// Pages: network first so friends get fixes on the next open, cached copy when offline.
+// Engine and model files: cache first, they rarely change and are large.
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
-  e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{
-    if(res.ok&&new URL(e.request.url).origin===location.origin){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}
-    return res;
-  })));
+  const u=new URL(e.request.url);if(u.origin!==location.origin)return;
+  const page=e.request.mode==='navigate'||/\.html$|\/$/.test(u.pathname);
+  const save=res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return res};
+  if(page){e.respondWith(fetch(e.request).then(save).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(h=>h||caches.match('./'))));return}
+  e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(save)));
 });
