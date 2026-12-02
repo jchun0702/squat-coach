@@ -73,6 +73,7 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .menuBtn{display:inline-grid;gap:5px;align-content:center;justify-items:center;width:46px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;padding:0}
 .menuBtn span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--ink)}
 .hrow{align-items:center}
+@media(max-width:860px){.hrow{flex-wrap:nowrap;gap:8px}.hrow h1{font-size:19px;white-space:nowrap}.ver{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.menuBtn{width:40px;height:40px;flex:none}.who{min-height:36px;flex:none}.steps4{margin-top:8px}}
 .sheet{position:fixed;inset:0;z-index:35;background:color-mix(in srgb,#000 45%,transparent);overflow:auto;-webkit-overflow-scrolling:touch}
 .sheet[hidden]{display:none}
 .sheetIn{max-width:640px;margin:0 0 0 auto;min-height:100%;background:var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) 0 calc(24px + env(safe-area-inset-bottom,0px))}
@@ -163,7 +164,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 .srcs li{margin-bottom:6px;overflow-wrap:anywhere}
 .srcs a{color:var(--blue)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;white-space:normal!important}.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:500;color:var(--mute)}}
-@media(max-width:860px){.main,.sum{grid-template-columns:minmax(0,1fr)}.stage{min-height:0;aspect-ratio:4/4.2}.tips{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.main,.sum{grid-template-columns:minmax(0,1fr)}.stage{min-height:260px;aspect-ratio:auto;height:min(calc((100vw - 32px) * 1.05),72vh)}.tips{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.g .num{font-size:24px}.count .num{font-size:56px}}
 </style>
 </head><body>
@@ -222,6 +223,8 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 <section class="band wrap" data-tab="an res">
   <div class="main">
     <div class="stage" id="stage">
+      <!-- iPhone pauses a video it thinks nobody can see, so the video sits in the stage under the drawing canvas -->
+      <video id="vid" playsinline webkit-playsinline muted preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none"></video>
       <canvas id="cv"></canvas>
       <span class="tag" id="tag">예시 (가상 인물)</span>
       <div class="ctrl"><button id="play" type="button">일시정지</button><button id="speed" type="button">1x</button><button id="flip" type="button" hidden>카메라 전환</button><button id="editBtn" type="button">점 고치기</button><button id="voice" type="button">음성 켬</button></div>
@@ -317,7 +320,6 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 </div>
 
 <div class="tprog" id="tprog" hidden role="status" aria-live="polite"><div class="row"><span id="tpMsg"></span><span id="tpStep"></span></div><div class="tb"><i id="tpBar"></i></div></div>
-<video id="vid" playsinline webkit-playsinline muted preload="auto" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1"></video>
 
 <script>
 {
@@ -765,7 +767,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='1.0';
+const APP_VER='1.1';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let anonId=store.get('anonId');if(!anonId){anonId='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);store.set('anonId',anonId)}
 let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',sid=null,sendTimer=null;
@@ -918,8 +920,7 @@ if('serviceWorker' in navigator&&!embedded&&location.protocol!=='file:')navigato
 // ---------- drawing ----------
 function frameAt(t){const F=S.frames;if(!F.length)return null;let lo=0,hi=F.length-1;while(lo<hi){const m=(lo+hi+1)>>1;F[m].t<=t?lo=m:hi=m-1}return F[lo]}
 function draw(){
-  const ex=EX[EXK],W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;
-  if(!W||!H)return;
+  const ex=EX[EXK],W=cv.clientWidth||1,H=cv.clientHeight||1,dpr=devicePixelRatio||1;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#1a1a1a';ctx.fillRect(0,0,W,H);
   let bw=W,bh=W/S.aspect;if(bh>H){bh=H;bw=H*S.aspect}const ox=(W-bw)/2,oy=(H-bh)/2;S.geo={ox,oy,bw,bh};
@@ -1028,6 +1029,7 @@ function loop(now){
   if(S.src==='live'){liveStep(now);draw()}
   else if(S.playing){
     if(S.src==='demo'){S.t+=dt*S.rate;if(S.t>S.dur)S.t=0;draw()}
+    else if(S.src==='video'&&S.frames.length&&vid.paused&&!vid.seeking&&!$('ovl').classList.contains('slim')){S.playing=false;$('play').textContent='재생';draw()}  // the phone stopped playback: show 재생 so one tap starts it
     else if(S.src==='video'&&S.frames.length&&!vid.paused){S.t=vid.currentTime;if(vid.ended||S.t>=S.dur-.05){vid.currentTime=0;vid.play().catch(()=>{})}draw()}
   }
   requestAnimationFrame(loop);
