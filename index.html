@@ -141,7 +141,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 .consent{position:fixed;inset:auto 0 0 0;z-index:40;padding:12px max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--ink) 25%,transparent)}
 .cbox{max-width:640px;margin:0 auto;background:var(--bg);color:var(--ink);border-radius:14px;padding:18px 20px;box-shadow:0 -2px 24px rgba(0,0,0,.25)}
 .cbox h3{margin:0 0 8px;font-size:18px}.cbox p{margin:0 0 10px;font-size:15px}.cbox .small{font-size:13px;color:var(--mute)}
-.chk{display:flex;gap:8px;align-items:center;font-size:15px;margin-bottom:10px}.chk input{width:20px;height:20px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;margin-bottom:10px}.chk input{width:22px;height:22px;flex:none;accent-color:var(--red)}
 .fine ul{padding-left:20px}.fine li{margin-bottom:4px}
 .prep{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding-bottom:0}
 .steps{margin:0;padding-left:22px}.steps li{margin-bottom:8px}.steps b{font-weight:700}
@@ -151,6 +151,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 .note{margin:-6px 0 10px;font-size:14px;color:var(--mute)}
 .bform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
 .bform label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.bform select{font:16px "IBM Plex Sans KR",sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 .bform input{font:16px "IBM Plex Sans KR",sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 .bform input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
 .bread{margin:12px 0 0;padding-left:20px;font-size:15px}.bread li{margin-bottom:6px}
@@ -177,6 +178,14 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 
 <section class="band wrap" data-tab="pick">
   <p class="lede" style="margin-top:0">어떤 운동을 할까요? 고르면 하는 방법부터 보여 드려요. 영상은 폰 밖으로 나가지 않습니다.</p>
+  <details class="appuse" id="appUse" style="margin:0 0 14px"><summary>처음이라면: 앱 쓰는 법</summary>
+    <ol class="steps small">
+      <li><b>운동</b>: 아래에서 운동을 고르면 하는 방법과 폰 세울 위치가 나옵니다.</li>
+      <li><b>방법</b>: 자세를 읽어 보고, 아래 "내 몸 비율"에 키와 뼈 길이, 나이대 등을 넣으면 체형에 맞춰 판정합니다. 몰라도 비워 두면 됩니다.</li>
+      <li><b>분석</b>: 안내된 위치에 폰을 세우고 찍은 영상을 불러오거나 "실시간 분석"을 누릅니다. 분석하는 동안 뼈대가 영상 위에 그려집니다.</li>
+      <li><b>결과</b>: 반복마다 맞음, 틀림을 눌러 주세요. 점이 어긋나면 "점 고치기"로 옮기고, 영상 아래 버튼으로 느리게 보거나 그래프를 끌어 장면을 찾습니다.</li>
+    </ol>
+  </details>
   <div class="exs grid" id="exs" role="group" aria-label="운동 선택"></div>
   <label class="ctop" id="ctop" hidden><input type="checkbox" id="cTop"><span>익명 숫자 기록 보내기 (영상은 안 보냄, 만 14세 이상) <a href="info.html#privacy">자세히</a></span></label>
 </section>
@@ -196,14 +205,6 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   <div>
     <h2 id="howTitle">하는 방법</h2>
     <ol class="steps" id="howSteps"></ol>
-    <details class="appuse"><summary>앱 쓰는 법</summary>
-      <ol class="steps small">
-        <li>위에서 운동을 고릅니다. 하는 방법과 촬영 위치가 바로 바뀝니다.</li>
-        <li>"내 몸 비율"에 키와 뼈 길이를 넣습니다. 모르면 비워 두세요. 영상을 넣으면 앱이 영상에서 비율을 재서 씁니다.</li>
-        <li>안내된 위치에 폰을 세우고 "실시간 분석"을 누르거나, 찍은 영상을 불러옵니다.</li>
-        <li>반복 카드를 누르면 그 순간의 자세가 나옵니다. 요약의 첫 문장부터 고치면 됩니다.</li>
-      </ol>
-    </details>
   </div>
   <div class="body">
     <h2>내 몸 비율</h2>
@@ -217,6 +218,11 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
       <label>아래팔 (팔꿈치~손목)<input id="b_farm" type="number" inputmode="decimal" placeholder="cm"></label>
     </div>
     <div class="btns" style="margin-top:10px"><button class="btn" id="bEst" type="button">영상에서 추정</button><button class="btn" id="bClear" type="button">지우기</button></div>
+    <div class="bform" style="margin-top:10px">
+      <label>나이대<select id="b_age"><option value="">선택 안 함</option><option>14~19</option><option>20대</option><option>30대</option><option>40대</option><option>50대</option><option>60대 이상</option></select></label>
+      <label>성별<select id="b_sex"><option value="">선택 안 함</option><option value="m">남성</option><option value="f">여성</option></select></label>
+      <label>이 운동 경력<select id="b_exp"><option value="">선택 안 함</option><option value="0">1년 미만</option><option value="1">1~3년</option><option value="3">3년 이상</option></select></label>
+    </div>
     <ul class="bread" id="bodyRead"></ul>
   </div>
 </section>
@@ -262,6 +268,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
     <h3>이번 판정, 어땠나요?</h3>
     <p class="note">반복 카드마다 맞음, 틀림을 눌러 주세요. 다음 판정을 다듬는 데 씁니다.</p>
     <div class="btns" id="fbAll"><button class="btn" type="button" data-v="2">대체로 맞아요</button><button class="btn" type="button" data-v="1">조금 틀려요</button><button class="btn" type="button" data-v="0">많이 틀려요</button></div>
+    <label class="fbnote">이번에 든 무게 (kg, 선택)<input id="fbKg" type="number" inputmode="decimal" min="0" max="500" placeholder="예: 60"></label>
     <label class="fbnote">한 줄 메모 (이 폰에만 저장)<textarea id="fbNote" rows="2" placeholder="예: 3회는 충분히 앉았는데 얕다고 나옴"></textarea></label>
     <p class="note" id="fbSaved"></p>
   </div>
@@ -316,9 +323,10 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 <div class="consent" id="consent" hidden role="dialog" aria-labelledby="cTitle">
   <div class="cbox">
     <h3 id="cTitle">앱을 더 정확하게 만드는 데 도와주시겠어요?</h3>
-    <p>동의하시면 분석이 끝날 때마다 <b>영상이 아닌 숫자 요약</b>만 익명으로 보내집니다. 운동 종류, 반복 횟수, 반복마다 잰 관절 각도와 속도, 앱이 알려 준 고칠 점, 그 판정에 남긴 맞음 틀림 표시입니다. 직접 쓴 메모와 사용자 이름은 보내지 않습니다. 이름, 얼굴, 영상, 키나 cm 길이는 보내지 않습니다.</p>
-    <label class="chk"><input type="checkbox" id="cBody"> 체형 비율도 함께 보내기 (예: 넙다리 대 몸통 1.04, 선택)</label>
-    <p class="small">만 14세 미만은 동의할 수 없습니다. 한 번만 묻고, 화면 위 체크칸이나 맨 아래 "익명 기록 설정"에서 언제든 바꿀 수 있습니다. 자세한 내용은 <a href="info.html#privacy" style="color:inherit">개인정보 처리 안내</a>에 있습니다.</p>
+    <p>동의하시면 분석이 끝날 때마다 <b>영상이 아닌 숫자 요약</b>만 익명으로 보내집니다. 운동 종류, 반복 횟수, 반복마다 잰 관절 각도와 속도, 앱이 알려 준 고칠 점, 그 판정에 남긴 맞음 틀림 표시, 적어 준 무게입니다. 직접 쓴 메모, 사용자 이름, 얼굴, 영상은 보내지 않습니다.</p>
+    <label class="chk"><input type="checkbox" id="cBody"> 신체 정보도 함께 보내기 (선택): 키는 5cm 단위, 뼈 길이는 1cm 단위로 반올림해서, 그리고 적어 준 나이대, 성별, 운동 경력. 체형에 맞는 자세를 찾는 연구에 씁니다.</label>
+    <p class="small" id="cNew" hidden>보내는 항목이 늘어서 다시 여쭙니다. 고르기 전까지는 예전에 동의한 항목만 보냅니다.</p>
+    <p class="small">만 14세 미만은 동의할 수 없습니다. 보내는 항목이 바뀔 때만 다시 묻고, 화면 위 체크칸이나 맨 아래 "익명 기록 설정"에서 언제든 바꿀 수 있습니다. 자세한 내용은 <a href="info.html#privacy" style="color:inherit">개인정보 처리 안내</a>에 있습니다.</p>
     <div class="btns"><button class="btn pri" id="cYes" type="button">동의하고 보내기</button><button class="btn" id="cNo" type="button">보내지 않기</button></div>
   </div>
 </div>
@@ -771,15 +779,17 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='1.2';
+const APP_VER='1.3';
+// the how-to opens by itself only on the first visit
+try{if(!localStorage.getItem('seenUse')){document.getElementById('appUse').open=true;localStorage.setItem('seenUse','1')}}catch(e){}
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let anonId=store.get('anonId');if(!anonId){anonId='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);store.set('anonId',anonId)}
-let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',sid=null,sendTimer=null;
-function showConsent(){if(!DATA_URL||embedded)return;$('cBody').checked=bodyOk;$('consent').hidden=false}
+let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',consentV=store.get('consentV'),sid=null,sendTimer=null;
+function showConsent(){if(!DATA_URL||embedded)return;$('cBody').checked=bodyOk&&consentV==='2';$('cNew').hidden=!(consent==='yes'&&consentV!=='2');$('consent').hidden=false}
 function renderData(){if(!DATA_URL||embedded)return;$('dataSec').hidden=false;
-  $('dataState').textContent=(consent==='yes'?'익명 기록을 보내고 있습니다'+(bodyOk?' (체형 비율 포함).':' (체형 비율 제외).'):'익명 기록을 보내지 않습니다.')+' 익명 기기 번호: '+anonId}
-$('cYes').onclick=()=>{consent='yes';bodyOk=$('cBody').checked;store.set('consent','yes');store.set('consentBody',bodyOk?'1':'0');$('consent').hidden=true;renderData();syncTop();queueSend()};
-$('cNo').onclick=()=>{consent='no';store.set('consent','no');$('consent').hidden=true;renderData();syncTop()};
+  $('dataState').textContent=(consent==='yes'?'익명 기록을 보내고 있습니다'+(bodyOk?(consentV==='2'?' (신체 정보 포함).':' (체형 비율 포함).'):' (신체 정보 제외).'):'익명 기록을 보내지 않습니다.')+' 익명 기기 번호: '+anonId}
+$('cYes').onclick=()=>{consent='yes';bodyOk=$('cBody').checked;consentV='2';store.set('consentV','2');store.set('consent','yes');store.set('consentBody',bodyOk?'1':'0');$('consent').hidden=true;renderData();syncTop();queueSend()};
+$('cNo').onclick=()=>{consent='no';consentV='2';store.set('consentV','2');store.set('consent','no');$('consent').hidden=true;renderData();syncTop()};
 $('dataChange').onclick=showConsent;
 function syncTop(){if(!DATA_URL||embedded)return;$('ctop').hidden=false;$('cTop').checked=consent==='yes'}
 $('cTop').onchange=e=>{consent=e.target.checked?'yes':'no';store.set('consent',consent);renderData();syncTop();queueSend()};
@@ -791,8 +801,14 @@ function summary(){
   const g=segs();
   return{v:1,app:APP_VER,id:anonId,sid,ex:EXK,view:S.view,mode:S.src==='video'?'video':'live',n:S.reps.length,
     reps:S.reps.map((r,i)=>({g:r.grade,dn:r1(r.down),up:r1(r.up),k:r.k,i:r.issues.map(x=>x[0]),f:fbRep(i)})),fb:curHist?curHist.fb.all:null,ed:S.frames.filter(f=>f.edited).length,
+    kg:curHist&&curHist.kg>0?Math.round(curHist.kg*2)/2:null,
+    who:bodyOk&&consentV==='2'?who():null,
     body:bodyOk&&g.src!=='std'?{src:g.src,thigh_trunk:r1(g.thigh/g.trunk*100)/100,thigh_shank:r1(g.thigh/g.shank*100)/100,uarm_farm:r1(g.uarm/g.farm*100)/100,arm_trunk:r1((g.uarm+g.farm)/g.trunk*100)/100}:null};
 }
+// body details for version-2 consent, rounded so a row does not point to one person
+function who(){const o={},H=+PROF.H;if(H>0)o.h=Math.round(H/5)*5;
+  const L={};SEGS.forEach(k=>{if(+PROF[k]>0)L[k]=Math.round(+PROF[k])});if(Object.keys(L).length)o.len=L;
+  if(PROF.age)o.age=PROF.age;if(PROF.sex)o.sex=PROF.sex;if(PROF.exp!=null&&PROF.exp!=='')o.exp=PROF.exp;return Object.keys(o).length?o:null}
 function queueSend(){
   if(!DATA_URL||consent!=='yes'||embedded)return;
   if(!(S.src==='video'||S.src==='review')||!S.reps.length)return;
@@ -810,8 +826,9 @@ const fbRep=i=>curHist&&curHist.fb.reps[i]!=null?curHist.fb.reps[i]:null;
 function fbSaved(){$('fbSaved').textContent=curHist?'의견을 이 폰에 저장했습니다.'+(consent==='yes'?' 익명 숫자 기록에도 맞음, 틀림 표시가 함께 갑니다.':''):''}
 function renderFb(){const show=!!curHist&&S.src!=='demo';$('fbBox').hidden=!show;if(!show)return;
   $('fbAll').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',curHist.fb.all===+b.dataset.v));
-  if(document.activeElement!==$('fbNote'))$('fbNote').value=curHist.fb.note||''}
+  if(document.activeElement!==$('fbNote'))$('fbNote').value=curHist.fb.note||'';if(document.activeElement!==$('fbKg'))$('fbKg').value=curHist.kg||''}
 $('fbAll').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!curHist)return;const v=+b.dataset.v;curHist.fb.all=curHist.fb.all===v?null:v;saveUsers();renderFb();fbSaved();queueSend()});
+$('fbKg').addEventListener('change',e=>{if(!curHist)return;const v=parseFloat(e.target.value);curHist.kg=v>0&&v<=500?v:null;saveUsers();fbSaved();queueSend()});
 $('fbNote').addEventListener('change',e=>{if(!curHist)return;curHist.fb.note=e.target.value.slice(0,300);saveUsers();fbSaved()});
 
 // ---------- live camera ----------
@@ -1029,9 +1046,11 @@ function renderBody(){
   L.push(`팔 전체 대 몸통 ${at.toFixed(2)} (표준 ${((STD.uarm+STD.farm)/STD.trunk).toFixed(2)}). `+(cmp(at,(STD.uarm+STD.farm)/STD.trunk,'팔이 긴 편이라 데드리프트에서 엉덩이를 덜 내리고 시작할 수 있고, 프레스와 벤치는 바가 움직이는 거리가 깁니다.','팔이 짧은 편이라 데드리프트에서 엉덩이를 더 내려야 바를 잡을 수 있습니다.')||'표준에 가깝습니다.'));
   $('bodyRead').innerHTML=L.map(x=>`<li>${x}</li>`).join('');
   ['H',...SEGS].forEach(k=>{const el=$('b_'+k);if(el&&document.activeElement!==el)el.value=PROF[k]||''});
+  ['age','sex','exp'].forEach(k=>$('b_'+k).value=PROF[k]==null?'':PROF[k]);
 }
 function saveProf(){CU().prof=PROF;saveUsers()}
 ['H',...SEGS].forEach(k=>$('b_'+k).addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>0)PROF[k]=v;else delete PROF[k];saveProf();analyse();renderAll();queueSend()}));
+['age','sex','exp'].forEach(k=>$('b_'+k).addEventListener('change',e=>{if(e.target.value==='')delete PROF[k];else PROF[k]=e.target.value;saveProf();queueSend()}));
 $('bClear').onclick=()=>{PROF={};saveProf();analyse();renderAll()};
 $('bEst').onclick=()=>{
   if(!S.segs||S.src==='demo'){$('bodySrc').textContent='먼저 내 영상을 불러오거나 실시간 분석을 한 세트 해 주세요. 그 영상에서 길이를 잽니다.';return}
@@ -1054,7 +1073,7 @@ if(!EX[EXK])EXK='squat';
 $('ver').textContent='버전 '+APP_VER+(navigator.standalone||matchMedia('(display-mode: standalone)').matches?' (홈 화면 앱)':'');
 if('serviceWorker' in navigator){let reloaded=false;const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloaded||S.src==='video'||S.src==='review'||stream||!$('tprog').hidden)return;reloaded=true;location.reload()})}
 renderUsers();
-renderData();syncTop();if(DATA_URL&&!embedded&&consent==null)setTimeout(showConsent,1200);
+renderData();syncTop();if(DATA_URL&&!embedded&&(consent==null||(consent==='yes'&&consentV!=='2')))setTimeout(showConsent,1200);  // ask again once: version 2 sends more items
 setExercise(EXK);setTab('pick');requestAnimationFrame(loop);
 }
 </script>
