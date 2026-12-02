@@ -66,6 +66,27 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .steps4 button[aria-current=page]{border-color:var(--red);color:var(--ink);background:var(--bg)}.steps4 button[aria-current=page] i{background:var(--red);color:#fff}
 .steps4 button:active{transform:scale(.97)}
 .exs.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;overflow:visible}
+.who{margin-left:auto;min-height:40px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:500 14px "IBM Plex Sans KR",sans-serif;cursor:pointer;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menuBtn{display:inline-grid;gap:5px;align-content:center;justify-items:center;width:46px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;padding:0}
+.menuBtn span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--ink)}
+.hrow{align-items:center}
+.sheet{position:fixed;inset:0;z-index:35;background:color-mix(in srgb,#000 45%,transparent);overflow:auto;-webkit-overflow-scrolling:touch}
+.sheet[hidden]{display:none}
+.sheetIn{max-width:640px;margin:0 0 0 auto;min-height:100%;background:var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) 0 calc(24px + env(safe-area-inset-bottom,0px))}
+.sheetTop{display:flex;justify-content:space-between;align-items:center;padding:0 16px}.sheetTop h2{margin:0}
+.msec{padding:14px 16px;border-bottom:1px solid var(--line)}.msec h3{margin:0 0 6px;font-size:18px}
+.sheet .band{padding-left:16px;padding-right:16px}
+.ulist{display:grid;gap:6px}.ulist button{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.ulist button[aria-current=true]{border-color:var(--red);background:var(--bg)}
+.hitem{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.hitem b{font-size:15px}.hitem .note{margin:2px 0 0}
+.edithint{position:absolute;left:12px;right:12px;top:52px;margin:0;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.7);color:#fff;font-size:14px;z-index:2}
+.edithint[hidden]{display:none}
+#editBtn[aria-pressed=true]{background:#ff4d55;color:#fff}
+.fb{margin-top:22px;padding:16px;border-radius:14px;background:var(--panel)}.fb h3{margin:0 0 4px;font-size:18px}
+.fb .btn[aria-pressed=true],.rfb button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fbnote{display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--mute)}.fbnote textarea{font:15px "IBM Plex Sans KR",sans-serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.repw{display:grid;gap:6px}
+.rfb{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}.rfb button{min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}
 .exs.grid .ex{min-height:72px;border-radius:14px;font-size:17px;font-weight:700;white-space:normal}
 .ovl .step{font-size:14px;opacity:.8}.ovl .msg{font-size:20px;font-weight:700;line-height:1.35}
 .ovl .big{width:min(320px,80%);height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
@@ -145,7 +166,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 </head><body>
 
 <header class="band wrap hdr">
-  <div class="hrow"><h1>운동 자세 코치</h1><p class="ver" id="ver"></p></div>
+  <div class="hrow"><h1>운동 자세 코치</h1><p class="ver" id="ver"></p><button class="who" id="whoBtn" type="button"></button><button class="menuBtn" id="menuBtn" type="button" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>
   <nav class="steps4" aria-label="단계"><button type="button" data-go="pick"><i>1</i>운동</button><button type="button" data-go="how"><i>2</i>방법</button><button type="button" data-go="an"><i>3</i>분석</button><button type="button" data-go="res"><i>4</i>결과</button></nav>
 </header>
 
@@ -195,12 +216,13 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   </div>
 </section>
 
-<section class="band wrap" data-tab="an">
+<section class="band wrap" data-tab="an res">
   <div class="main">
     <div class="stage" id="stage">
       <canvas id="cv"></canvas>
       <span class="tag" id="tag">예시 (가상 인물)</span>
-      <div class="ctrl"><button id="play" type="button">일시정지</button><button id="speed" type="button">1x</button><button id="flip" type="button" hidden>카메라 전환</button><button id="voice" type="button">음성 켬</button></div>
+      <div class="ctrl"><button id="play" type="button">일시정지</button><button id="speed" type="button">1x</button><button id="flip" type="button" hidden>카메라 전환</button><button id="editBtn" type="button">점 고치기</button><button id="voice" type="button">음성 켬</button></div>
+      <p class="edithint" id="editHint" hidden>점을 손가락으로 끌어 실제 관절 위치에 맞추세요. 놓으면 다시 계산합니다.</p>
       <div class="prog"><i id="bar"></i></div>
       <div class="ovl" id="ovl" hidden aria-live="polite"><div class="step" id="ovStep"></div><div class="msg" id="ovMsg"></div><div class="big" id="ovBigW"><i id="ovBig"></i></div><button class="btn" id="ovBtn" type="button" hidden>결과 보기</button></div>
     </div>
@@ -226,6 +248,13 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
     <div><p id="sumMain" style="font-size:18px;font-weight:700;margin:0 0 10px"></p><ul id="sumList"></ul></div>
     <div class="reps" id="reps"></div>
   </div>
+  <div class="fb" id="fbBox">
+    <h3>이번 판정, 어땠나요?</h3>
+    <p class="note">반복 카드마다 맞음, 틀림을 눌러 주세요. 다음 판정을 다듬는 데 씁니다.</p>
+    <div class="btns" id="fbAll"><button class="btn" type="button" data-v="2">대체로 맞아요</button><button class="btn" type="button" data-v="1">조금 틀려요</button><button class="btn" type="button" data-v="0">많이 틀려요</button></div>
+    <label class="fbnote">한 줄 메모 (이 폰에만 저장)<textarea id="fbNote" rows="2" placeholder="예: 3회는 충분히 앉았는데 얕다고 나옴"></textarea></label>
+    <p class="note" id="fbSaved"></p>
+  </div>
   <div class="btns" style="margin-top:20px"><button class="btn pri" type="button" data-go="an">다시 분석하기</button><button class="btn" type="button" data-go="how">운동 방법 다시 보기</button><button class="btn" type="button" data-go="pick">다른 운동 고르기</button></div>
 </section>
 
@@ -237,9 +266,27 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 
 <div hidden><h2 id="rulesTitle"></h2><table id="rules"></table><ol id="srcs"></ol></div>
 
-<div data-tab="pick">
-<section class="band wrap">
-  <h2 style="font-size:20px">더보기</h2>
+<div class="sheet" id="menu" hidden role="dialog" aria-label="메뉴">
+<div class="sheetIn">
+<div class="sheetTop"><h2>메뉴</h2><button class="btn" id="menuClose" type="button">닫기</button></div>
+<section class="msec">
+  <h3>사용자</h3>
+  <p class="note">신체 길이와 기록은 사용자별로 이 폰에만 저장됩니다. 로그인은 없습니다.</p>
+  <div class="ulist" id="ulist"></div>
+  <div class="btns" style="margin-top:8px"><button class="btn" id="uNew" type="button">사용자 추가</button><button class="btn" id="uRename" type="button">이름 바꾸기</button><button class="btn" id="uBody" type="button">내 몸 비율 입력</button></div>
+</section>
+<section class="msec">
+  <h3>내 기준</h3>
+  <p class="note">반복 카드에서 "틀림"을 누른 점이 세 번 넘게 쌓이면, 그 점은 이 사용자에게만 약하게 봅니다. 전체 기준은 모인 의견을 검토한 뒤 바뀝니다.</p>
+  <div id="tuneList"></div>
+  <div class="btns" style="margin-top:8px"><button class="btn" id="tuneReset" type="button">내 기준 처음으로</button></div>
+</section>
+<section class="msec">
+  <h3>내 기록</h3>
+  <div id="hist"></div>
+</section>
+<section class="msec">
+  <h3>더보기</h3>
   <div class="btns"><a class="btn" href="guide.html" style="text-decoration:none">설명서</a><a class="btn" href="info.html" style="text-decoration:none">기준과 근거 논문</a><button class="btn" id="shareBtn" type="button">친구에게 보내기</button></div>
 </section>
 <section class="band wrap fine" id="dataSec" hidden>
@@ -253,12 +300,13 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   <p>이 도구는 일반적인 운동 코칭용입니다. 통증이나 부상을 진단하지 않으며, 운동 중 통증이 있으면 멈추고 전문가와 상담하세요. 관절 위치는 카메라 영상으로 추정한 값이라 실제와 몇 도 차이가 날 수 있고, 등이 둥글게 말리는지처럼 관절 점만으로 알 수 없는 부분은 재지 않습니다. 무거운 무게는 혼자 하지 말고 보조자와 함께 하세요. 기준 숫자 중 논문에 직접 나오지 않는 값은 앱 기준이라고 따로 밝혔습니다. 분석은 MediaPipe 자세 인식 모델로 이 기기 안에서만 이루어지며 영상은 어디에도 전송되지 않습니다.</p>
 </section>
 </div>
+</div>
 
 
 <div class="consent" id="consent" hidden role="dialog" aria-labelledby="cTitle">
   <div class="cbox">
     <h3 id="cTitle">앱을 더 정확하게 만드는 데 도와주시겠어요?</h3>
-    <p>동의하시면 분석이 끝날 때마다 <b>영상이 아닌 숫자 요약</b>만 익명으로 보내집니다. 운동 종류, 반복 횟수, 반복마다 잰 관절 각도와 속도, 앱이 알려 준 고칠 점입니다. 이름, 얼굴, 영상, 키나 cm 길이는 보내지 않습니다.</p>
+    <p>동의하시면 분석이 끝날 때마다 <b>영상이 아닌 숫자 요약</b>만 익명으로 보내집니다. 운동 종류, 반복 횟수, 반복마다 잰 관절 각도와 속도, 앱이 알려 준 고칠 점, 그 판정에 남긴 맞음 틀림 표시입니다. 직접 쓴 메모와 사용자 이름은 보내지 않습니다. 이름, 얼굴, 영상, 키나 cm 길이는 보내지 않습니다.</p>
     <label class="chk"><input type="checkbox" id="cBody"> 체형 비율도 함께 보내기 (예: 넙다리 대 몸통 1.04, 선택)</label>
     <p class="small">만 14세 미만은 동의할 수 없습니다. 한 번만 묻고, 화면 위 체크칸이나 맨 아래 "익명 기록 설정"에서 언제든 바꿀 수 있습니다. 자세한 내용은 <a href="info.html#privacy" style="color:inherit">개인정보 처리 안내</a>에 있습니다.</p>
     <div class="btns"><button class="btn pri" id="cYes" type="button">동의하고 보내기</button><button class="btn" id="cNo" type="button">보내지 않기</button></div>
@@ -277,7 +325,7 @@ function ov(step,msg,pct,btn){const t=$('tprog');t.hidden=false;$('tpMsg').textC
   const o=$('ovl');o.hidden=false;$('ovStep').textContent=step||'';$('ovMsg').textContent=msg||'';
   $('ovBigW').hidden=pct==null;if(pct!=null)$('ovBig').style.width=Math.max(2,pct)+'%';$('ovBtn').hidden=!btn}
 function ovHide(){$('ovl').hidden=true;$('tprog').hidden=true}
-function setTab(k){document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=e.dataset.tab!==k);
+function setTab(k){document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=!e.dataset.tab.split(' ').includes(k));
   document.querySelectorAll('.steps4 button').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));curTab=k;
   scrollTo(0,0);requestAnimationFrame(()=>{try{drawChart();draw()}catch(e){}})}
 let curTab='pick';document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setTab(b.dataset.go));
@@ -341,7 +389,12 @@ const SRC={
 // segment lengths as a fraction of height (Winter 2009, from Drillis and Contini)
 const STD={trunk:.288,thigh:.245,shank:.246,uarm:.186,farm:.146};
 const SEGS=['trunk','thigh','shank','uarm','farm'];
-let PROF={};try{PROF=JSON.parse(localStorage.getItem('prof')||'{}')||{}}catch(e){PROF={}}
+// Users live only on this phone: name, body lengths, past analyses with the user's own feedback.
+let USERS=null;try{USERS=JSON.parse(localStorage.getItem('users')||'null')}catch(e){}
+if(!USERS||!Array.isArray(USERS.list)||!USERS.list.length){let old={};try{old=JSON.parse(localStorage.getItem('prof')||'{}')||{}}catch(e){}USERS={cur:'u1',list:[{id:'u1',name:'나',prof:old,hist:[]}]}}
+const CU=()=>USERS.list.find(u=>u.id===USERS.cur)||USERS.list[0];
+let PROF=CU().prof||{},curHist=null;
+function saveUsers(){try{localStorage.setItem('users',JSON.stringify(USERS))}catch(e){}}
 function segs(){
   const H=+PROF.H||0,o={},src={};
   SEGS.forEach(k=>{if(+PROF[k]>0){o[k]=+PROF[k];src[k]='input'}else if(S.segs&&S.src!=='demo'){o[k]=S.segs[k];src[k]='video'}else{o[k]=STD[k]*(H||175);src[k]='std'}});
@@ -528,6 +581,7 @@ function buildRep(F,h,a,b){
   const r={t0:F[a].t,t1:F[b].t,tb:F[bi].t,down:F[bi].t-F[a].t,up:F[b].t-F[bi].t,issues:[],rows:[],grade:'ok',label:'좋음',
     min:k=>Math.min(...F.slice(a,b+1).map(f=>f.m[k]))};
   EX[EXK].judge(r,F,a,bi,b);
+  const tu=tuneOf(EXK);r.soft=r.issues.filter(([k])=>(tu[k]||0)>=3);if(r.soft.length){r.issues=r.issues.filter(([k])=>(tu[k]||0)<3);[r.grade,r.label]=byIssues(r)}
   const m=F[bi].m,k={};['knee','hip','trunk','shin','thighA','elbow','forearm','touch','barMid','barTorso','lean','shAhead','kneeToe'].forEach(x=>k[x]=Math.round(m[x]*10)/10);r.k=k;r.min=undefined;return r;
 }
 
@@ -630,7 +684,7 @@ function unlockVideo(){const tok=++playTok;try{const p=vid.play();if(p&&p.then)p
 async function loadVideo(file){
   if(!file)return;
   if(stream)stopLive(true);
-  S.playing=false;
+  S.playing=false;editOn=false;$('editBtn').setAttribute('aria-pressed','false');$('editHint').hidden=true;cv.style.touchAction='';
   try{
     $('status').textContent='영상을 여는 중입니다.';$('bar').style.width='0%';
     ov('1/3 단계','영상을 여는 중입니다',3);toStage();
@@ -645,7 +699,7 @@ async function loadVideo(file){
     S={...S,src:'video',frames:[],reps:[],dur,aspect:vid.videoWidth/vid.videoHeight,t:0};
     $('tag').textContent='내 영상';
     rot=0;const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    let ts=LTS+1,base=LTS+1,found=0,blanks=0,mode=IOS?'play':'seek',restarts=0,rotTried=false;
+    let ts=LTS+1,base=LTS+1,found=0,blanks=0,mode='seek',restarts=0,rotTried=false,triedSeek=false;  // seeking gives the same frames every run; playing is the fallback for phones that return empty frames
     const pct=t=>Math.round(t/dur*100);
     // Nobody found: try the current frame turned 90 degrees either way. A sideways phone video shows up as a lying person.
     const probeRot=async()=>{rotTried=true;const hit=r=>{ts+=50;LTS=ts;const res=lm.detectForVideo(grab(r),ts);return res.landmarks&&res.landmarks[0]?1:0};
@@ -682,6 +736,7 @@ async function loadVideo(file){
             if(t-last>=step*.9){last=t;await one(t)}}catch(e){end=true;clearInterval(iv);rej(e)}busy=false},20)});
         vid.pause();
       }
+      if(!redo&&mode==='play'&&found<F.length*.3&&!triedSeek&&blanks<F.length*.5){triedSeek=true;mode='seek';redo=true}
       if(!redo&&found<F.length*.3&&!rotTried&&await probeRot())redo=true;
       if(!redo&&!found&&lmMake&&restarts<1){landmarker=lm=await lmMake();lmMake=null;engine='CPU';restarts++;redo=true}  // nothing found at all: try once more on CPU
       if(!redo)break;
@@ -704,7 +759,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='0.8';
+const APP_VER='0.9';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let anonId=store.get('anonId');if(!anonId){anonId='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);store.set('anonId',anonId)}
 let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',sid=null,sendTimer=null;
@@ -723,7 +778,7 @@ const r1=v=>typeof v==='number'&&isFinite(v)?Math.round(v*10)/10:null;
 function summary(){
   const g=segs();
   return{v:1,app:APP_VER,id:anonId,sid,ex:EXK,view:S.view,mode:S.src==='video'?'video':'live',n:S.reps.length,
-    reps:S.reps.map(r=>({g:r.grade,dn:r1(r.down),up:r1(r.up),k:r.k,i:r.issues.map(x=>x[0])})),
+    reps:S.reps.map((r,i)=>({g:r.grade,dn:r1(r.down),up:r1(r.up),k:r.k,i:r.issues.map(x=>x[0]),f:fbRep(i)})),fb:curHist?curHist.fb.all:null,ed:S.frames.filter(f=>f.edited).length,
     body:bodyOk&&g.src!=='std'?{src:g.src,thigh_trunk:r1(g.thigh/g.trunk*100)/100,thigh_shank:r1(g.thigh/g.shank*100)/100,uarm_farm:r1(g.uarm/g.farm*100)/100,arm_trunk:r1((g.uarm+g.farm)/g.trunk*100)/100}:null};
 }
 function queueSend(){
@@ -734,7 +789,18 @@ function queueSend(){
     fetch(DATA_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body}).catch(()=>{});
   },3000);
 }
-function afterAnalysis(){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,5);queueSend()}
+function afterAnalysis(){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  if(S.reps.length&&(S.src==='video'||S.src==='review')){const u=CU();u.hist=u.hist||[];curHist={id:sid,at:Date.now(),ex:EXK,src:S.src,n:0,g:[],fb:{all:null,reps:[],note:''}};u.hist.unshift(curHist);if(u.hist.length>100)u.hist.length=100;updHist()}else curHist=null;
+  renderReps();queueSend()}
+function updHist(){if(!curHist)return;curHist.n=S.reps.length;curHist.g=S.reps.map(r=>r.grade);curHist.ex=EXK;curHist.edits=S.frames.filter(f=>f.edited).length;saveUsers()}
+function tuneOf(ex){const u=CU();u.tune=u.tune||{};return u.tune[ex]=u.tune[ex]||{}}
+const fbRep=i=>curHist&&curHist.fb.reps[i]!=null?curHist.fb.reps[i]:null;
+function fbSaved(){$('fbSaved').textContent=curHist?'의견을 이 폰에 저장했습니다.'+(consent==='yes'?' 익명 숫자 기록에도 맞음, 틀림 표시가 함께 갑니다.':''):''}
+function renderFb(){const show=!!curHist&&S.src!=='demo';$('fbBox').hidden=!show;if(!show)return;
+  $('fbAll').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',curHist.fb.all===+b.dataset.v));
+  if(document.activeElement!==$('fbNote'))$('fbNote').value=curHist.fb.note||''}
+$('fbAll').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!curHist)return;const v=+b.dataset.v;curHist.fb.all=curHist.fb.all===v?null:v;saveUsers();renderFb();fbSaved();queueSend()});
+$('fbNote').addEventListener('change',e=>{if(!curHist)return;curHist.fb.note=e.target.value.slice(0,300);saveUsers();fbSaved()});
 
 // ---------- live camera ----------
 let stream=null,liveT0=0,lastDet=0,lastAna=0,spoken=0,voiceOn=true,facing='environment';
@@ -797,7 +863,7 @@ $('exs').innerHTML=Object.entries(EX).map(([k,e])=>`<button class="ex" type="but
 $('exs').querySelectorAll('.ex').forEach(b=>b.onclick=()=>{setExercise(b.dataset.k);setTab('how')});
 $('pick').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
 $('rec').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
-$('demoBtn').onclick=()=>{makeDemo();ovHide();toStage();$('status').textContent='예시를 재생하고 있습니다.'};
+$('demoBtn').onclick=()=>{setEdit(false);curHist=null;makeDemo();ovHide();toStage();$('status').textContent='예시를 재생하고 있습니다.'};
 $('tprog').onclick=()=>$('stage').scrollIntoView({behavior:'smooth',block:'center'});
 $('ovBtn').onclick=()=>{ovHide();setTab('res')};
 $('liveBtn').onclick=()=>{if(stream)stopLive();else{toStage();startLive()}};
@@ -805,6 +871,39 @@ $('flip').onclick=()=>{facing=facing==='environment'?'user':'environment';startL
 $('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').textContent=voiceOn?'음성 켬':'음성 끔';if(!voiceOn&&'speechSynthesis' in window)speechSynthesis.cancel()};
 $('play').onclick=()=>{S.playing=!S.playing;if(S.src==='video'){S.playing?vid.play().catch(()=>{}):vid.pause()}$('play').textContent=S.playing?'일시정지':'재생'};
 $('speed').onclick=()=>{S.rate=S.rate===1?0.5:1;vid.playbackRate=S.rate;$('speed').textContent=S.rate+'x'};
+// ---------- fix joints by hand ----------
+let editOn=false,drag=null;
+function setEdit(on){editOn=on&&(S.src==='video'||S.src==='review');$('editBtn').setAttribute('aria-pressed',editOn);$('editHint').hidden=!editOn;cv.style.touchAction=editOn?'none':'';
+  if(editOn){S.playing=false;vid.pause();$('play').textContent='재생'}draw()}
+$('editBtn').onclick=()=>{if(!(S.src==='video'||S.src==='review')){$('status').textContent='내 영상을 분석한 뒤에 점을 고칠 수 있습니다.';return}setEdit(!editOn)};
+const cvXY=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{if(!editOn||!S.geo)return;const f=frameAt(S.t);if(!f||!f.lm)return;const[x,y]=cvXY(e),{ox,oy,bw,bh}=S.geo;let best=null,bd=40;
+  ['sh','el','wr','hip','kn','an'].forEach(k=>{const p=f.lm[S.side+k];if(!p)return;const d=Math.hypot(ox+p.x*bw-x,oy+p.y*bh-y);if(d<bd){bd=d;best=S.side+k}});
+  if(best){drag={f,k:best};try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=cvXY(e),{ox,oy,bw,bh}=S.geo,p=drag.f.lm[drag.k];p.x=clamp((x-ox)/bw,0,1);p.y=clamp((y-oy)/bh,0,1);p.v=1;drag.f.m=null;draw();e.preventDefault()});
+const endDrag=()=>{if(!drag)return;drag.f.edited=true;drag=null;const t=S.t;analyse();S.t=t;renderAll();updHist();queueSend();$('status').textContent='고친 점으로 다시 계산했습니다. 고친 장면 '+S.frames.filter(f=>f.edited).length+'개.'};
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+
+// ---------- menu, users, history ----------
+const EXN=k=>(EX[k]||{}).name||k;
+function renderUsers(){const u=CU();$('whoBtn').textContent=u.name;
+  $('ulist').innerHTML=USERS.list.map(x=>`<button type="button" data-u="${x.id}" aria-current="${x.id===u.id}"><span>${x.name.replace(/[<>&]/g,'')}</span><span class="note" style="margin:0">${(x.hist||[]).length}회 분석</span></button>`).join('');
+  $('ulist').querySelectorAll('button').forEach(b=>b.onclick=()=>{USERS.cur=b.dataset.u;saveUsers();PROF=CU().prof||{};curHist=null;analyse();renderAll();renderUsers();renderHist()});
+}
+function renderHist(){const h=CU().hist||[];
+  $('hist').innerHTML=h.length?h.slice(0,30).map(x=>{const d=new Date(x.at),bad=(x.g||[]).filter(g=>g==='bad').length,ok=(x.g||[]).filter(g=>g==='ok').length,f=x.fb||{},fr=(f.reps||[]).filter(v=>v!=null),wrong=fr.filter(v=>v===0).length;
+    return`<div class="hitem"><b>${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} ${EXN(x.ex)}</b><p class="note">${x.n}회, 좋음 ${ok}회, 고칠 점 ${bad}회${fr.length?`. 내 의견: ${fr.length}개 중 틀림 ${wrong}개`:''}${f.all!=null?`, 전체 "${['많이 틀려요','조금 틀려요','대체로 맞아요'][f.all]}"`:''}${f.note?`. 메모: ${f.note.replace(/[<>&]/g,'')}`:''}${x.edits?`. 점 고침 ${x.edits}곳`:''}</p></div>`}).join(''):'<p class="note">아직 기록이 없습니다. 영상을 분석하면 여기에 쌓입니다.</p>'}
+function renderTune(){const t=CU().tune||{},L=[];Object.entries(t).forEach(([ex,o])=>Object.entries(o).forEach(([k,v])=>{if(v>0)L.push(`${EXN(ex)}: ${SHORT[k]||k} (틀림 ${v}번${v>=3?', 약하게 보는 중':''})`)}));
+  $('tuneList').innerHTML=L.length?'<ul>'+L.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<p class="note">아직 조정된 기준이 없습니다.</p>'}
+$('tuneReset').onclick=()=>{CU().tune={};saveUsers();analyse();renderAll();renderTune()};
+function openMenu(){renderUsers();renderHist();renderTune();renderData();$('menu').hidden=false;document.body.style.overflow='hidden'}
+function closeMenu(){$('menu').hidden=true;document.body.style.overflow=''}
+$('menuBtn').onclick=openMenu;$('whoBtn').onclick=openMenu;$('menuClose').onclick=closeMenu;
+$('menu').addEventListener('click',e=>{if(e.target===$('menu'))closeMenu()});
+$('uNew').onclick=()=>{const n=(prompt('새 사용자 이름','')||'').trim().slice(0,20);if(!n)return;const id='u'+Date.now().toString(36);USERS.list.push({id,name:n,prof:{},hist:[]});USERS.cur=id;saveUsers();PROF=CU().prof;curHist=null;analyse();renderAll();renderUsers();renderHist()};
+$('uRename').onclick=()=>{const u=CU(),n=(prompt('이름 바꾸기',u.name)||'').trim().slice(0,20);if(!n)return;u.name=n;saveUsers();renderUsers()};
+$('uBody').onclick=()=>{closeMenu();setTab('how');setTimeout(()=>$('b_H').scrollIntoView({block:'center',behavior:'smooth'}),50)};
+
 function seekTo(t){S.t=clamp(t,0,S.dur);if(S.src==='video')vid.currentTime=S.t;draw()}
 const embedded=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 if(embedded)$('liveBtn').hidden=true;
@@ -817,15 +916,15 @@ function draw(){
   if(!W||!H)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#1a1a1a';ctx.fillRect(0,0,W,H);
-  let bw=W,bh=W/S.aspect;if(bh>H){bh=H;bw=H*S.aspect}const ox=(W-bw)/2,oy=(H-bh)/2;
+  let bw=W,bh=W/S.aspect;if(bh>H){bh=H;bw=H*S.aspect}const ox=(W-bw)/2,oy=(H-bh)/2;S.geo={ox,oy,bw,bh};
   const X=p=>ox+p.x*bw,Y=p=>oy+p.y*bh,R=u=>u*bh;
   if((S.src==='video'||S.src==='live')&&vid.readyState>=2){if(rot&&S.src==='video'){const sw=rot===180?bw:bh,sh=rot===180?bh:bw;ctx.save();ctx.translate(ox+bw/2,oy+bh/2);ctx.rotate(rot*Math.PI/180);ctx.drawImage(vid,-sw/2,-sh/2,sw,sh);ctx.restore()}else ctx.drawImage(vid,ox,oy,bw,bh)}
   else{ctx.fillStyle='#232323';ctx.fillRect(ox,oy+bh*.885,bw,bh*.115);
     ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ox+bw*.05,oy+bh*.885);ctx.lineTo(ox+bw*.95,oy+bh*.885);ctx.stroke()}
   const f=frameAt(S.t);
   const ri=S.reps.findIndex(r=>S.t>=r.t0&&S.t<=r.t1+.05);
-  $('cnt').textContent=S.reps.filter(r=>r.t1<=S.t).length;
-  $('cntOf').textContent=`회 / 전체 ${S.reps.length}회`;
+  $('cnt').textContent=S.src==='live'?S.reps.filter(r=>r.t1<=S.t).length:S.reps.length;
+  $('cntOf').textContent=S.src==='live'?'회':(ri>=0?`회 중 ${ri+1}번째 반복`:'회 찾음');
   if(f&&f.lm){
     const lm=f.lm,s=S.side,o=s==='l'?'r':'l',demo=S.src==='demo'||(S.src==='review'&&false);
     if(demo)DEMO[EXK].props(lm,X,Y,R,ox,oy,bw,bh);
@@ -838,7 +937,7 @@ function draw(){
       ex.arcs.forEach(k=>{const[c,a,b,key,col]=J[k];arc(lm[c],lm[a],lm[b],m[key],col,X,Y,bw)});
       if(ex.guide){const kn=lm[s+'kn'];ctx.setLineDash([6,6]);ctx.strokeStyle=m.thighA<=2?'#3fcf80':'rgba(255,255,255,.45)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(kn)-bw*.22,Y(kn));ctx.lineTo(X(kn)+bw*.05,Y(kn));ctx.stroke();ctx.setLineDash([])}
     }
-    ['sh','el','wr','hip','kn','an'].forEach(k=>{const p=lm[s+k];ctx.fillStyle='#ff4d55';ctx.beginPath();ctx.arc(X(p),Y(p),5,0,7);ctx.fill()});
+    ['sh','el','wr','hip','kn','an'].forEach(k=>{const p=lm[s+k];ctx.fillStyle='#ff4d55';ctx.beginPath();ctx.arc(X(p),Y(p),editOn?12:5,0,7);ctx.fill();if(editOn){ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke()}});
     ex.gauges.forEach((g,i)=>$('g'+i).textContent=Math.round(g[1](m))+(g[2]||'°'));
     $('mI').style.left=ex.meter[2](m)+'%';
   }else ex.gauges.forEach((g,i)=>$('g'+i).textContent='-');
@@ -873,8 +972,12 @@ $('fig').onclick=e=>{const b=$('fig').getBoundingClientRect();seekTo((e.clientX-
 
 function renderReps(){
   const R=S.reps,ex=EX[EXK];
-  $('reps').innerHTML=R.length?R.map((r,i)=>`<button class="rep" type="button" data-t="${r.tb}"><h3>${i+1}회 <span class="pill ${r.grade}">${r.label}</span></h3><dl>${r.rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>${r.issues.length?r.issues.map(x=>x[1]).join(' '):'좋습니다. 그대로 유지하세요.'}</p></button>`).join(''):'<p class="empty">아직 찾은 반복이 없습니다.</p>';
-  $('reps').querySelectorAll('.rep').forEach(b=>b.onclick=()=>{setTab('an');seekTo(+b.dataset.t);S.playing=false;vid.pause();$('play').textContent='재생';$('stage').scrollIntoView({block:'center'})});
+  $('reps').innerHTML=R.length?R.map((r,i)=>`<div class="repw"><button class="rep" type="button" data-t="${r.tb}"><h3>${i+1}회 <span class="pill ${r.grade}">${r.label}</span></h3><dl>${r.rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>${r.issues.length?r.issues.map(x=>x[1]).join(' '):'좋습니다. 그대로 유지하세요.'}</p>${r.soft&&r.soft.length?`<p class="note">내 의견에 맞춰 약하게 본 점: ${r.soft.map(x=>SHORT[x[0]]||x[0]).join(', ')}</p>`:''}</button>${S.src==='demo'?'':`<div class="rfb"><span>이 판정</span><button type="button" data-i="${i}" data-v="1" aria-pressed="${fbRep(i)===1}">맞음</button><button type="button" data-i="${i}" data-v="0" aria-pressed="${fbRep(i)===0}">틀림</button></div>`}</div>`).join(''):'<p class="empty">아직 찾은 반복이 없습니다.</p>';
+  $('reps').querySelectorAll('.rep').forEach(b=>b.onclick=()=>{seekTo(+b.dataset.t);S.playing=false;vid.pause();$('play').textContent='재생';$('stage').scrollIntoView({block:'center',behavior:'smooth'})});
+  $('reps').querySelectorAll('.rfb button').forEach(b=>b.onclick=()=>{if(!curHist)return;const i=+b.dataset.i,v=+b.dataset.v,prev=curHist.fb.reps[i],nv=prev===v?null:v;curHist.fb.reps[i]=nv;
+    const r=S.reps[i];if(r){const tu=tuneOf(EXK),keys=[...r.issues,...(r.soft||[])].map(x=>x[0]),d=x=>x===0?1:x===1?-1:0;keys.forEach(k=>tu[k]=clamp((tu[k]||0)-d(prev)+d(nv),0,6))}
+    saveUsers();renderReps();fbSaved();queueSend()});
+  renderFb();
   const cnt={};R.forEach(r=>r.issues.forEach(([k])=>cnt[k]=(cnt[k]||0)+1));
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
   $('sumTitle').textContent=ex.name+' 요약'+(S.src==='demo'?' (예시 인물)':'');
@@ -904,7 +1007,7 @@ function renderBody(){
   $('bodyRead').innerHTML=L.map(x=>`<li>${x}</li>`).join('');
   ['H',...SEGS].forEach(k=>{const el=$('b_'+k);if(el&&document.activeElement!==el)el.value=PROF[k]||''});
 }
-function saveProf(){try{localStorage.setItem('prof',JSON.stringify(PROF))}catch(e){}}
+function saveProf(){CU().prof=PROF;saveUsers()}
 ['H',...SEGS].forEach(k=>$('b_'+k).addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>0)PROF[k]=v;else delete PROF[k];saveProf();analyse();renderAll();queueSend()}));
 $('bClear').onclick=()=>{PROF={};saveProf();analyse();renderAll()};
 $('bEst').onclick=()=>{
@@ -926,6 +1029,7 @@ function loop(now){
 if(!EX[EXK])EXK='squat';
 $('ver').textContent='버전 '+APP_VER+(navigator.standalone||matchMedia('(display-mode: standalone)').matches?' (홈 화면 앱)':'');
 if('serviceWorker' in navigator){let reloaded=false;const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloaded||S.src==='video'||S.src==='review'||stream||!$('tprog').hidden)return;reloaded=true;location.reload()})}
+renderUsers();
 renderData();syncTop();if(DATA_URL&&!embedded&&consent==null)setTimeout(showConsent,1200);
 setExercise(EXK);setTab('pick');requestAnimationFrame(loop);
 }
