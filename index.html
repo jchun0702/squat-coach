@@ -50,6 +50,9 @@ h2{font-size:clamp(22px,3vw,28px);margin:0 0 12px}
 .prog i{display:block;height:100%;width:0;background:#ff4d55}
 .ovl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(10,10,10,.78);color:#fff;text-align:center;z-index:3}
 .ovl[hidden],.ovl [hidden]{display:none!important}
+/* while a video is read, the overlay shrinks to a strip so the frame and skeleton stay visible */
+.ovl.slim{inset:auto 0 0 0;padding:12px 14px;gap:8px;background:#111}
+.ovl.slim .step{display:none}.ovl.slim .msg{font-size:15px;font-weight:600}.ovl.slim .big{height:8px;width:100%}
 .tprog{position:fixed;left:0;right:0;top:0;z-index:30;background:#141414;color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;box-shadow:0 2px 14px rgba(0,0,0,.35);cursor:pointer}
 .tprog[hidden]{display:none}
 .tprog .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;max-width:900px;margin:0 auto}
@@ -713,8 +716,9 @@ async function loadVideo(file){
       F.push({t,lm:toLm(l)});
       $('bar').style.width=(t/dur*100)+'%';$('status').textContent=`분석 중 ${pct(t)}%`;
       ov('3/3 단계',`분석 중 ${pct(t)}%  사람 인식 ${found}/${F.length}`+(bl?'  (화면이 비어 있음)':''),10+t/dur*90);
-      if(F.length%6===0){S.frames=F;S.t=t;draw()}
+      S.frames=F;S.t=t;draw();  // show this frame and its skeleton right away; drawing uses its own canvas, so the frames the engine reads stay the same
     };
+    $('ovl').classList.add('slim');
     for(;;){
       F.length=0;found=0;blanks=0;let redo=false;base=ts+1000;
       if(mode==='seek'){
@@ -741,6 +745,7 @@ async function loadVideo(file){
       if(!redo&&!found&&lmMake&&restarts<1){landmarker=lm=await lmMake();lmMake=null;engine='CPU';restarts++;redo=true}  // nothing found at all: try once more on CPU
       if(!redo)break;
     }
+    $('ovl').classList.remove('slim');
     diag=`읽은 방식 ${mode==='seek'?'장면 이동':'재생'}${rot?', '+rot+'도 돌림':''}, 엔진 ${engine}, 사람 인식 ${found}/${F.length} 프레임, 빈 화면 ${blanks}`;
     S.frames=F;analyse();
 
@@ -750,6 +755,7 @@ async function loadVideo(file){
     if(found<F.length*.5)ov('분석 끝','사람을 잘 찾지 못했습니다. 머리부터 발끝까지 보이게 다시 찍어 보세요',null,false),setTimeout(ovHide,5000);
     else{ov('분석 끝',S.reps.length?`${S.reps.length}회를 찾았습니다. 잠시 뒤 결과로 넘어갑니다`:'반복을 찾지 못했습니다. 동작 전체가 보이게 찍어 주세요',100,!!S.reps.length);setTimeout(()=>{const go=!$('ovBtn').hidden;ovHide();if(go&&curTab==='an')setTab('res')},3000)}
   }catch(e){
+    $('ovl').classList.remove('slim');
     $('status').textContent='분석하지 못했습니다: '+(e&&e.message?e.message:'알 수 없는 오류')+'. 예시는 계속 볼 수 있습니다.';
     ov('분석하지 못했습니다',(e&&e.message?e.message:'알 수 없는 오류'),null,false);setTimeout(ovHide,6000);
     makeDemo();
@@ -759,7 +765,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='0.9';
+const APP_VER='1.0';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let anonId=store.get('anonId');if(!anonId){anonId='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);store.set('anonId',anonId)}
 let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',sid=null,sendTimer=null;
@@ -924,7 +930,7 @@ function draw(){
   const f=frameAt(S.t);
   const ri=S.reps.findIndex(r=>S.t>=r.t0&&S.t<=r.t1+.05);
   $('cnt').textContent=S.src==='live'?S.reps.filter(r=>r.t1<=S.t).length:S.reps.length;
-  $('cntOf').textContent=S.src==='live'?'회':(ri>=0?`회 중 ${ri+1}번째 반복`:'회 찾음');
+  $('cntOf').textContent=S.src==='live'?'회':$('ovl').classList.contains('slim')?'회 (분석이 끝나면 셉니다)':(ri>=0?`회 중 ${ri+1}번째 반복`:'회 찾음');
   if(f&&f.lm){
     const lm=f.lm,s=S.side,o=s==='l'?'r':'l',demo=S.src==='demo'||(S.src==='review'&&false);
     if(demo)DEMO[EXK].props(lm,X,Y,R,ox,oy,bw,bh);
