@@ -49,7 +49,7 @@ h2{font-size:clamp(22px,3vw,28px);margin:0 0 12px}
 .prog{position:absolute;inset:auto 0 0 0;height:6px;background:rgba(255,255,255,.12)}
 .prog i{display:block;height:100%;width:0;background:#ff4d55}
 .ovl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(10,10,10,.78);color:#fff;text-align:center;z-index:3}
-.ovl[hidden],.ovl [hidden]{display:none!important}
+.ovl[hidden],.ovl [hidden],.vbar[hidden]{display:none!important}
 /* while a video is read, the overlay shrinks to a strip so the frame and skeleton stay visible */
 .ovl.slim{inset:auto 0 0 0;padding:12px 14px;gap:8px;background:#111}
 .ovl.slim .step{display:none}.ovl.slim .msg{font-size:15px;font-weight:600}.ovl.slim .big{height:8px;width:100%}
@@ -62,7 +62,7 @@ h2{font-size:clamp(22px,3vw,28px);margin:0 0 12px}
 .ver{font-size:12px;color:var(--mute);margin:4px 0 0}
 body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 [data-tab][hidden]{display:none!important}
-.hdr{padding-bottom:0}.hrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.hrow h1{font-size:clamp(26px,5vw,40px)}
+.hdr{padding-bottom:0}.hrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.hrow h1{font-size:clamp(18px,3vw,26px)}
 .steps4{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;padding:8px 0;background:var(--bg)}
 .steps4 button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--mute);font:700 15px "IBM Plex Sans KR",sans-serif;cursor:pointer;touch-action:manipulation}
 .steps4 i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:13px}
@@ -73,7 +73,7 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .menuBtn{display:inline-grid;gap:5px;align-content:center;justify-items:center;width:46px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;padding:0}
 .menuBtn span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--ink)}
 .hrow{align-items:center}
-@media(max-width:860px){.hrow{flex-wrap:nowrap;gap:8px}.hrow h1{font-size:19px;white-space:nowrap}.ver{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.menuBtn{width:40px;height:40px;flex:none}.who{min-height:36px;flex:none}.steps4{margin-top:8px}}
+@media(max-width:860px){.hrow{flex-wrap:nowrap;gap:8px}.hrow h1{font-size:18px;white-space:nowrap}.ver{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.menuBtn{width:40px;height:40px;flex:none}.who{min-height:36px;flex:none}.steps4{margin-top:8px}}
 .sheet{position:fixed;inset:0;z-index:35;background:color-mix(in srgb,#000 45%,transparent);overflow:auto;-webkit-overflow-scrolling:touch}
 .sheet[hidden]{display:none}
 .sheetIn{max-width:640px;margin:0 0 0 auto;min-height:100%;background:var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) 0 calc(24px + env(safe-area-inset-bottom,0px))}
@@ -118,7 +118,8 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .cue b{display:block;font-size:13px;font-weight:500;color:var(--mute)}
 .cue p{margin:2px 0 0;font-size:17px;font-weight:700}
 .status{font-size:14px;color:var(--mute);margin:0}
-.fig{position:relative;height:200px;margin-top:4px;cursor:pointer}
+.fig{position:relative;height:200px;margin-top:4px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.vbar{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:10px}.vbar .btn{min-height:46px;padding:0 8px;font-size:15px;justify-content:center;text-align:center}.vbar .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
@@ -170,7 +171,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 </head><body>
 
 <header class="band wrap hdr">
-  <div class="hrow"><h1>운동 자세 코치</h1><p class="ver" id="ver"></p><button class="who" id="whoBtn" type="button"></button><button class="menuBtn" id="menuBtn" type="button" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>
+  <div class="hrow"><h1 id="appTitle">운동 자세 코치</h1><p class="ver" id="ver"></p><button class="who" id="whoBtn" type="button"></button><button class="menuBtn" id="menuBtn" type="button" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>
   <nav class="steps4" aria-label="단계"><button type="button" data-go="pick"><i>1</i>운동</button><button type="button" data-go="how"><i>2</i>방법</button><button type="button" data-go="an"><i>3</i>분석</button><button type="button" data-go="res"><i>4</i>결과</button></nav>
 </header>
 
@@ -222,15 +223,18 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 
 <section class="band wrap" data-tab="an res">
   <div class="main">
+    <div class="stcol">
     <div class="stage" id="stage">
       <!-- iPhone pauses a video it thinks nobody can see, so the video sits in the stage under the drawing canvas -->
       <video id="vid" playsinline webkit-playsinline muted preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none"></video>
       <canvas id="cv"></canvas>
       <span class="tag" id="tag">예시 (가상 인물)</span>
-      <div class="ctrl"><button id="play" type="button">일시정지</button><button id="speed" type="button">1x</button><button id="flip" type="button" hidden>카메라 전환</button><button id="editBtn" type="button">점 고치기</button><button id="voice" type="button">음성 켬</button></div>
+      <div class="ctrl"><button id="play" type="button">일시정지</button><button id="flip" type="button" hidden>카메라 전환</button><button id="editBtn" type="button">점 고치기</button><button id="voice" type="button">음성 켬</button></div>
       <p class="edithint" id="editHint" hidden>점을 손가락으로 끌어 실제 관절 위치에 맞추세요. 놓으면 다시 계산합니다.</p>
       <div class="prog"><i id="bar"></i></div>
       <div class="ovl" id="ovl" hidden aria-live="polite"><div class="step" id="ovStep"></div><div class="msg" id="ovMsg"></div><div class="big" id="ovBigW"><i id="ovBig"></i></div><button class="btn" id="ovBtn" type="button" hidden>결과 보기</button></div>
+    </div>
+    <div class="vbar" id="vbar"><button class="btn" id="prevF" type="button">앞 장면</button><button class="btn" id="speed" type="button">느리게 보기</button><button class="btn" id="nextF" type="button">다음 장면</button></div>
     </div>
     <div class="side">
       <div class="count"><span class="num" id="cnt">0</span><span id="cntOf">회</span></div>
@@ -767,7 +771,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='1.1';
+const APP_VER='1.2';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let anonId=store.get('anonId');if(!anonId){anonId='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);store.set('anonId',anonId)}
 let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',sid=null,sendTimer=null;
@@ -822,14 +826,14 @@ async function startLive(){
     vid.removeAttribute('src');vid.srcObject=stream;await vid.play();
     S={...S,src:'live',frames:[],reps:[],dur:0,aspect:(vid.videoWidth||16)/(vid.videoHeight||9),t:0,playing:true};
     liveT0=performance.now();spoken=0;lastDet=0;
-    $('tag').textContent='실시간 카메라';$('liveBtn').textContent='실시간 멈추기';$('flip').hidden=false;
+    $('tag').textContent='실시간 카메라';$('liveBtn').textContent='실시간 멈추기';$('flip').hidden=false;$('vbar').hidden=true;
     $('status').innerHTML=EX[EXK].hint;
     say(EX[EXK].name+', 준비되면 시작하세요');renderAll();
   }catch(e){$('status').textContent='카메라를 열지 못했습니다: '+(e&&e.message?e.message:'권한을 확인해 주세요');stopLive(true)}
 }
 function stopLive(silent){
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
-  vid.srcObject=null;$('liveBtn').textContent='실시간 분석';$('flip').hidden=true;
+  vid.srcObject=null;$('liveBtn').textContent='실시간 분석';$('flip').hidden=true;$('vbar').hidden=false;
   if(S.src==='live'&&!silent){S.src='review';S.playing=false;S.t=S.dur;analyse();renderAll();$('tag').textContent='방금 한 세트';$('status').textContent=`${S.reps.length}회를 기록했습니다. 아래 반복 카드를 누르면 그 순간의 자세를 볼 수 있습니다.`;afterAnalysis()}
 }
 let liveMiss=0;
@@ -857,7 +861,7 @@ function setExercise(k){
   ex.gauges.forEach((g,i)=>$('gl'+i).textContent=g[0]);
   $('mLabel').textContent=ex.meter[0];$('mMark').textContent=ex.meter[1];
   $('tips').innerHTML=ex.tips.map(([h,p])=>`<div class="tip"><h3>${h}</h3><p>${p}</p></div>`).join('');
-  $('tipsTitle').textContent=ex.name+' 정확하게 재려면';$('anTitle').textContent=ex.name+' 분석';
+  $('tipsTitle').textContent=ex.name+' 정확하게 재려면';$('anTitle').textContent=ex.name+' 분석';$('appTitle').textContent=ex.name;
   $('howTitle').textContent=ex.name+' 하는 방법';
   $('howSteps').innerHTML=ex.how.map(t=>`<li>${t}</li>`).join('');
   renderBody();
@@ -878,7 +882,12 @@ $('liveBtn').onclick=()=>{if(stream)stopLive();else{toStage();startLive()}};
 $('flip').onclick=()=>{facing=facing==='environment'?'user':'environment';startLive()};
 $('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').textContent=voiceOn?'음성 켬':'음성 끔';if(!voiceOn&&'speechSynthesis' in window)speechSynthesis.cancel()};
 $('play').onclick=()=>{S.playing=!S.playing;if(S.src==='video'){S.playing?vid.play().catch(()=>{}):vid.pause()}$('play').textContent=S.playing?'일시정지':'재생'};
-$('speed').onclick=()=>{S.rate=S.rate===1?0.5:1;vid.playbackRate=S.rate;$('speed').textContent=S.rate+'x'};
+// slow view: normal, half, quarter speed
+$('speed').onclick=()=>{S.rate=S.rate===1?0.5:S.rate===0.5?0.25:1;vid.playbackRate=S.rate;$('speed').textContent=S.rate===1?'느리게 보기':S.rate===0.5?'0.5배 속도':'0.25배 속도';$('speed').setAttribute('aria-pressed',S.rate<1)};
+// step one analysed frame back or forward, paused
+function stepF(d){if(S.src==='live'||!S.frames.length)return;S.playing=false;if(S.src==='video')vid.pause();$('play').textContent='재생';
+  const F=S.frames;let i=F.indexOf(frameAt(S.t));i=clamp(i+d,0,F.length-1);seekTo(F[i].t)}
+$('prevF').onclick=()=>stepF(-1);$('nextF').onclick=()=>stepF(1);
 // ---------- fix joints by hand ----------
 let editOn=false,drag=null;
 function setEdit(on){editOn=on&&(S.src==='video'||S.src==='review');$('editBtn').setAttribute('aria-pressed',editOn);$('editHint').hidden=!editOn;cv.style.touchAction=editOn?'none':'';
@@ -951,7 +960,8 @@ function draw(){
   const r=S.reps[ri]||S.reps.filter(r=>r.t1<=S.t).pop();
   $('cueNow').textContent=!S.reps.length?(S.src==='live'?'한 번 해 보면 횟수를 세기 시작합니다.':S.src==='video'&&!S.playing?'분석 중입니다.':'반복을 찾지 못했습니다. 동작 전체가 보이게 찍어 주세요.'):r?(r.issues[0]?r.issues[0][1]:'좋습니다. 이 반복은 안정적입니다.'):'첫 반복을 기다리는 중입니다.';
   $('bar').style.width=(S.dur?S.t/S.dur*100:0)+'%';
-  const cur=document.getElementById('cur');if(cur&&S.dur)cur.setAttribute('transform',`translate(${chartX(S.t,$('fig').clientWidth)},0)`);
+  const cur=document.getElementById('cur');if(cur&&S.dur){cur.setAttribute('transform',`translate(${chartX(S.t,$('fig').clientWidth)},0)`);
+    const p=chartAt(frameAt(S.t)),dot=$('curDot'),tx=$('curTxt');dot.style.display=tx.style.display=p?'':'none';if(p){dot.setAttribute('cy',p.y);tx.setAttribute('y',Math.max(14,p.y-12));tx.textContent=p.v}}
 }
 function arc(c,a,b,val,col,X,Y,bw){
   const r=Math.max(22,bw*.05),a1=Math.atan2(Y(a)-Y(c),X(a)-X(c)),a2=Math.atan2(Y(b)-Y(c),X(b)-X(c));let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
@@ -959,7 +969,7 @@ function arc(c,a,b,val,col,X,Y,bw){
   const md=a1+d/2,tx=X(c)-Math.cos(md)*(r+26),ty=Y(c)-Math.sin(md)*(r+26),t=Math.round(val)+'°';
   ctx.font='700 16px "IBM Plex Sans KR",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.strokeText(t,tx,ty);ctx.fillStyle=col;ctx.fillText(t,tx,ty);
 }
-const CH={l:44,r:12,t:10,b:26};
+const CH={l:44,r:12,t:10,b:26};let chartAt=()=>null;
 const chartX=(t,W)=>CH.l+(W-CH.l-CH.r)*(t/(S.dur||1));
 function drawChart(){
   const ex=EX[EXK],svg=$('chart'),W=$('fig').clientWidth,H=$('fig').clientHeight,front=S.view==='front';
@@ -967,15 +977,21 @@ function drawChart(){
   $('chartTitle').textContent=c.title;
   const F=S.frames.filter(f=>f.m);if(!F.length||!W){svg.innerHTML='';return}
   const y=v=>CH.t+(H-CH.t-CH.b)*(1-(clamp(v,c.lo,c.hi)-c.lo)/(c.hi-c.lo));
+  chartAt=f=>f&&f.m?{y:y(c.val(f.m)),v:Math.round(c.val(f.m))+c.unit}:null;
   const pts=F.map(f=>`${chartX(f.t,W).toFixed(1)},${y(c.val(f.m)).toFixed(1)}`).join(' ');
   const ticks=c.ticks.map(v=>`<line x1="${CH.l}" x2="${W-CH.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${CH.l-6}" y="${y(v)+4}" text-anchor="end">${v}${c.unit}</text>`).join('');
   const ref=c.ref!=null?`<line x1="${CH.l}" x2="${W-CH.r}" y1="${y(c.ref)}" y2="${y(c.ref)}" stroke="var(--grn)" stroke-dasharray="5 4"/><text x="${W-CH.r}" y="${y(c.ref)-6}" text-anchor="end" style="fill:var(--grn)">${c.refLabel}</text>`:'';
   const bands=S.reps.map((r,i)=>`<rect x="${chartX(r.t0,W)}" y="${CH.t}" width="${Math.max(2,chartX(r.t1,W)-chartX(r.t0,W))}" height="${H-CH.t-CH.b}" fill="var(--panel)"/><text x="${(chartX(r.t0,W)+chartX(r.t1,W))/2}" y="${H-8}" text-anchor="middle">${i+1}회</text>`).join('');
   const col={ok:'var(--grn)',mid:'var(--yel)',bad:'var(--red)'};
   const dots=S.reps.map(r=>{const f=frameAt(r.tb);return f&&f.m?`<circle cx="${chartX(r.tb,W)}" cy="${y(c.val(f.m))}" r="7" fill="${col[r.grade]}" stroke="var(--bg)" stroke-width="2"/>`:''}).join('');
-  svg.innerHTML=bands+ticks+ref+`<polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`+dots+`<g id="cur"><line x1="0" x2="0" y1="${CH.t}" y2="${H-CH.b}" stroke="var(--ink)" stroke-width="1.5"/></g>`;
+  svg.innerHTML=bands+ticks+ref+`<polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`+dots+`<g id="cur"><line x1="0" x2="0" y1="${CH.t}" y2="${H-CH.b}" stroke="var(--ink)" stroke-width="1.5"/><circle id="curDot" r="6" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><text id="curTxt" y="0" text-anchor="middle" style="font-weight:700;fill:var(--ink)"></text></g>`;
 }
-$('fig').onclick=e=>{const b=$('fig').getBoundingClientRect();seekTo((e.clientX-b.left-CH.l)/(b.width-CH.l-CH.r)*S.dur)};
+// touch or drag on the chart to move the video to that moment
+{let down=false;const at=e=>{const b=$('fig').getBoundingClientRect();seekTo((e.clientX-b.left-CH.l)/(b.width-CH.l-CH.r)*S.dur)};
+ $('fig').addEventListener('pointerdown',e=>{if(!S.dur||S.src==='live')return;down=true;try{$('fig').setPointerCapture(e.pointerId)}catch(_){}
+   S.playing=false;if(S.src==='video')vid.pause();$('play').textContent='재생';at(e)});
+ $('fig').addEventListener('pointermove',e=>{if(down)at(e)});
+ ['pointerup','pointercancel'].forEach(n=>$('fig').addEventListener(n,()=>down=false))}
 
 function renderReps(){
   const R=S.reps,ex=EX[EXK];
