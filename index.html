@@ -86,6 +86,19 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .edithint{position:absolute;left:12px;right:12px;top:52px;margin:0;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.7);color:#fff;font-size:14px;z-index:2}
 .edithint[hidden]{display:none}
 #editBtn[aria-pressed=true]{background:#ff4d55;color:#fff}
+.goal{margin-top:18px;padding:16px;border-radius:14px;background:var(--panel)}.goal h3{margin:0 0 4px;font-size:18px}
+.gwrap{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center}
+#gfig{width:130px;height:auto}#gfig .gb{fill:var(--line)}#gfig .gr{fill:color-mix(in srgb,var(--ink) 22%,transparent);stroke:var(--ink);stroke-width:1.2;cursor:pointer}
+#gfig .gr[aria-pressed=true]{fill:var(--red);stroke:var(--red)}#gfig .gt{font:600 9px "IBM Plex Sans KR",sans-serif;fill:var(--mute)}
+.gmodes{display:flex;flex-wrap:wrap;gap:6px}.gmodes button{min-height:40px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.gmodes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gmix{display:grid;gap:4px;margin-top:10px;font-size:14px}.gmix input{width:100%;accent-color:var(--red)}
+.steps li.gstep{font-weight:600}.steps li.gstep::marker{color:var(--red)}
+.gload{margin-top:10px;padding:12px;border-radius:10px;background:var(--bg);font-size:14px}.gload b{display:block;margin-bottom:4px}
+#gfig .gr:focus{outline:none}#gfig .gr:focus-visible{stroke-width:3}
+#cmpSel{display:block;font:16px "IBM Plex Sans KR",sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;margin:4px 0 10px}
+.ctab th:first-child,.ctab td:first-child{white-space:nowrap}
+.ctab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.ctab th,.ctab td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
 .fb{margin-top:22px;padding:16px;border-radius:14px;background:var(--panel)}.fb h3{margin:0 0 4px;font-size:18px}
 .fb .btn[aria-pressed=true],.rfb button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .fbnote{display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--mute)}.fbnote textarea{font:15px "IBM Plex Sans KR",sans-serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -201,6 +214,29 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   <div>
     <h2 id="howTitle">하는 방법</h2>
     <ol class="steps" id="howSteps"></ol>
+    <div class="goal" id="goalBox">
+      <h3>내 목표</h3>
+      <p class="note">키우고 싶은 부위를 그림에서 누르세요. 둘 다 누르면 비율을 정할 수 있습니다. 목표에 따라 판정 기준, 안내, 예시 뼈대가 바뀝니다.</p>
+      <div class="gwrap">
+      <svg id="gfig" viewBox="0 0 120 210" role="group" aria-label="키우고 싶은 부위 고르기">
+        <circle cx="66" cy="20" r="12" class="gb"/>
+        <path d="M54 36 Q66 32 78 36 L76 98 L52 98 Z" class="gb"/>
+        <path d="M70 40 L82 86 L78 88 L66 46 Z" class="gb"/>
+        <ellipse cx="50" cy="110" rx="13" ry="15" class="gr" data-r="glute" tabindex="0" role="button" aria-label="엉덩이"/>
+        <path d="M56 100 L76 102 L72 152 L58 150 Z" class="gb"/>
+        <ellipse cx="73" cy="126" rx="8" ry="22" class="gr" data-r="quad" tabindex="0" role="button" aria-label="허벅지 앞"/>
+        <path d="M59 152 L71 153 L68 198 L60 198 Z" class="gb"/>
+        <path d="M58 198 L80 198 L80 205 L56 205 Z" class="gb"/>
+        <text x="20" y="114" class="gt">엉덩이</text><text x="84" y="128" class="gt">허벅지 앞</text>
+      </svg>
+      <div class="gside">
+        <div class="gmodes" id="gModes" role="group" aria-label="목적"></div>
+        <label class="gmix" id="gMixW" hidden><span>엉덩이 <b id="gMixV">50</b> : 허벅지 앞 <b id="gMixQ">50</b></span><input type="range" id="gMix" min="0" max="100" step="10" value="50"></label>
+      </div>
+      </div>
+      <p class="note" id="gNote"></p>
+      <div class="gload" id="gLoad"></div>
+    </div>
   </div>
   <div class="body">
     <h2>내 몸 비율</h2>
@@ -259,6 +295,17 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   <div class="sum">
     <div><p id="sumMain" style="font-size:18px;font-weight:700;margin:0 0 10px"></p><ul id="sumList"></ul></div>
     <div class="reps" id="reps"></div>
+  </div>
+  <div class="fb" id="cmpBox" hidden>
+    <h3>다른 목표로 판정해 보기</h3>
+    <p class="note">같은 영상을 다른 목표 기준으로 다시 판정해 무엇이 달라지는지 보여 줍니다. 내 목표는 바뀌지 않습니다.</p>
+    <label class="fbnote">비교할 목표<select id="cmpSel"></select></label>
+    <div id="cmpOut"></div>
+  </div>
+  <div class="fb" id="trendBox" hidden>
+    <h3>4주 변화</h3>
+    <p class="note" id="trendNote"></p>
+    <div id="trendOut"></div>
   </div>
   <div class="fb" id="fbBox">
     <h3>이번 판정, 어땠나요?</h3>
@@ -319,7 +366,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 <div class="consent" id="consent" hidden role="dialog" aria-labelledby="cTitle">
   <div class="cbox">
     <h3 id="cTitle">앱을 더 정확하게 만드는 데 도와주시겠어요?</h3>
-    <p>동의하시면 분석이 끝날 때마다 <b>영상이 아닌 숫자 요약</b>만 익명으로 보내집니다. 운동 종류, 반복 횟수, 반복마다 잰 관절 각도와 속도, 앱이 알려 준 고칠 점, 그 판정에 남긴 맞음 틀림 표시, 적어 준 무게입니다. 직접 쓴 메모, 사용자 이름, 얼굴, 영상은 보내지 않습니다.</p>
+    <p>동의하시면 분석이 끝날 때마다 <b>영상이 아닌 숫자 요약</b>만 익명으로 보내집니다. 운동 종류, 반복 횟수, 반복마다 잰 관절 각도와 속도, 앱이 알려 준 고칠 점, 그 판정에 남긴 맞음 틀림 표시, 적어 준 무게, 고른 목표입니다. 직접 쓴 메모, 사용자 이름, 얼굴, 영상은 보내지 않습니다.</p>
     <label class="chk"><input type="checkbox" id="cBody"> 신체 정보도 함께 보내기 (선택): 키는 5cm 단위, 뼈 길이는 1cm 단위로 반올림해서, 그리고 적어 준 나이대, 성별, 운동 경력. 체형에 맞는 자세를 찾는 연구에 씁니다.</label>
     <p class="small" id="cNew" hidden>보내는 항목이 늘어서 다시 여쭙니다. 고르기 전까지는 예전에 동의한 항목만 보냅니다.</p>
     <p class="small">만 14세 미만은 동의할 수 없습니다. 보내는 항목이 바뀔 때만 다시 묻고, 화면 위 체크칸이나 맨 아래 "익명 기록 설정"에서 언제든 바꿀 수 있습니다. 자세한 내용은 <a href="info.html#privacy" style="color:inherit">개인정보 처리 안내</a>에 있습니다.</p>
@@ -393,6 +440,33 @@ function metrics(lm,aspect,side){
     shift:(mid(lh,rh).x-mid(la,ra).x)/(Math.abs(la.x-ra.x)||1e-6)};
 }
 
+// ---------- training goal ----------
+// focus f: +1 glutes, -1 front thigh, 0 balanced. mode: hyp (muscle), str (strength), joint (easier on joints), novice.
+const MODES={hyp:'근육 키우기',str:'근력',joint:'관절 부담 줄이기',novice:'처음 배우는 중'};
+let GOV=null;  // a goal set only while comparing
+const goalNow=()=>GOV||Object.assign({f:0,mode:'hyp'},PROF.goal||{});
+function goalLabel(g){g=g||goalNow();const f=g.f||0;
+  const foc=g.sel&&g.sel.length===2?`엉덩이 ${Math.round((f+1)*50)} : 허벅지 앞 ${100-Math.round((f+1)*50)}`:Math.abs(f)<.15?'':f>=.85?'엉덩이 위주':f<=-.85?'허벅지 앞 위주':`엉덩이 ${Math.round((f+1)*50)} : 허벅지 앞 ${100-Math.round((f+1)*50)}`;
+  return (foc?foc+', ':'')+MODES[g.mode]}
+// blend a setting between its balanced value and its glute or front-thigh value
+const GP=(base,glute,quad)=>{const f=goalNow().f||0;return f>=0?base+f*(glute-base):base+(-f)*(quad-base)};
+// how-to lines added for the chosen focus (squat and bss only)
+const GOAL_HOW={
+ squat:{glute:['엉덩이 위주: 평행보다 조금 더 깊게 앉습니다. 같은 기간 훈련에서 깊게 앉은 무리가 엉덩이와 허벅지 안쪽 근육이 더 커졌습니다 (Kubo 2019).','엉덩이를 뒤로 보내며 앉고, 정강이는 덜 기울여도 됩니다. 그만큼 상체가 조금 더 숙여지는 것은 괜찮습니다 (Fry 2003).'],
+        quad:['허벅지 앞 위주: 무릎이 발끝 방향으로 앞으로 나가게 두고 상체를 세웁니다. 무릎을 앞으로 못 나가게 막으면 엉덩이 쪽 부담과 상체 숙임이 커집니다 (Fry 2003).','뒤꿈치를 살짝 높이는 판을 쓰면 상체를 세우기 쉽습니다.']},
+ bss:{glute:['엉덩이 위주: 앞발을 조금 멀리(앞발과 뒷무릎 사이가 다리 길이쯤) 두고, 상체를 15~30° 앞으로 숙여 내려갑니다. 걸음이 길수록 엉덩이 쪽 힘과 엉덩이 근육 쓰임이 커졌습니다 (Song 2023, Farrokhi 2008).'],
+      quad:['허벅지 앞 위주: 앞발을 조금 가깝게 두고 상체를 세운 채, 앞무릎이 발끝 쪽으로 나가게 내려갑니다. 걸음이 짧을수록 무릎 쪽 힘이 커졌습니다 (Song 2023).']},
+};
+const JOINT_HOW={squat:'관절 부담 줄이기: 통증 없이 편한 깊이까지만 앉고, 가벼운 무게로 천천히 합니다. 무릎 뒤쪽 압박은 무릎을 90° 굽힌 근처에서 가장 크다는 정리가 있습니다 (Hartmann 2013).',
+  bss:'관절 부담 줄이기: 걸음을 너무 짧게 하지 마세요. 걸음이 짧으면 무릎 앞쪽(무릎뼈 뒤) 부담이 더 컸습니다 (Escamilla 2008). 통증 없는 깊이까지만 내려갑니다.'};
+// load and reps suggestions; grade A meta-analysis, B controlled training study, C biomechanics or expert text
+const LOADS={
+ hyp:{t:'한 세트 6~15회, 마지막 1~3회는 힘들 만큼. 부위마다 한 번에 3~4세트.',why:'가벼운 무게와 무거운 무게 모두 지칠 때까지 하면 근육 크기 변화가 비슷했다는 메타분석이 있습니다 (Schoenfeld 2017, 제목만 확인). 한 번에 하는 세트 수가 늘수록 효과가 늘었습니다 (Swinton 2024).',g:'A'},
+ str:{t:'1RM의 70~90% 무게로 한 세트 3~6회, 3~5세트, 세트 사이 2~3분 쉬기.',why:'최대 근력은 무거운 무게일수록 더 좋아졌고, 1RM의 70% 근처부터 효과가 크게 늘었습니다 (Swinton 2024, 메타분석 295편).',g:'A'},
+ joint:{t:'맨몸이나 가벼운 무게로 한 세트 10~15회, 2~3세트. 통증이 없는 범위에서만.',why:'의료 조언이 아닌 일반적인 부담 줄이기 안내입니다. 통증이 있으면 멈추고 전문가와 상담하세요 (NSCA, Hartmann 2013).',g:'C'},
+ novice:{t:'빈 봉이나 맨몸으로 한 세트 8~12회, 2~3세트. 자세가 안정되면 조금씩 무게를 올립니다.',why:'자세를 먼저 익히는 일반 권고입니다 (NSCA 4판).',g:'C'}};
+const GRADE_TXT={A:'근거 A (메타분석)',B:'근거 B (비교 훈련 연구)',C:'근거 C (동작 분석이나 전문가 지침)'};
+
 // ---------- sources ----------
 const SRC={
  myer:['Myer GD 외 (2014). The back squat: a proposed assessment of functional deficits and technical factors that limit performance. Strength and Conditioning Journal 36(6):4-27.','https://pubmed.ncbi.nlm.nih.gov/25506270/'],
@@ -409,6 +483,15 @@ const SRC={
  fuglsang:['Fuglsang EI, Telling AS, Sørensen H (2017). Effect of ankle mobility and segment ratios on trunk lean in the barbell back squat. J Strength Cond Res.','https://www.bisp-surf.de/Record/PU201711009563'],
  winter:['Winter DA (2009). Biomechanics and Motor Control of Human Movement, 4판. Wiley. 키 대비 분절 길이 (Drillis, Contini 자료).',null],
  cholewa:['Cholewa JM 외 (2019). Anthropometrical determinants of deadlift variant performance. J Sports Sci Med 18(3):448-453.','https://jssm.org/jssm-18-448.xml-Fulltext'],
+ kubo:['Kubo K, Ikebukuro T, Yata H (2019). Effects of squat training with different depths on lower limb muscle volumes. Eur J Appl Physiol 119(9):1933-1942. 무작위 배정 10주 훈련, 17명, MRI.','https://pubmed.ncbi.nlm.nih.gov/31230110/'],
+ fry:['Fry AC, Smith JC, Schilling BK (2003). Effect of knee position on hip and knee torques during the barbell squat. J Strength Cond Res 17(4):629-633. (제목과 서지만 확인)','https://pubmed.ncbi.nlm.nih.gov/14636100/'],
+ song:['Song Q 외 (2023). Effects of step lengths on biomechanical characteristics of lower extremity during split squat movement. Front Bioeng Biotechnol 11:1277493. 20명, 3D 동작 분석, 근전도.','https://www.frontiersin.org/articles/10.3389/fbioe.2023.1277493/full'],
+ esc08:['Escamilla RF 외 (2008). Patellofemoral joint force and stress between a short- and long-step forward lunge. J Orthop Sports Phys Ther. 18명, 근전도와 힘판 모델.','https://scholars.duke.edu/individual/pub789260'],
+ bezerra:['Bezerra ES 외 (2021). Influence of trunk position during three lunge exercises on muscular activation in trained women. Int J Exerc Sci 14(1):202-210. 12명, 근전도.','https://pmc.ncbi.nlm.nih.gov/articles/PMC8136561/'],
+ arakawa:['Arakawa H 외 (2025). Rear leg-derived moment contributes to resistance against hip extension in Bulgarian split squats. Int J Exerc Sci 18(7):881-894. 9명, 3D 동작 분석.','https://pmc.ncbi.nlm.nih.gov/articles/PMC12408075'],
+ hartmann:['Hartmann H, Wirth K, Klusemann M (2013). Analysis of the load on the knee joint and vertebral column with changes in squatting depth and weight load. Sports Med 43:993-1008. 문헌 고찰.','https://www.doi.org/10.1007/s40279-013-0073-6'],
+ swinton:['Swinton PA, Schoenfeld BJ, Murphy A (2024). Dose-response modelling of resistance exercise across outcome domains in strength and conditioning: a meta-analysis. Sports Med 54:1579-1594. 295편, 6,710명.','https://link.springer.com/article/10.1007/s40279-024-02006-3'],
+ schoen17:['Schoenfeld BJ, Grgic J, Ogborn D, Krieger JW (2017). Strength and hypertrophy adaptations between low- vs. high-load resistance training: a systematic review and meta-analysis. J Strength Cond Res. (제목과 서지만 확인)','https://pubmed.ncbi.nlm.nih.gov/28834797/'],
  app:['앱 기준: 논문에 숫자가 없어 일반 코칭 원리를 바탕으로 정한 값입니다. 영상으로 맞춰 가며 조정할 수 있습니다.',null]
 };
 
@@ -473,14 +556,16 @@ const EX={
       if(Math.abs(m.shift)>.12)r.issues.push(['shift','엉덩이가 한쪽으로 쏠렸습니다. 양발에 무게를 고르게 실어 보세요.']);
       [r.grade,r.label]=byIssues(r);
       r.rows=[['무릎 간격 비율',pct(kr)],['엉덩이 쏠림',pct(Math.abs(m.shift))],['내려감 / 올라옴',sec(r.down,r.up)]];return}
-    r.grade=gradeBy(m.thighA,0,10);r.label={ok:'평행 이하',mid:'평행 근처',bad:'얕음'}[r.grade];
-    if(r.grade==='bad')r.issues.push(['depth','조금 더 앉아 보세요. 허벅지가 바닥과 평행해질 때까지가 기준입니다.']);
-    if(r.grade==='mid')r.issues.push(['depthNear','평행에 거의 닿았습니다. 한 뼘만 더 앉으면 충분합니다.']);
-    const aExp=expLean(segs(),m.shin,m.thighA,.1);
-    if(m.trunk>aExp+12)r.issues.push(['trunkShin',`상체가 ${Math.round(m.trunk)}° 숙여졌습니다. 내 체형과 이번 정강이 각도라면 ${Math.round(aExp)}° 안팎이 균형 잡힌 자세입니다. 가슴을 세워 보세요.`]);
+    const G=goalNow(),D=G.mode==='joint'?[15,30]:G.mode==='novice'?[10,25]:G.mode==='str'?[0,8]:[GP(0,-5,0),GP(10,5,10)];
+    r.grade=gradeBy(m.thighA,D[0],D[1]);r.label={ok:D[0]>0?'목표 깊이':D[0]<0?'평행 아래':'평행 이하',mid:'목표 근처',bad:'얕음'}[r.grade];
+    if(G.mode==='joint'){if(r.grade==='bad')r.issues.push(['depth','통증이 없다면 조금만 더 앉아 보세요. 아프면 지금 깊이를 유지하세요.'])}
+    else{if(r.grade==='bad')r.issues.push(['depth',G.f>.3&&G.mode==='hyp'?'엉덩이 목표라면 평행보다 조금 더 깊게 앉아 보세요.':'조금 더 앉아 보세요. 허벅지가 바닥과 평행해질 때까지가 기준입니다.']);
+      if(r.grade==='mid')r.issues.push(['depthNear',G.f>.3&&G.mode==='hyp'?'평행 근처입니다. 엉덩이 목표라면 한 뼘 더 깊게 앉아 보세요.':'평행에 거의 닿았습니다. 한 뼘만 더 앉으면 충분합니다.'])}
+    const aExp=expLean(segs(),m.shin,m.thighA,.1),tol=G.mode==='novice'?18:GP(12,20,6);
+    if(m.trunk>aExp+tol)r.issues.push(['trunkShin',`상체가 ${Math.round(m.trunk)}° 숙여졌습니다. 내 체형과 이번 정강이 각도라면 ${Math.round(aExp)}° 안팎이 균형 잡힌 자세입니다.`+(G.f<-.3?' 허벅지 앞 목표라면 무릎을 앞으로 보내며 가슴을 세워 보세요.':' 가슴을 세워 보세요.')]);
     if(heel>.04)r.issues.push(['heel','뒤꿈치가 들렸습니다. 발 전체로 바닥을 누르며 앉아 보세요.']);
-    if(hipsFirst(F,bi,b,'trunk')>8)r.issues.push(['hipFirstS','일어설 때 엉덩이가 먼저 올라옵니다. 가슴과 엉덩이가 같이 올라오게 밀어 보세요.']);
-    r.rows=[['허벅지 각도',(m.thighA>0?'수평보다 ':'수평 아래 ')+Math.abs(Math.round(m.thighA))+'°'],['상체 / 체형상 예상',Math.round(m.trunk)+'° / '+Math.round(aExp)+'°'],['정강이 기울기',Math.round(m.shin)+'°'],['가장 굽힌 무릎',Math.round(r.min('knee'))+'°'],['내려감 / 올라옴',sec(r.down,r.up)]]},
+    if(hipsFirst(F,bi,b,'trunk')>(G.mode==='novice'?12:8))r.issues.push(['hipFirstS','일어설 때 엉덩이가 먼저 올라옵니다. 가슴과 엉덩이가 같이 올라오게 밀어 보세요.']);
+    r.rows=[['허벅지 각도',(m.thighA>0?'수평보다 ':'수평 아래 ')+Math.abs(Math.round(m.thighA))+'°'],['상체 / 체형상 예상',Math.round(m.trunk)+'° / '+Math.round(aExp)+'°'],['정강이 기울기',Math.round(m.shin)+'°'],['가장 굽힌 무릎',Math.round(r.min('knee'))+'°'],['내려감 / 올라옴',sec(r.down,r.up)],['판정 목표',goalLabel()]]},
   tips:[['옆에서, 무릎 높이에서','휴대폰을 무릎 높이에 세우고 몸 정옆 2~3m에서 찍습니다. 머리부터 발끝까지 화면에 들어와야 합니다.'],['정면은 무릎 방향 확인용','정면 영상으로는 무릎이 안쪽으로 모이는지와 좌우 쏠림을 봅니다. 깊이와 상체 각도는 옆 영상이 정확합니다.'],['하이바와 로우바','바를 등 아래쪽에 얹는 로우바는 상체가 더 숙여집니다. 이때 상체 알림은 참고만 하세요.']]},
  bss:{name:'불가리안 스플릿 스쿼트',how:['벤치에서 한 걸음쯤 앞에 서서 뒷발 등을 벤치에 올립니다.','앞발은 내려갔을 때 앞무릎이 발끝 바로 위에 오는 거리에 둡니다.','몸통을 세운 채 뒷무릎이 바닥 가까이 갈 때까지 곧게 내려갑니다. 앞무릎이 약 90° 굽혀지면 충분합니다.','앞발 전체로 바닥을 밀어 올라옵니다. 한쪽을 다 하고 반대쪽을 합니다.'],sig:m=>m.hipH,
   hint:'<b>옆에서</b> 앞다리 쪽을 찍으세요. 한쪽 다리 세트가 끝나면 반대쪽은 따로 찍습니다.',
@@ -491,13 +576,17 @@ const EX={
   rules:[['깊이','앞무릎이 약 90° 굽혀질 때까지 (연구에서 실제 평균 96°)','앞무릎 안쪽 각도 100° 이하 좋음, 115° 이하 근처',['mackey']],
     ['앞발 위치','바닥 지점에서 무릎이 앞발 발끝 바로 위','무릎이 발끝보다 다리 길이의 8% 넘게 나가면 알림',['mackey']],
     ['뒷발 높이','뒷발은 무릎뼈 아래 높이의 상자나 벤치 위','촬영 안내로만 표시',['mackey']],
-    ['상체 숙임','앞으로 숙이면 엉덩이 근육 쓰임과 엉덩이 부담이 커지고, 무릎 쪽 부담은 줄지 않음','40° 넘으면 알림 (엉덩이 위주라면 무시해도 됨)',['farrokhi']]],
+    ['상체 숙임','앞으로 숙이면 엉덩이 근육 쓰임과 엉덩이 부담이 커지고, 무릎 쪽 부담은 줄지 않음','기본은 40° 넘으면 알림. 엉덩이 위주 목표는 55°까지 괜찮고 15° 아래면 더 숙이라고 안내, 허벅지 앞 위주는 25°에서 알림',['farrokhi']]],
   judge(r,F,a,bi,b){const m=F[bi].m,kMin=r.min('knee'),toe=Math.max(...F.slice(a,b+1).map(f=>f.m.kneeToe));
-    r.grade=gradeBy(kMin,100,115);r.label={ok:'충분히 깊음',mid:'조금 얕음',bad:'얕음'}[r.grade];
-    if(r.grade!=='ok')r.issues.push(['depthB',`앞무릎이 ${Math.round(kMin)}°까지만 굽혀졌습니다. 90° 근처까지 내려가 보세요.`]);
-    if(toe>.08)r.issues.push(['kneeToe','앞무릎이 발끝보다 많이 나갔습니다. 앞발을 반 발짝 앞에 두어 바닥에서 무릎이 발끝 위에 오게 해 보세요.']);
-    if(m.trunk>40)r.issues.push(['trunkB',`상체가 ${Math.round(m.trunk)}° 숙여졌습니다. 엉덩이 위주로 하려는 게 아니라면 몸통을 조금 세워 보세요.`]);
-    r.rows=[['앞다리',S.side==='l'?'왼쪽':'오른쪽'],['가장 굽힌 앞무릎',Math.round(kMin)+'°'],['무릎과 발끝',toe>0?'발끝보다 '+pct(toe)+' 앞':'발끝 뒤'],['상체 기울기',Math.round(m.trunk)+'°'],['내려감 / 올라옴',sec(r.down,r.up)]]},
+    const G=goalNow(),D=G.mode==='joint'?[115,130]:G.mode==='novice'?[110,125]:[100,115];
+    r.grade=gradeBy(kMin,D[0],D[1]);r.label={ok:'충분히 깊음',mid:'조금 얕음',bad:'얕음'}[r.grade];
+    if(r.grade!=='ok')r.issues.push(['depthB',G.mode==='joint'?`앞무릎이 ${Math.round(kMin)}°까지 굽혀졌습니다. 통증이 없다면 조금만 더 내려가 보세요.`:`앞무릎이 ${Math.round(kMin)}°까지만 굽혀졌습니다. 90° 근처까지 내려가 보세요.`]);
+    const toeMax=G.mode==='joint'?.06:GP(.08,.05,.15);
+    if(toe>toeMax)r.issues.push(['kneeToe',G.f<-.3?'허벅지 앞 목표라도 무릎이 발끝보다 너무 많이 나갔습니다. 앞발을 조금만 앞에 두어 보세요.':'앞무릎이 발끝보다 많이 나갔습니다. 앞발을 반 발짝 앞에 두어 바닥에서 무릎이 발끝 위에 오게 해 보세요.']);
+    const tMax=GP(40,55,25);
+    if(m.trunk>tMax)r.issues.push(['trunkB',`상체가 ${Math.round(m.trunk)}° 숙여졌습니다. `+(G.f<-.3?'허벅지 앞 목표라면 몸통을 세워 보세요.':'몸통을 조금 세워 보세요.')]);
+    else if(G.f>.5&&m.trunk<15)r.issues.push(['leanG',`상체가 ${Math.round(m.trunk)}°로 거의 서 있습니다. 엉덩이 목표라면 15~30° 앞으로 숙여 내려가 보세요.`]);
+    r.rows=[['앞다리',S.side==='l'?'왼쪽':'오른쪽'],['가장 굽힌 앞무릎',Math.round(kMin)+'°'],['무릎과 발끝',toe>0?'발끝보다 '+pct(toe)+' 앞':'발끝 뒤'],['상체 기울기',Math.round(m.trunk)+'°'],['내려감 / 올라옴',sec(r.down,r.up)],['판정 목표',goalLabel()]]},
   tips:[['앞다리 쪽 옆에서','앞다리 쪽 정옆, 무릎 높이에서 찍습니다. 뒷발과 벤치까지 화면에 들어와야 합니다.'],['한쪽씩 따로','한 영상에는 한쪽 다리만 담으세요. 바닥에 있는 발을 앞다리로 알아봅니다.'],['뒷발 높이','연구에서는 뒷발을 무릎뼈 아래 높이의 상자에 올렸습니다. 보통 벤치 높이가 여기에 가깝습니다.']]},
  bench:{name:'벤치프레스',how:['머리, 어깨, 엉덩이를 벤치에 붙이고 두 발은 바닥에 둡니다.','어깨너비보다 넓게, 엄지를 감아 바를 잡고 가슴 위 팔을 편 자리에서 시작합니다.','위팔을 몸통에서 45~60° 벌린 채 바를 가슴 가운데로 천천히 내립니다. 바닥에서 전완은 바닥과 수직입니다.','가슴에서 튕기지 않고 처음 자리까지 밀어 올립니다. 엉덩이는 계속 붙어 있습니다.'],sig:m=>m.wrUp,
   hint:'<b>벤치 옆에서</b> 벤치 높이로 찍으세요. 팔, 어깨, 엉덩이가 모두 보여야 합니다.',
@@ -583,7 +672,7 @@ const EX={
     r.rows=[['시작 상체 각도',Math.round(st.trunk)+'°'],['당길 때 상체 들림',rise>0?Math.round(rise)+'°':'없음'],['바와 몸통 거리',pct(pk.barTorso)],['가장 굽힌 팔꿈치',Math.round(pk.elbow)+'°'],['내림 / 당김',sec(r.up,r.down)]]},
   tips:[['옆에서, 엉덩이 높이','몸 정옆에서 찍어야 상체 각도와 바가 몸통에 닿는지를 볼 수 있습니다.'],['상체 각도는 고정','당길 때 상체가 들리면 반동으로 드는 것입니다. 무게를 줄이고 각도를 유지해 보세요.'],['허리 보호','숙인 자세라 허리 부담이 큽니다. 배에 힘을 주고 허리를 곧게 유지하세요. 통증이 있으면 가슴 받침 로우로 바꿔 보세요.']]}
 };
-const SHORT={depth:'조금 더 앉으세요',depthNear:'한 뼘만 더',trunkShin:'가슴을 세우세요',heel:'뒤꿈치 붙이세요',hipFirstS:'가슴과 엉덩이 같이',valgus:'무릎을 바깥으로',shift:'양발에 고르게',depthB:'조금 더 내려가세요',kneeToe:'앞발을 조금 앞으로',trunkB:'몸통을 세우세요',romB:'가슴까지 내리세요',lockB:'끝까지 펴세요',touchHigh:'조금 더 아래에 닿게',touchLow:'조금 더 위에 닿게',forearm:'전완을 수직으로',hipLift:'엉덩이 붙이세요',barAway:'바를 몸에 붙이세요',shBehind:'어깨를 바 위로',hipFirst:'등 각도 유지',lockD:'끝까지 서세요',lockO:'팔을 끝까지',barFwd:'바를 머리 위로',leanBack:'허리 젖히지 마세요',kneeDip:'무릎 고정',romO:'쇄골까지 내리세요',upright:'더 숙이세요',jerk:'반동 없이',romR:'끝까지 당기세요'};
+const SHORT={depth:'조금 더 앉으세요',depthNear:'한 뼘만 더',trunkShin:'가슴을 세우세요',heel:'뒤꿈치 붙이세요',hipFirstS:'가슴과 엉덩이 같이',valgus:'무릎을 바깥으로',shift:'양발에 고르게',depthB:'조금 더 내려가세요',kneeToe:'앞발을 조금 앞으로',trunkB:'몸통을 세우세요',romB:'가슴까지 내리세요',lockB:'끝까지 펴세요',touchHigh:'조금 더 아래에 닿게',touchLow:'조금 더 위에 닿게',forearm:'전완을 수직으로',hipLift:'엉덩이 붙이세요',barAway:'바를 몸에 붙이세요',shBehind:'어깨를 바 위로',hipFirst:'등 각도 유지',lockD:'끝까지 서세요',lockO:'팔을 끝까지',barFwd:'바를 머리 위로',leanBack:'허리 젖히지 마세요',kneeDip:'무릎 고정',romO:'쇄골까지 내리세요',upright:'더 숙이세요',leanG:'엉덩이 목표: 더 숙이기',jerk:'반동 없이',romR:'끝까지 당기세요'};
 const FIRST={depth:'깊이를 먼저 챙기세요. 무게보다 허벅지가 평행까지 내려가는 것이 우선입니다.',depthNear:'거의 다 왔습니다. 한 뼘만 더 앉는 연습을 해 보세요.',trunkShin:'상체와 정강이를 평행하게 맞추는 연습을 해 보세요. 고블릿 스쿼트가 감을 잡는 데 도움이 됩니다.',heel:'발 전체로 바닥을 누르는 감각부터 챙기세요. 발목이 뻣뻣하다면 발목 가동성 운동을 함께 해 보세요.',hipFirstS:'일어설 때 가슴과 엉덩이가 같이 올라오게 연습해 보세요. 무게를 조금 줄이면 쉬워집니다.',valgus:'무릎 방향부터 잡아 보세요. 무릎이 발끝 방향을 따라가게 밀어내는 연습이 좋습니다.',shift:'좌우 균형부터 맞춰 보세요. 거울 앞에서 가볍게 반복하며 양발 무게를 느껴 보세요.',depthB:'깊이부터 챙기세요. 앞무릎이 90°쯤 굽혀질 때까지 내려가는 것이 기준입니다.',kneeToe:'앞발 위치를 반 발짝 앞으로 옮겨 보세요.',trunkB:'몸통 각도를 정해 두고 매번 같게 해 보세요.',romB:'가동 범위부터 챙기세요. 무게를 조금 줄이고 가슴까지 내리는 연습이 좋습니다.',lockB:'매 반복 팔을 끝까지 펴는 습관을 들여 보세요.',touchHigh:'바가 닿는 위치를 가슴 가운데에서 조금 아래로 옮겨 보세요.',touchLow:'바가 닿는 위치를 가슴 가운데로 올려 보세요.',forearm:'그립 너비를 조절해 바닥에서 전완이 수직이 되게 맞춰 보세요.',hipLift:'엉덩이를 벤치에 붙이는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.',barAway:'바를 몸에 붙이는 것부터 챙기세요. 겨드랑이에 힘을 주고 바를 몸 쪽으로 당긴다는 느낌이 도움이 됩니다.',shBehind:'시작 자세에서 어깨가 바 바로 위나 조금 앞에 오게 자리를 다시 잡아 보세요.',hipFirst:'바닥에서 출발할 때 등 각도를 유지한 채 다리로 바닥을 밀어 보세요.',lockD:'맨 위에서 엉덩이를 끝까지 미는 마무리를 챙겨 보세요.',lockO:'머리 위에서 팔꿈치를 끝까지 펴는 마무리를 챙겨 보세요.',barFwd:'바가 얼굴을 지나면 머리를 바 아래로 넣어 바가 발 중앙 위에 오게 해 보세요.',leanBack:'몸통 힘부터 챙기세요. 엉덩이와 배에 힘을 주면 허리가 덜 젖혀집니다.',kneeDip:'스트릭트 프레스라면 무릎을 고정하고 팔과 어깨로만 밀어 보세요.',romO:'매 반복 바를 쇄골 높이까지 내려 보세요.',upright:'상체를 더 숙이는 것부터 챙기세요. 엉덩이를 뒤로 빼면 숙이기가 쉬워집니다.',jerk:'무게를 줄이고 상체 각도를 고정한 채 당겨 보세요.',romR:'바를 몸통까지 끝까지 당기는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.'};
 
 // ---------- analysis ----------
@@ -621,17 +710,18 @@ function buildRep(F,h,a,b){
 
 // ---------- demo lifters: true units (y down, 1 = screen height), all facing right ----------
 function legChain(an,L,sDeg,kAng){const s=rad(sDeg),kn={x:an.x+L*Math.sin(s),y:an.y-L*Math.cos(s)},th=rad(180-kAng)-s;return{kn,hip:{x:kn.x-L*Math.sin(th),y:kn.y-L*Math.cos(th)}}}
+const GD=(gl,gs,ql,qs)=>{const f=goalNow().f||0;return f>=0?{lean:f*gl,shin:f*gs}:{lean:-f*ql,shin:-f*qs}};
 const lerp=(A,B,p)=>({x:A.x+(B.x-A.x)*p,y:A.y+(B.y-A.y)*p});
 function pack(o,asp,head){const out={};for(const k in o){const p=o[k];out['l'+k]={x:p.x/asp,y:p.y,v:1};out['r'+k]={x:(p.x-.012)/asp,y:p.y,v:.6}}out.nose={x:head.x/asp,y:head.y,v:1};return out}
 const feet=an=>({an,he:{x:an.x-.025,y:an.y+.012},ft:{x:an.x+.07,y:an.y+.012}});
 function headOf(sh,hip,k){const d=dist(sh,hip)||1,ux=(sh.x-hip.x)/d,uy=(sh.y-hip.y)/d;return{x:sh.x+ux*.085+(k||0),y:sh.y+uy*.085}}
 const DEMO={
  squat:{asp:4/5,plan:[[1,0],[.97,6],[.84,14],[.66,40]],down:1.4,up:1,pose(p,ex){
-   const f=feet({x:.37,y:.88}),{kn,hip}=legChain(f.an,.19,30*p,172-117*p),a=rad(6+24*p+ex*p),sh={x:hip.x+.27*Math.sin(a),y:hip.y-.27*Math.cos(a)};
+   const g=GD(10,-6,-8,8),f=feet({x:.37,y:.88}),{kn,hip}=legChain(f.an,.19,(30+g.shin)*p,172-(117+Math.max(0,g.shin)*1.3)*p),a=rad(6+24*p+(ex+g.lean)*p),sh={x:hip.x+.27*Math.sin(a),y:hip.y-.27*Math.cos(a)};
    return pack({sh,el:{x:sh.x-.05,y:sh.y+.06},wr:{x:sh.x-.025,y:sh.y-.01},hip,kn,...f},4/5,headOf(sh,hip,.01))},
    props(lm,X,Y,R){const sh=lm.lsh;ctx.fillStyle='#9a9a9a';ctx.fillRect(X(sh)-R(.2),Y(sh)-R(.012),R(.4),R(.012));disc(X(sh),Y(sh)-R(.006),R(.085),'#d1242c',true)}},
  bss:{asp:4/5,plan:[[1,0],[1,4],[.72,0],[1,30]],down:1.3,up:1,pose(p,ex){
-   const f=feet({x:.47,y:.88}),{kn,hip}=legChain(f.an,.19,22*p,174-92*p),a=rad(5+10*p+ex*p),sh={x:hip.x+.27*Math.sin(a),y:hip.y-.27*Math.cos(a)};
+   const g=GD(18,-10,-3,10),f=feet({x:.47+(g.shin<0?.04:g.shin>0?-.03:0)*Math.min(1,Math.abs(g.shin)/10),y:.88}),{kn,hip}=legChain(f.an,.19,(22+g.shin)*p,174-92*p),a=rad(5+10*p+(ex+g.lean)*p),sh={x:hip.x+.27*Math.sin(a),y:hip.y-.27*Math.cos(a)};
    const bk={x:hip.x-.1-.03*p,y:hip.y+.16+.03*p},ba={x:.2,y:.63},el={x:sh.x+.01,y:sh.y+.135},wr={x:sh.x+.02,y:sh.y+.265};
    const o=pack({sh,el,wr,hip,kn,...f},4/5,headOf(sh,hip,.01));
    Object.assign(o,{rhip:{x:(hip.x-.012)/.8,y:hip.y,v:.9},rkn:{x:bk.x/.8,y:bk.y,v:.9},ran:{x:ba.x/.8,y:ba.y,v:.9},rhe:{x:(ba.x-.01)/.8,y:ba.y-.03,v:.9},rft:{x:(ba.x-.07)/.8,y:ba.y+.005,v:.9}});return o},
@@ -796,7 +886,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='1.5';
+const APP_VER='1.6';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -820,7 +910,7 @@ function summary(){
   const g=segs();
   return{v:1,app:APP_VER,id:anonId,sid,ex:EXK,view:S.view,mode:S.src==='video'?'video':'live',n:S.reps.length,
     reps:S.reps.map((r,i)=>({g:r.grade,dn:r1(r.down),up:r1(r.up),k:r.k,i:r.issues.map(x=>x[0]),f:fbRep(i)})),fb:curHist?curHist.fb.all:null,ed:S.frames.filter(f=>f.edited).length,
-    kg:curHist&&curHist.kg>0?Math.round(curHist.kg*2)/2:null,
+    kg:curHist&&curHist.kg>0?Math.round(curHist.kg*2)/2:null,goal:{f:Math.round((goalNow().f||0)*10)/10,m:goalNow().mode},
     who:bodyOk&&consentV==='2'?who():null,
     body:bodyOk&&g.src!=='std'?{src:g.src,thigh_trunk:r1(g.thigh/g.trunk*100)/100,thigh_shank:r1(g.thigh/g.shank*100)/100,uarm_farm:r1(g.uarm/g.farm*100)/100,arm_trunk:r1((g.uarm+g.farm)/g.trunk*100)/100}:null};
 }
@@ -839,7 +929,9 @@ function queueSend(){
 function afterAnalysis(){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   if(S.reps.length&&(S.src==='video'||S.src==='review')){const u=CU();u.hist=u.hist||[];curHist={id:sid,at:Date.now(),ex:EXK,src:S.src,n:0,g:[],fb:{all:null,reps:[],note:''}};u.hist.unshift(curHist);if(u.hist.length>100)u.hist.length=100;updHist()}else curHist=null;
   renderReps();queueSend()}
-function updHist(){if(!curHist)return;curHist.n=S.reps.length;curHist.g=S.reps.map(r=>r.grade);curHist.ex=EXK;curHist.edits=S.frames.filter(f=>f.edited).length;saveUsers()}
+function updHist(){if(!curHist)return;curHist.n=S.reps.length;curHist.g=S.reps.map(r=>r.grade);curHist.ex=EXK;curHist.goal=goalLabel();
+  {const k={},A=x=>{const v=S.reps.map(r=>r.k&&r.k[x]).filter(v=>typeof v==='number');return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:null};['trunk','knee','thighA'].forEach(x=>k[x]=A(x));curHist.k=k}
+  setTimeout(()=>{try{renderTrend()}catch(e){}},0);curHist.edits=S.frames.filter(f=>f.edited).length;saveUsers()}
 function tuneOf(ex){const u=CU();u.tune=u.tune||{};return u.tune[ex]=u.tune[ex]||{}}
 const fbRep=i=>curHist&&curHist.fb.reps[i]!=null?curHist.fb.reps[i]:null;
 function fbSaved(){$('fbSaved').textContent=curHist?'의견을 이 폰에 저장했습니다.'+(consent==='yes'?' 익명 숫자 기록에도 맞음, 틀림 표시가 함께 갑니다.':''):''}
@@ -849,6 +941,53 @@ function renderFb(){const show=!!curHist&&S.src!=='demo';$('fbBox').hidden=!show
 $('fbAll').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!curHist)return;const v=+b.dataset.v;curHist.fb.all=curHist.fb.all===v?null:v;saveUsers();renderFb();fbSaved();queueSend()});
 $('fbKg').addEventListener('change',e=>{if(!curHist)return;const v=parseFloat(e.target.value);curHist.kg=v>0&&v<=500?v:null;saveUsers();fbSaved();queueSend()});
 $('fbNote').addEventListener('change',e=>{if(!curHist)return;curHist.fb.note=e.target.value.slice(0,300);saveUsers();fbSaved()});
+
+
+// ---------- goal picker ----------
+function renderGoalHow(){const ex=EX[EXK],g=goalNow(),L=[...ex.how],G=GOAL_HOW[EXK];
+  if(G){if(g.f>.15)L.push(...G.glute);else if(g.f<-.15)L.push(...G.quad)}
+  if(g.mode==='joint'&&JOINT_HOW[EXK])L.push(JOINT_HOW[EXK]);
+  $('howSteps').innerHTML=L.map((t,i)=>`<li${i>=ex.how.length?' class="gstep"':''}>${t}</li>`).join('')}
+function renderGoal(){const g=goalNow(),sel=g.sel||[];
+  $('gfig').querySelectorAll('.gr').forEach(e=>e.setAttribute('aria-pressed',sel.includes(e.dataset.r)));
+  $('gModes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button type="button" data-m="${k}" aria-pressed="${g.mode===k}">${v}</button>`).join('');
+  $('gModes').querySelectorAll('button').forEach(b=>b.onclick=()=>setGoal({mode:b.dataset.m}));
+  $('gMixW').hidden=sel.length<2;const mx=g.mix??50;$('gMix').value=mx;$('gMixV').textContent=mx;$('gMixQ').textContent=100-mx;
+  const L=LOADS[g.mode];$('gLoad').innerHTML=`<b>${MODES[g.mode]}: 무게와 횟수</b>${L.t}<br><span class="note">${L.why} ${GRADE_TXT[L.g]}</span>`;
+  $('gNote').textContent='지금 목표: '+goalLabel()+'.'+(GOAL_HOW[EXK]?'':' 엉덩이와 허벅지 앞 비율은 지금은 스쿼트와 불가리안 판정에만 반영되고, 이 운동은 목적(근력, 관절, 처음)과 무게 안내만 바뀝니다.')}
+function setGoal(ch){const g=Object.assign({f:0,mode:'hyp',sel:[],mix:50},PROF.goal||{},ch),sel=g.sel||[];
+  g.f=sel.length===2?(g.mix-50)/50:sel[0]==='glute'?1:sel[0]==='quad'?-1:0;
+  PROF.goal=g;saveProf();renderGoal();renderGoalHow();
+  if(S.src==='demo')makeDemo();else{analyse();renderAll();if(curHist)updHist()}
+  queueSend()}
+$('gfig').querySelectorAll('.gr').forEach(e=>{const t=()=>{const sel=[...(goalNow().sel||[])],i=sel.indexOf(e.dataset.r);if(i>=0)sel.splice(i,1);else sel.push(e.dataset.r);setGoal({sel})};
+  e.addEventListener('click',t);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t()}})});
+$('gMix').addEventListener('input',e=>{$('gMixV').textContent=e.target.value;$('gMixQ').textContent=100-e.target.value});
+$('gMix').addEventListener('change',e=>setGoal({mix:+e.target.value}));
+
+// ---------- judge the same video by another goal ----------
+const CMP={'glute':{f:1,mode:'hyp'},'quad':{f:-1,mode:'hyp'},'bal':{f:0,mode:'hyp'},'str':{f:0,mode:'str'},'joint':{f:0,mode:'joint'},'novice':{f:0,mode:'novice'}};
+$('cmpSel').innerHTML=Object.entries(CMP).map(([k,g])=>`<option value="${k}">${goalLabel(g)}</option>`).join('');
+function judgeAs(g){GOV=g;analyse();const R=S.reps.map(r=>({label:r.label,grade:r.grade,is:r.issues.map(x=>x[0])}));GOV=null;analyse();return R}
+function renderCompare(){const show=S.reps.length>0&&S.src!=='live';$('cmpBox').hidden=!show;if(!show)return;
+  const mine=S.reps.map(r=>({label:r.label,grade:r.grade,is:r.issues.map(x=>x[0])})),other=judgeAs(CMP[$('cmpSel').value]);
+  const nm=k=>SHORT[k]||k;let diff=0;
+  const rows=mine.map((a,i)=>{const b=other[i]||{label:'-',is:[]},only=b.is.filter(k=>!a.is.includes(k)).map(nm),gone=a.is.filter(k=>!b.is.includes(k)).map(nm);
+    if(only.length||gone.length||a.label!==b.label)diff++;
+    return`<tr><td>${i+1}회</td><td>${a.label}</td><td>${b.label}</td><td>${only.length?'새로 생김: '+only.join(', '):''}${only.length&&gone.length?'<br>':''}${gone.length?'사라짐: '+gone.join(', '):''}${!only.length&&!gone.length?'같음':''}</td></tr>`}).join('');
+  $('cmpOut').innerHTML=`<p class="note">${S.reps.length}회 중 ${diff}회의 판정이 달라졌습니다.</p><table class="ctab"><thead><tr><th>반복</th><th>내 목표</th><th>비교 목표</th><th>달라진 점</th></tr></thead><tbody>${rows}</tbody></table>`}
+$('cmpSel').onchange=renderCompare;
+
+// ---------- 4-week change for this exercise and goal ----------
+function renderTrend(){const h=(CU().hist||[]).filter(x=>x.ex===EXK&&x.goal===goalLabel()&&x.k&&Date.now()-x.at<28*864e5);
+  $('trendBox').hidden=S.src==='demo'||S.src==='live'||!h.length;if($('trendBox').hidden)return;
+  const dk=EXK==='squat'?['thighA','허벅지 각도','° (낮을수록 깊음)']:['knee','가장 굽힌 무릎','° (낮을수록 깊음)'];
+  const W=[0,1,2,3].map(w=>h.filter(x=>Math.floor((Date.now()-x.at)/(7*864e5))===w));
+  const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+  $('trendNote').textContent=`${EX[EXK].name}, "${goalLabel()}" 목표로 지난 4주 동안 분석한 ${h.length}개 기록입니다.`;
+  $('trendOut').innerHTML=`<table class="ctab"><thead><tr><th>주</th><th>분석</th><th>좋음 비율</th><th>${dk[1]}</th><th>상체 기울기</th></tr></thead><tbody>`+
+    W.map((a,w)=>{const g=[].concat(...a.map(x=>x.g||[])),ok=g.filter(x=>x==='ok').length;
+      return`<tr><td>${w===0?'이번 주':w+'주 전'}</td><td>${a.length}</td><td>${g.length?Math.round(ok/g.length*100)+'%':'-'}</td><td>${avg(a.map(x=>x.k[dk[0]]).filter(v=>v!=null))??'-'}${a.length?'°':''}</td><td>${avg(a.map(x=>x.k.trunk).filter(v=>v!=null))??'-'}${a.length?'°':''}</td></tr>`}).reverse().join('')+'</tbody></table>'}
 
 // ---------- live camera ----------
 let stream=null,liveT0=0,lastDet=0,lastAna=0,spoken=0,voiceOn=true,facing='environment';
@@ -899,8 +1038,8 @@ function setExercise(k){
   $('tips').innerHTML=ex.tips.map(([h,p])=>`<div class="tip"><h3>${h}</h3><p>${p}</p></div>`).join('');
   $('tipsTitle').textContent=ex.name+' 정확하게 재려면';$('anTitle').textContent=ex.name+' 분석';$('appTitle').textContent=ex.name;
   $('howTitle').textContent=ex.name+' 하는 방법';
-  $('howSteps').innerHTML=ex.how.map(t=>`<li>${t}</li>`).join('');
-  renderBody();
+  renderGoalHow();
+  renderBody();renderGoal();
   const used=[];ex.rules.forEach(r=>r[3].forEach(k=>{if(!used.includes(k))used.push(k)}));
   $('rulesTitle').textContent=ex.name+' 기준과 근거';
   $('rules').innerHTML='<thead><tr><th>항목</th><th>정석 자세</th><th>앱이 쓰는 기준</th><th>근거</th></tr></thead><tbody>'+ex.rules.map(([n,std,app,src])=>`<tr><td data-l="항목">${n}</td><td data-l="정석 자세">${std}</td><td data-l="앱이 쓰는 기준">${app}</td><td data-l="근거">${src.map(k=>'<sup>['+(used.indexOf(k)+1)+']</sup>').join(' ')}</td></tr>`).join('')+'</tbody>';
@@ -1061,7 +1200,7 @@ function renderReps(){
   }
   $('sumList').innerHTML=L.map(x=>`<li>${x}</li>`).join('');
 }
-function renderAll(){drawChart();renderReps();draw();renderBody()}
+function renderAll(){drawChart();renderReps();draw();renderBody();try{renderCompare();renderTrend()}catch(e){}}
 function renderBody(){
   const g=segs(),H=+PROF.H||175,r=(a,b)=>g[a]/g[b],R=(a,b)=>STD[a]/STD[b],L=[];
   $('bodySrc').textContent=g.src==='input'?'입력한 길이로 기준을 맞추고 있습니다.':g.src==='video'?'영상에서 잰 비율로 기준을 맞추고 있습니다. 직접 잰 길이를 넣으면 더 정확합니다.':'아직 내 비율이 없어 표준 비율(키 '+H+'cm 기준)을 쓰고 있습니다.';
