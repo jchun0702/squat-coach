@@ -63,7 +63,7 @@ h2{font-size:clamp(22px,3vw,28px);margin:0 0 12px}
 body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 [data-tab][hidden]{display:none!important}
 .hdr{padding-bottom:0}.hrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.hrow h1{font-size:clamp(18px,3vw,26px)}
-.steps4{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;padding:8px 0;background:var(--bg)}
+.steps4{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px;padding:8px 0;background:var(--bg)}
 .steps4 button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--mute);font:700 15px "IBM Plex Sans KR",sans-serif;cursor:pointer;touch-action:manipulation}
 .steps4 i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:13px}
 .steps4 button[aria-current=page]{border-color:var(--red);color:var(--ink);background:var(--bg)}.steps4 button[aria-current=page] i{background:var(--red);color:#fff}
@@ -73,7 +73,7 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .menuBtn{display:inline-grid;gap:5px;align-content:center;justify-items:center;width:46px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;padding:0}
 .menuBtn span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--ink)}
 .hrow{align-items:center}
-@media(max-width:860px){.hrow{flex-wrap:nowrap;gap:8px}.hrow h1{font-size:18px;white-space:nowrap}.ver{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.menuBtn{width:40px;height:40px;flex:none}.who{min-height:36px;flex:none}.steps4{margin-top:8px}}
+@media(max-width:860px){.hrow{flex-wrap:nowrap;gap:8px}.hrow h1{font-size:18px;white-space:nowrap}.ver{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.menuBtn{width:40px;height:40px;flex:none}.who{min-height:36px;flex:none}.steps4{margin-top:8px}.steps4 button{font-size:14px;gap:4px;padding:0 2px}.steps4 i{width:20px;height:20px;font-size:12px}}
 .sheet{position:fixed;inset:0;z-index:35;background:color-mix(in srgb,#000 45%,transparent);overflow:auto;-webkit-overflow-scrolling:touch}
 .sheet[hidden]{display:none}
 .sheetIn{max-width:640px;margin:0 0 0 auto;min-height:100%;background:var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) 0 calc(24px + env(safe-area-inset-bottom,0px))}
@@ -87,15 +87,25 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .edithint[hidden]{display:none}
 #editBtn[aria-pressed=true]{background:#ff4d55;color:#fff}
 .goal{margin-top:18px;padding:16px;border-radius:14px;background:var(--panel)}.goal h3{margin:0 0 4px;font-size:18px}
-.gwrap{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center}
-#gfig{width:130px;height:auto}#gfig .gb{fill:var(--line)}#gfig .gr{fill:color-mix(in srgb,var(--ink) 22%,transparent);stroke:var(--ink);stroke-width:1.2;cursor:pointer}
-#gfig .gr[aria-pressed=true]{fill:var(--red);stroke:var(--red)}#gfig .gt{font:600 9px "IBM Plex Sans KR",sans-serif;fill:var(--mute)}
-.gmodes{display:flex;flex-wrap:wrap;gap:6px}.gmodes button{min-height:40px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}
-.gmodes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gq{margin:20px 0 8px;font-size:17px}
+.gmodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gmodes button{display:grid;gap:3px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:700 16px "IBM Plex Sans KR",sans-serif;cursor:pointer;touch-action:manipulation}
+.gmodes button small{font-weight:400;font-size:13px;color:var(--mute);line-height:1.4}
+.gmodes button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.gmodes button[aria-pressed=true]::before{content:"선택됨";font-size:12px;color:var(--red)}
+.gfigw{max-width:380px;margin:0 auto;padding:10px 6px 2px;border-radius:14px;background:var(--panel)}
+#gfig{display:block;width:100%;height:auto}
+#gfig .sil{fill:color-mix(in srgb,var(--ink) 7%,var(--bg));stroke:color-mix(in srgb,var(--ink) 22%,transparent);stroke-width:.6}
+#gfig .mus{fill:color-mix(in srgb,var(--ink) 14%,var(--bg));stroke:color-mix(in srgb,var(--ink) 25%,transparent);stroke-width:.5}
+#gfig .gsel{fill:color-mix(in srgb,var(--red) 16%,var(--bg));stroke:var(--red);stroke-width:.9;cursor:pointer;transition:fill .15s}
+#gfig .gsel[aria-pressed=true]{fill:var(--red)}#gfig .gsel:focus{outline:none}#gfig .gsel:focus-visible{stroke-width:2.2}
+#gfig .glab{font:600 8px "IBM Plex Sans KR",sans-serif;fill:var(--mute);text-anchor:middle}
+.gchips{display:flex;justify-content:center;gap:8px;margin-top:10px}.gchips button{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.gchips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.gnow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--panel);font-size:14px}
+.gnow button{min-height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px "IBM Plex Sans KR",sans-serif;cursor:pointer}
 .gmix{display:grid;gap:4px;margin-top:10px;font-size:14px}.gmix input{width:100%;accent-color:var(--red)}
 .steps li.gstep{font-weight:600}.steps li.gstep::marker{color:var(--red)}
 .gload{margin-top:10px;padding:12px;border-radius:10px;background:var(--bg);font-size:14px}.gload b{display:block;margin-bottom:4px}
-#gfig .gr:focus{outline:none}#gfig .gr:focus-visible{stroke-width:3}
 #cmpSel{display:block;font:16px "IBM Plex Sans KR",sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;margin:4px 0 10px}
 .ctab th:first-child,.ctab td:first-child{white-space:nowrap}
 .ctab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.ctab th,.ctab td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
@@ -189,10 +199,26 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 
 <header class="band wrap hdr">
   <div class="hrow"><h1 id="appTitle">운동 자세 코치</h1><p class="ver" id="ver"></p><button class="who" id="whoBtn" type="button"></button><button class="menuBtn" id="menuBtn" type="button" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>
-  <nav class="steps4" aria-label="단계"><button type="button" data-go="pick"><i>1</i>운동</button><button type="button" data-go="how"><i>2</i>방법</button><button type="button" data-go="an"><i>3</i>분석</button><button type="button" data-go="res"><i>4</i>결과</button></nav>
+  <nav class="steps4" aria-label="단계"><button type="button" data-go="goal"><i>1</i>목표</button><button type="button" data-go="pick"><i>2</i>운동</button><button type="button" data-go="how"><i>3</i>방법</button><button type="button" data-go="an"><i>4</i>분석</button><button type="button" data-go="res"><i>5</i>결과</button></nav>
 </header>
 
+<section class="band wrap" data-tab="goal" hidden>
+  <h2 style="margin-top:0">운동 목적과 목표 부위</h2>
+  <p class="lede" style="margin-top:0">먼저 무엇을 위해 운동하는지 알려 주세요. 판정 기준, 하는 방법 안내, 예시 뼈대가 여기에 맞춰집니다. 언제든 다시 바꿀 수 있습니다.</p>
+  <h3 class="gq">무엇을 위해 운동하나요?</h3>
+  <div class="gmodes" id="gModes" role="group" aria-label="목적"></div>
+  <h3 class="gq">키우고 싶은 부위</h3>
+  <p class="note" style="margin-top:0">그림에서 누르세요. 앞쪽은 허벅지 앞, 뒤쪽은 엉덩이입니다. 고르지 않으면 두 부위를 고르게 봅니다.</p>
+  <div class="gfigw"><svg id="gfig" viewBox="0 0 220 230" role="group" aria-label="키우고 싶은 부위 고르기"><g transform="translate(5,0)"><ellipse class="sil" cx="50" cy="15" rx="9" ry="11"/><path class="sil" d="M45 24 L55 24 L56 31 L44 31 Z"/><g class="sil"><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z"/><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M50 37 C44 36 37 37 33 41 C32 47 36 52 43 52 C47 52 50 50 50 47 Z"/><path d="M50 37 C44 36 37 37 33 41 C32 47 36 52 43 52 C47 52 50 50 50 47 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z"/><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M50 54 C46 54 43 55 42 57 L41 84 C43 92 47 96 50 97 Z"/><path d="M50 54 C46 54 43 55 42 57 L41 84 C43 92 47 96 50 97 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z"/><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="quad" tabindex="0" role="button" aria-label="허벅지 앞" aria-pressed="false"><path d="M34 104 C33 116 35 132 39 145 C41 149 46 149 47 145 C48 134 49 122 49 114 C45 109 39 105 34 104 Z"/><path d="M34 104 C33 116 35 132 39 145 C41 149 46 149 47 145 C48 134 49 122 49 114 C45 109 39 105 34 104 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M39 160 C39 172 40 186 41 198 L44 198 C45 186 45 172 45 160 Z"/><path d="M39 160 C39 172 40 186 41 198 L44 198 C45 186 45 172 45 160 Z" transform="translate(100,0) scale(-1,1)"/></g><text class="glab" x="50" y="224">앞</text></g><g transform="translate(115,0)"><ellipse class="sil" cx="50" cy="15" rx="9" ry="11"/><path class="sil" d="M45 24 L55 24 L56 31 L44 31 Z"/><g class="sil"><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z"/><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M50 27 C45 29 39 31 34 34 C40 36 45 42 50 50 Z"/><path d="M50 27 C45 29 39 31 34 34 C40 36 45 42 50 50 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z"/><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M49 52 C43 50 37 47 32 43 C31 54 33 66 38 76 C43 74 47 70 49 66 Z"/><path d="M49 52 C43 50 37 47 32 43 C31 54 33 66 38 76 C43 74 47 70 49 66 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z"/><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="glute" tabindex="0" role="button" aria-label="엉덩이" aria-pressed="false"><path d="M50 96 C44 94 37 95 34 100 C33 108 36 115 42 116 C47 116 50 113 50 109 Z"/><path d="M50 96 C44 94 37 95 34 100 C33 108 36 115 42 116 C47 116 50 113 50 109 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M35 119 C35 130 37 140 40 147 C43 149 46 149 47 146 C48 136 48 126 48 118 C44 117 39 117 35 119 Z"/><path d="M35 119 C35 130 37 140 40 147 C43 149 46 149 47 146 C48 136 48 126 48 118 C44 117 39 117 35 119 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M38 156 C37 164 38 172 40 178 C42 179 45 178 46 175 C47 168 47 161 46 155 C43 154 40 154 38 156 Z"/><path d="M38 156 C37 164 38 172 40 178 C42 179 45 178 46 175 C47 168 47 161 46 155 C43 154 40 154 38 156 Z" transform="translate(100,0) scale(-1,1)"/></g><text class="glab" x="50" y="224">뒤</text></g></svg></div>
+  <div class="gchips" id="gChips" role="group" aria-label="부위"><button type="button" data-r="glute" aria-pressed="false">엉덩이</button><button type="button" data-r="quad" aria-pressed="false">허벅지 앞</button></div>
+  <label class="gmix" id="gMixW" hidden><span>엉덩이 <b id="gMixV">50</b> : 허벅지 앞 <b id="gMixQ">50</b></span><input type="range" id="gMix" min="0" max="100" step="10" value="50"></label>
+  <p class="note" id="gNote"></p>
+  <div class="gload" id="gLoad"></div>
+  <div class="btns" style="margin-top:18px"><button class="btn pri" type="button" id="gNext">다음: 운동 고르기</button></div>
+</section>
+
 <section class="band wrap" data-tab="pick">
+  <p class="gnow"></p>
   <p class="lede" style="margin-top:0">어떤 운동을 할까요? 고르면 하는 방법부터 보여 드려요. 영상은 폰 밖으로 나가지 않습니다.</p>
   <div class="parts" id="parts" role="group" aria-label="운동 부위"></div>
   <div class="exs grid" id="exs" role="group" aria-label="운동 선택"></div>
@@ -214,29 +240,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   <div>
     <h2 id="howTitle">하는 방법</h2>
     <ol class="steps" id="howSteps"></ol>
-    <div class="goal" id="goalBox">
-      <h3>내 목표</h3>
-      <p class="note">키우고 싶은 부위를 그림에서 누르세요. 둘 다 누르면 비율을 정할 수 있습니다. 목표에 따라 판정 기준, 안내, 예시 뼈대가 바뀝니다.</p>
-      <div class="gwrap">
-      <svg id="gfig" viewBox="0 0 120 210" role="group" aria-label="키우고 싶은 부위 고르기">
-        <circle cx="66" cy="20" r="12" class="gb"/>
-        <path d="M54 36 Q66 32 78 36 L76 98 L52 98 Z" class="gb"/>
-        <path d="M70 40 L82 86 L78 88 L66 46 Z" class="gb"/>
-        <ellipse cx="50" cy="110" rx="13" ry="15" class="gr" data-r="glute" tabindex="0" role="button" aria-label="엉덩이"/>
-        <path d="M56 100 L76 102 L72 152 L58 150 Z" class="gb"/>
-        <ellipse cx="73" cy="126" rx="8" ry="22" class="gr" data-r="quad" tabindex="0" role="button" aria-label="허벅지 앞"/>
-        <path d="M59 152 L71 153 L68 198 L60 198 Z" class="gb"/>
-        <path d="M58 198 L80 198 L80 205 L56 205 Z" class="gb"/>
-        <text x="20" y="114" class="gt">엉덩이</text><text x="84" y="128" class="gt">허벅지 앞</text>
-      </svg>
-      <div class="gside">
-        <div class="gmodes" id="gModes" role="group" aria-label="목적"></div>
-        <label class="gmix" id="gMixW" hidden><span>엉덩이 <b id="gMixV">50</b> : 허벅지 앞 <b id="gMixQ">50</b></span><input type="range" id="gMix" min="0" max="100" step="10" value="50"></label>
-      </div>
-      </div>
-      <p class="note" id="gNote"></p>
-      <div class="gload" id="gLoad"></div>
-    </div>
+    <p class="gnow"></p>
   </div>
   <div class="body">
     <h2>내 몸 비율</h2>
@@ -443,6 +447,7 @@ function metrics(lm,aspect,side){
 // ---------- training goal ----------
 // focus f: +1 glutes, -1 front thigh, 0 balanced. mode: hyp (muscle), str (strength), joint (easier on joints), novice.
 const MODES={hyp:'근육 키우기',str:'근력',joint:'관절 부담 줄이기',novice:'처음 배우는 중'};
+const MODE_SUB={hyp:'근육 모양과 크기를 키우고 싶어요',str:'더 무거운 무게를 들고 싶어요',joint:'무릎과 허리가 편한 자세로 하고 싶어요. 의료 조언은 아닙니다',novice:'기본 자세부터 차근차근 익히고 싶어요'};
 let GOV=null;  // a goal set only while comparing
 const goalNow=()=>GOV||Object.assign({f:0,mode:'hyp'},PROF.goal||{});
 function goalLabel(g){g=g||goalNow();const f=g.f||0;
@@ -886,7 +891,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='1.6';
+const APP_VER='1.7';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -949,21 +954,23 @@ function renderGoalHow(){const ex=EX[EXK],g=goalNow(),L=[...ex.how],G=GOAL_HOW[E
   if(g.mode==='joint'&&JOINT_HOW[EXK])L.push(JOINT_HOW[EXK]);
   $('howSteps').innerHTML=L.map((t,i)=>`<li${i>=ex.how.length?' class="gstep"':''}>${t}</li>`).join('')}
 function renderGoal(){const g=goalNow(),sel=g.sel||[];
-  $('gfig').querySelectorAll('.gr').forEach(e=>e.setAttribute('aria-pressed',sel.includes(e.dataset.r)));
-  $('gModes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button type="button" data-m="${k}" aria-pressed="${g.mode===k}">${v}</button>`).join('');
+  document.querySelectorAll('#gfig .gsel,#gChips button').forEach(e=>e.setAttribute('aria-pressed',sel.includes(e.dataset.r)));
+  $('gModes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button type="button" data-m="${k}" aria-pressed="${g.mode===k}">${v}<small>${MODE_SUB[k]}</small></button>`).join('');
   $('gModes').querySelectorAll('button').forEach(b=>b.onclick=()=>setGoal({mode:b.dataset.m}));
   $('gMixW').hidden=sel.length<2;const mx=g.mix??50;$('gMix').value=mx;$('gMixV').textContent=mx;$('gMixQ').textContent=100-mx;
   const L=LOADS[g.mode];$('gLoad').innerHTML=`<b>${MODES[g.mode]}: 무게와 횟수</b>${L.t}<br><span class="note">${L.why} ${GRADE_TXT[L.g]}</span>`;
-  $('gNote').textContent='지금 목표: '+goalLabel()+'.'+(GOAL_HOW[EXK]?'':' 엉덩이와 허벅지 앞 비율은 지금은 스쿼트와 불가리안 판정에만 반영되고, 이 운동은 목적(근력, 관절, 처음)과 무게 안내만 바뀝니다.')}
+  $('gNote').textContent='부위 비율은 지금 스쿼트와 불가리안 스플릿 스쿼트의 판정, 안내, 예시 뼈대에 반영됩니다. 다른 운동은 목적에 따라 무게와 횟수 안내가 바뀝니다.';
+  document.querySelectorAll('.gnow').forEach(e=>{const how=e.closest('[data-tab=how]');e.innerHTML=`<span>내 목표: <b>${goalLabel()}</b>${how&&!GOAL_HOW[EXK]?'<br><span class="note" style="margin:0">이 운동은 목적에 따라 무게와 횟수 안내만 바뀝니다.</span>':''}</span><button type="button">바꾸기</button>`;e.querySelector('button').onclick=()=>setTab('goal')})}
 function setGoal(ch){const g=Object.assign({f:0,mode:'hyp',sel:[],mix:50},PROF.goal||{},ch),sel=g.sel||[];
   g.f=sel.length===2?(g.mix-50)/50:sel[0]==='glute'?1:sel[0]==='quad'?-1:0;
   PROF.goal=g;saveProf();renderGoal();renderGoalHow();
   if(S.src==='demo')makeDemo();else{analyse();renderAll();if(curHist)updHist()}
   queueSend()}
-$('gfig').querySelectorAll('.gr').forEach(e=>{const t=()=>{const sel=[...(goalNow().sel||[])],i=sel.indexOf(e.dataset.r);if(i>=0)sel.splice(i,1);else sel.push(e.dataset.r);setGoal({sel})};
+document.querySelectorAll('#gfig .gsel,#gChips button').forEach(e=>{const t=()=>{const sel=[...(goalNow().sel||[])],i=sel.indexOf(e.dataset.r);if(i>=0)sel.splice(i,1);else sel.push(e.dataset.r);setGoal({sel})};
   e.addEventListener('click',t);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t()}})});
 $('gMix').addEventListener('input',e=>{$('gMixV').textContent=e.target.value;$('gMixQ').textContent=100-e.target.value});
 $('gMix').addEventListener('change',e=>setGoal({mix:+e.target.value}));
+$('gNext').onclick=()=>{if(!PROF.goal)setGoal({});setTab('pick')};
 
 // ---------- judge the same video by another goal ----------
 const CMP={'glute':{f:1,mode:'hyp'},'quad':{f:-1,mode:'hyp'},'bal':{f:0,mode:'hyp'},'str':{f:0,mode:'str'},'joint':{f:0,mode:'joint'},'novice':{f:0,mode:'novice'}};
@@ -1250,7 +1257,7 @@ $('ver').textContent='버전 '+APP_VER+(navigator.standalone||matchMedia('(displ
 if('serviceWorker' in navigator){let reloaded=false;const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloaded||S.src==='video'||S.src==='review'||stream||!$('tprog').hidden)return;reloaded=true;location.reload()})}
 renderUsers();
 renderData();syncTop();if(DATA_URL&&!embedded&&(consent==null||(consent==='yes'&&consentV!=='2')))setTimeout(showConsent,1200);else if(!embedded)setTimeout(showHowto,800);  // ask again once: version 2 sends more items
-setExercise(EXK);setTab('pick');requestAnimationFrame(loop);
+setExercise(EXK);setTab(PROF.goal?'pick':'goal');requestAnimationFrame(loop);
 }
 </script>
 </body></html>
