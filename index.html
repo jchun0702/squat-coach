@@ -99,10 +99,13 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #gfig .gsel{fill:color-mix(in srgb,var(--red) 16%,var(--bg));stroke:var(--red);stroke-width:.9;cursor:pointer;transition:fill .15s}
 #gfig .gsel[aria-pressed=true]{fill:var(--red)}#gfig .gsel:focus{outline:none}#gfig .gsel:focus-visible{stroke-width:2.2}
 #gfig .glab{font:600 8px "IBM Plex Sans KR",sans-serif;fill:var(--mute);text-anchor:middle}
-.gchips{display:flex;justify-content:center;gap:8px;margin-top:10px}.gchips button{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.gchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}.gchips button{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.grec{margin-top:12px;padding:12px;border-radius:10px;background:var(--panel);font-size:14px}.grec[hidden]{display:none}.grec b{display:block;margin-bottom:4px}
+.ex .rec{color:var(--red);opacity:1;font-weight:700}
 .gchips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .gnow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--panel);font-size:14px}
 .gnow button{min-height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.gmix[hidden]{display:none}
 .gmix{display:grid;gap:4px;margin-top:10px;font-size:14px}.gmix input{width:100%;accent-color:var(--red)}
 .steps li.gstep{font-weight:600}.steps li.gstep::marker{color:var(--red)}
 .gload{margin-top:10px;padding:12px;border-radius:10px;background:var(--bg);font-size:14px}.gload b{display:block;margin-bottom:4px}
@@ -208,9 +211,10 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   <h3 class="gq">무엇을 위해 운동하나요?</h3>
   <div class="gmodes" id="gModes" role="group" aria-label="목적"></div>
   <h3 class="gq">키우고 싶은 부위</h3>
-  <p class="note" style="margin-top:0">그림에서 누르세요. 앞쪽은 허벅지 앞, 뒤쪽은 엉덩이입니다. 고르지 않으면 두 부위를 고르게 봅니다.</p>
-  <div class="gfigw"><svg id="gfig" viewBox="0 0 220 230" role="group" aria-label="키우고 싶은 부위 고르기"><g transform="translate(5,0)"><ellipse class="sil" cx="50" cy="15" rx="9" ry="11"/><path class="sil" d="M45 24 L55 24 L56 31 L44 31 Z"/><g class="sil"><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z"/><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M50 37 C44 36 37 37 33 41 C32 47 36 52 43 52 C47 52 50 50 50 47 Z"/><path d="M50 37 C44 36 37 37 33 41 C32 47 36 52 43 52 C47 52 50 50 50 47 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z"/><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M50 54 C46 54 43 55 42 57 L41 84 C43 92 47 96 50 97 Z"/><path d="M50 54 C46 54 43 55 42 57 L41 84 C43 92 47 96 50 97 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z"/><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="quad" tabindex="0" role="button" aria-label="허벅지 앞" aria-pressed="false"><path d="M34 104 C33 116 35 132 39 145 C41 149 46 149 47 145 C48 134 49 122 49 114 C45 109 39 105 34 104 Z"/><path d="M34 104 C33 116 35 132 39 145 C41 149 46 149 47 145 C48 134 49 122 49 114 C45 109 39 105 34 104 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M39 160 C39 172 40 186 41 198 L44 198 C45 186 45 172 45 160 Z"/><path d="M39 160 C39 172 40 186 41 198 L44 198 C45 186 45 172 45 160 Z" transform="translate(100,0) scale(-1,1)"/></g><text class="glab" x="50" y="224">앞</text></g><g transform="translate(115,0)"><ellipse class="sil" cx="50" cy="15" rx="9" ry="11"/><path class="sil" d="M45 24 L55 24 L56 31 L44 31 Z"/><g class="sil"><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z"/><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M50 27 C45 29 39 31 34 34 C40 36 45 42 50 50 Z"/><path d="M50 27 C45 29 39 31 34 34 C40 36 45 42 50 50 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z"/><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M49 52 C43 50 37 47 32 43 C31 54 33 66 38 76 C43 74 47 70 49 66 Z"/><path d="M49 52 C43 50 37 47 32 43 C31 54 33 66 38 76 C43 74 47 70 49 66 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z"/><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="glute" tabindex="0" role="button" aria-label="엉덩이" aria-pressed="false"><path d="M50 96 C44 94 37 95 34 100 C33 108 36 115 42 116 C47 116 50 113 50 109 Z"/><path d="M50 96 C44 94 37 95 34 100 C33 108 36 115 42 116 C47 116 50 113 50 109 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M35 119 C35 130 37 140 40 147 C43 149 46 149 47 146 C48 136 48 126 48 118 C44 117 39 117 35 119 Z"/><path d="M35 119 C35 130 37 140 40 147 C43 149 46 149 47 146 C48 136 48 126 48 118 C44 117 39 117 35 119 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M38 156 C37 164 38 172 40 178 C42 179 45 178 46 175 C47 168 47 161 46 155 C43 154 40 154 38 156 Z"/><path d="M38 156 C37 164 38 172 40 178 C42 179 45 178 46 175 C47 168 47 161 46 155 C43 154 40 154 38 156 Z" transform="translate(100,0) scale(-1,1)"/></g><text class="glab" x="50" y="224">뒤</text></g></svg></div>
-  <div class="gchips" id="gChips" role="group" aria-label="부위"><button type="button" data-r="glute" aria-pressed="false">엉덩이</button><button type="button" data-r="quad" aria-pressed="false">허벅지 앞</button></div>
+  <p class="note" style="margin-top:0">그림이나 아래 이름을 누르세요. 여러 곳을 골라도 됩니다. 고른 부위에 맞는 운동을 다음 화면에서 먼저 보여 드립니다.</p>
+  <div class="gfigw"><svg id="gfig" viewBox="0 0 220 230" role="group" aria-label="키우고 싶은 부위 고르기"><g transform="translate(5,0)"><ellipse class="sil" cx="50" cy="15" rx="9" ry="11"/><path class="sil" d="M45 24 L55 24 L56 31 L44 31 Z"/><g class="sil"><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z"/><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="chest" tabindex="0" role="button" aria-label="가슴" aria-pressed="false"><path d="M50 37 C44 36 37 37 33 41 C32 47 36 52 43 52 C47 52 50 50 50 47 Z"/><path d="M50 37 C44 36 37 37 33 41 C32 47 36 52 43 52 C47 52 50 50 50 47 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="shoulder" tabindex="0" role="button" aria-label="어깨" aria-pressed="false"><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z"/><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M50 54 C46 54 43 55 42 57 L41 84 C43 92 47 96 50 97 Z"/><path d="M50 54 C46 54 43 55 42 57 L41 84 C43 92 47 96 50 97 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="arm" tabindex="0" role="button" aria-label="팔" aria-pressed="false"><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z"/><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="quad" tabindex="0" role="button" aria-label="허벅지 앞" aria-pressed="false"><path d="M34 104 C33 116 35 132 39 145 C41 149 46 149 47 145 C48 134 49 122 49 114 C45 109 39 105 34 104 Z"/><path d="M34 104 C33 116 35 132 39 145 C41 149 46 149 47 145 C48 134 49 122 49 114 C45 109 39 105 34 104 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M39 160 C39 172 40 186 41 198 L44 198 C45 186 45 172 45 160 Z"/><path d="M39 160 C39 172 40 186 41 198 L44 198 C45 186 45 172 45 160 Z" transform="translate(100,0) scale(-1,1)"/></g><text class="glab" x="50" y="224">앞</text></g><g transform="translate(115,0)"><ellipse class="sil" cx="50" cy="15" rx="9" ry="11"/><path class="sil" d="M45 24 L55 24 L56 31 L44 31 Z"/><g class="sil"><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z"/><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="back" tabindex="0" role="button" aria-label="등" aria-pressed="false"><path d="M50 27 C45 29 39 31 34 34 C40 36 45 42 50 50 Z"/><path d="M50 27 C45 29 39 31 34 34 C40 36 45 42 50 50 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="shoulder" tabindex="0" role="button" aria-label="어깨" aria-pressed="false"><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z"/><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="back" tabindex="0" role="button" aria-label="등" aria-pressed="false"><path d="M49 52 C43 50 37 47 32 43 C31 54 33 66 38 76 C43 74 47 70 49 66 Z"/><path d="M49 52 C43 50 37 47 32 43 C31 54 33 66 38 76 C43 74 47 70 49 66 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="arm" tabindex="0" role="button" aria-label="팔" aria-pressed="false"><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z"/><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="glute" tabindex="0" role="button" aria-label="엉덩이" aria-pressed="false"><path d="M50 96 C44 94 37 95 34 100 C33 108 36 115 42 116 C47 116 50 113 50 109 Z"/><path d="M50 96 C44 94 37 95 34 100 C33 108 36 115 42 116 C47 116 50 113 50 109 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="ham" tabindex="0" role="button" aria-label="허벅지 뒤" aria-pressed="false"><path d="M35 119 C35 130 37 140 40 147 C43 149 46 149 47 146 C48 136 48 126 48 118 C44 117 39 117 35 119 Z"/><path d="M35 119 C35 130 37 140 40 147 C43 149 46 149 47 146 C48 136 48 126 48 118 C44 117 39 117 35 119 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M38 156 C37 164 38 172 40 178 C42 179 45 178 46 175 C47 168 47 161 46 155 C43 154 40 154 38 156 Z"/><path d="M38 156 C37 164 38 172 40 178 C42 179 45 178 46 175 C47 168 47 161 46 155 C43 154 40 154 38 156 Z" transform="translate(100,0) scale(-1,1)"/></g><text class="glab" x="50" y="224">뒤</text></g></svg></div>
+  <div class="gchips" id="gChips" role="group" aria-label="부위"><button type="button" data-r="chest" aria-pressed="false">가슴</button><button type="button" data-r="shoulder" aria-pressed="false">어깨</button><button type="button" data-r="back" aria-pressed="false">등</button><button type="button" data-r="arm" aria-pressed="false">팔</button><button type="button" data-r="glute" aria-pressed="false">엉덩이</button><button type="button" data-r="quad" aria-pressed="false">허벅지 앞</button><button type="button" data-r="ham" aria-pressed="false">허벅지 뒤</button></div>
+  <div class="grec" id="gRec"></div>
   <label class="gmix" id="gMixW" hidden><span>엉덩이 <b id="gMixV">50</b> : 허벅지 앞 <b id="gMixQ">50</b></span><input type="range" id="gMix" min="0" max="100" step="10" value="50"></label>
   <p class="note" id="gNote"></p>
   <div class="gload" id="gLoad"></div>
@@ -306,6 +310,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
     <label class="fbnote">비교할 목표<select id="cmpSel"></select></label>
     <div id="cmpOut"></div>
   </div>
+  <div class="fb" id="bodyBox" hidden><h3>몸 비율</h3><p class="note" id="bodyMsg"></p><div class="btns"><button class="btn pri" id="bSave2" type="button">이 영상에서 잰 몸 비율 저장</button></div></div>
   <div class="fb" id="trendBox" hidden>
     <h3>4주 변화</h3>
     <p class="note" id="trendNote"></p>
@@ -447,12 +452,16 @@ function metrics(lm,aspect,side){
 // ---------- training goal ----------
 // focus f: +1 glutes, -1 front thigh, 0 balanced. mode: hyp (muscle), str (strength), joint (easier on joints), novice.
 const MODES={hyp:'근육 키우기',str:'근력',joint:'관절 부담 줄이기',novice:'처음 배우는 중'};
+const REG={chest:{n:'가슴',ex:['bench']},shoulder:{n:'어깨',ex:['ohp','bench']},back:{n:'등',ex:['row','deadlift']},arm:{n:'팔',ex:['row','bench','ohp']},glute:{n:'엉덩이',ex:['bss','squat','deadlift']},quad:{n:'허벅지 앞',ex:['squat','bss']},ham:{n:'허벅지 뒤',ex:['deadlift','bss']}};
+const REG_WHY={bench:'가슴, 어깨 앞, 팔 뒤(삼두)',ohp:'어깨, 팔 뒤(삼두)',row:'등, 팔 앞(이두)',deadlift:'엉덩이, 허벅지 뒤, 등',squat:'허벅지 앞, 엉덩이',bss:'엉덩이, 허벅지 앞과 뒤'};
+function recEx(sel){const sc={};(sel||[]).forEach(r=>(REG[r]?REG[r].ex:[]).forEach((k,i)=>sc[k]=(sc[k]||0)+3-Math.min(i,2)));return Object.keys(sc).sort((a,b)=>sc[b]-sc[a])}
 const MODE_SUB={hyp:'근육 모양과 크기를 키우고 싶어요',str:'더 무거운 무게를 들고 싶어요',joint:'무릎과 허리가 편한 자세로 하고 싶어요. 의료 조언은 아닙니다',novice:'기본 자세부터 차근차근 익히고 싶어요'};
 let GOV=null;  // a goal set only while comparing
 const goalNow=()=>GOV||Object.assign({f:0,mode:'hyp'},PROF.goal||{});
 function goalLabel(g){g=g||goalNow();const f=g.f||0;
-  const foc=g.sel&&g.sel.length===2?`엉덩이 ${Math.round((f+1)*50)} : 허벅지 앞 ${100-Math.round((f+1)*50)}`:Math.abs(f)<.15?'':f>=.85?'엉덩이 위주':f<=-.85?'허벅지 앞 위주':`엉덩이 ${Math.round((f+1)*50)} : 허벅지 앞 ${100-Math.round((f+1)*50)}`;
-  return (foc?foc+', ':'')+MODES[g.mode]}
+  const gs=g.sel||[],other=gs.filter(r=>REG[r]&&r!=='glute'&&r!=='quad').map(r=>REG[r].n);
+  const foc=gs.includes('glute')&&gs.includes('quad')?`엉덩이 ${Math.round((f+1)*50)} : 허벅지 앞 ${100-Math.round((f+1)*50)}`:Math.abs(f)<.15?'':f>=.85?'엉덩이 위주':f<=-.85?'허벅지 앞 위주':`엉덩이 ${Math.round((f+1)*50)} : 허벅지 앞 ${100-Math.round((f+1)*50)}`;
+  return [...other,foc].filter(Boolean).concat(MODES[g.mode]).join(', ')}
 // blend a setting between its balanced value and its glute or front-thigh value
 const GP=(base,glute,quad)=>{const f=goalNow().f||0;return f>=0?base+f*(glute-base):base+(-f)*(quad-base)};
 // how-to lines added for the chosen focus (squat and bss only)
@@ -825,7 +834,7 @@ async function loadVideo(file){
     let lm=await getLandmarker();
     const D0=vid.duration&&isFinite(vid.duration)?vid.duration:0;if(!D0)throw new Error('영상 길이를 읽지 못했습니다');
     const dur=Math.min(D0,90),step=dur>30?1/10:1/15,F=[];
-    S={...S,src:'video',frames:[],reps:[],dur,aspect:vid.videoWidth/vid.videoHeight,t:0};
+    S={...S,bodyMsg:null,src:'video',frames:[],reps:[],dur,aspect:vid.videoWidth/vid.videoHeight,t:0};
     $('tag').textContent='내 영상';
     rot=0;const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     let ts=LTS+1,base=LTS+1,found=0,blanks=0,mode='seek',restarts=0,rotTried=false,triedSeek=false;  // seeking gives the same frames every run; playing is the fallback for phones that return empty frames
@@ -891,7 +900,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='1.7';
+const APP_VER='1.8';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -915,7 +924,7 @@ function summary(){
   const g=segs();
   return{v:1,app:APP_VER,id:anonId,sid,ex:EXK,view:S.view,mode:S.src==='video'?'video':'live',n:S.reps.length,
     reps:S.reps.map((r,i)=>({g:r.grade,dn:r1(r.down),up:r1(r.up),k:r.k,i:r.issues.map(x=>x[0]),f:fbRep(i)})),fb:curHist?curHist.fb.all:null,ed:S.frames.filter(f=>f.edited).length,
-    kg:curHist&&curHist.kg>0?Math.round(curHist.kg*2)/2:null,goal:{f:Math.round((goalNow().f||0)*10)/10,m:goalNow().mode},
+    kg:curHist&&curHist.kg>0?Math.round(curHist.kg*2)/2:null,goal:{f:Math.round((goalNow().f||0)*10)/10,m:goalNow().mode,p:(goalNow().sel||[]).filter(r=>REG[r])},
     who:bodyOk&&consentV==='2'?who():null,
     body:bodyOk&&g.src!=='std'?{src:g.src,thigh_trunk:r1(g.thigh/g.trunk*100)/100,thigh_shank:r1(g.thigh/g.shank*100)/100,uarm_farm:r1(g.uarm/g.farm*100)/100,arm_trunk:r1((g.uarm+g.farm)/g.trunk*100)/100}:null};
 }
@@ -957,12 +966,14 @@ function renderGoal(){const g=goalNow(),sel=g.sel||[];
   document.querySelectorAll('#gfig .gsel,#gChips button').forEach(e=>e.setAttribute('aria-pressed',sel.includes(e.dataset.r)));
   $('gModes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button type="button" data-m="${k}" aria-pressed="${g.mode===k}">${v}<small>${MODE_SUB[k]}</small></button>`).join('');
   $('gModes').querySelectorAll('button').forEach(b=>b.onclick=()=>setGoal({mode:b.dataset.m}));
-  $('gMixW').hidden=sel.length<2;const mx=g.mix??50;$('gMix').value=mx;$('gMixV').textContent=mx;$('gMixQ').textContent=100-mx;
+  $('gMixW').hidden=!(sel.includes('glute')&&sel.includes('quad'));
+  const R=recEx(sel);$('gRec').hidden=!R.length;$('gRec').innerHTML=R.length?'<b>고른 부위에 맞는 운동</b>'+R.map(k=>`${EX[k].name} <span class="note" style="margin:0">(${REG_WHY[k]})</span>`).join('<br>'):'';
+  renderRec();const mx=g.mix??50;$('gMix').value=mx;$('gMixV').textContent=mx;$('gMixQ').textContent=100-mx;
   const L=LOADS[g.mode];$('gLoad').innerHTML=`<b>${MODES[g.mode]}: 무게와 횟수</b>${L.t}<br><span class="note">${L.why} ${GRADE_TXT[L.g]}</span>`;
-  $('gNote').textContent='부위 비율은 지금 스쿼트와 불가리안 스플릿 스쿼트의 판정, 안내, 예시 뼈대에 반영됩니다. 다른 운동은 목적에 따라 무게와 횟수 안내가 바뀝니다.';
+  $('gNote').textContent='엉덩이와 허벅지 앞은 스쿼트와 불가리안 스플릿 스쿼트의 판정, 안내, 예시 뼈대까지 바꿉니다. 다른 부위는 맞는 운동을 추천하고, 목적에 따라 무게와 횟수 안내가 바뀝니다.';
   document.querySelectorAll('.gnow').forEach(e=>{const how=e.closest('[data-tab=how]');e.innerHTML=`<span>내 목표: <b>${goalLabel()}</b>${how&&!GOAL_HOW[EXK]?'<br><span class="note" style="margin:0">이 운동은 목적에 따라 무게와 횟수 안내만 바뀝니다.</span>':''}</span><button type="button">바꾸기</button>`;e.querySelector('button').onclick=()=>setTab('goal')})}
 function setGoal(ch){const g=Object.assign({f:0,mode:'hyp',sel:[],mix:50},PROF.goal||{},ch),sel=g.sel||[];
-  g.f=sel.length===2?(g.mix-50)/50:sel[0]==='glute'?1:sel[0]==='quad'?-1:0;
+  const hg=sel.includes('glute'),hq=sel.includes('quad');g.f=hg&&hq?(g.mix-50)/50:hg?1:hq?-1:0;
   PROF.goal=g;saveProf();renderGoal();renderGoalHow();
   if(S.src==='demo')makeDemo();else{analyse();renderAll();if(curHist)updHist()}
   queueSend()}
@@ -1004,17 +1015,25 @@ async function startLive(){
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('이 브라우저에서는 카메라를 쓸 수 없습니다');
     const lm=await getLandmarker();
     stopLive(true);
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false});
+    // Reuse the camera kept from the last set, so the browser does not ask for permission again.
+    if(camKeep&&camKeep.facing===facing&&camKeep.s.getVideoTracks().some(t=>t.readyState==='live')){stream=camKeep.s;stream.getTracks().forEach(t=>t.enabled=true)}
+    else{dropCam();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false});stream._f=facing}
+    clearTimeout(camKeepT);camKeep=null;
+    if(!store.get('camTip')){store.set('camTip','1');if(/iPhone|iPad/.test(navigator.userAgent))setTimeout(()=>{$('status').innerHTML+='<br><span class="note">아이폰에서 매번 묻지 않게 하려면: 주소창의 가가(aA) 버튼 > 웹 사이트 설정 > 카메라 > 허용</span>'},1500)}
     vid.removeAttribute('src');vid.srcObject=stream;await vid.play();
-    S={...S,src:'live',frames:[],reps:[],dur:0,aspect:(vid.videoWidth||16)/(vid.videoHeight||9),t:0,playing:true};
+    S={...S,bodyMsg:null,src:'live',frames:[],reps:[],dur:0,aspect:(vid.videoWidth||16)/(vid.videoHeight||9),t:0,playing:true};
     liveT0=performance.now();spoken=0;lastDet=0;
     $('tag').textContent='실시간 카메라';$('liveBtn').textContent='실시간 멈추기';$('flip').hidden=false;$('vbar').hidden=true;
     $('status').innerHTML=EX[EXK].hint;
     say(EX[EXK].name+', 준비되면 시작하세요');renderAll();
   }catch(e){$('status').textContent='카메라를 열지 못했습니다: '+(e&&e.message?e.message:'권한을 확인해 주세요');stopLive(true)}
 }
+let camKeep=null,camKeepT=0;
+function dropCam(){clearTimeout(camKeepT);if(camKeep){camKeep.s.getTracks().forEach(t=>t.stop());camKeep=null}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!stream)dropCam()});
 function stopLive(silent){
-  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  // Keep the camera paused for 3 minutes instead of closing it, so the next set starts without a new permission prompt.
+  if(stream){stream.getTracks().forEach(t=>t.enabled=false);dropCam();camKeep={s:stream,facing:stream._f};camKeepT=setTimeout(dropCam,180000);stream=null}
   vid.srcObject=null;$('liveBtn').textContent='실시간 분석';$('flip').hidden=true;$('vbar').hidden=false;
   if(S.src==='live'&&!silent){S.src='review';S.playing=false;S.t=S.dur;analyse();renderAll();$('tag').textContent='방금 한 세트';$('status').textContent=`${S.reps.length}회를 기록했습니다. 아래 반복 카드를 누르면 그 순간의 자세를 볼 수 있습니다.`;afterAnalysis()}
 }
@@ -1053,14 +1072,16 @@ function setExercise(k){
   $('srcs').innerHTML=used.map(k=>{const[t,u]=SRC[k];return `<li>${t}${u?` <a href="${u}">링크</a>`:''}</li>`}).join('');
   if(S.src==='demo')makeDemo();else{analyse();spoken=S.reps.length;renderAll();if(typeof queueSend==='function')queueSend()}
 }
-const PARTS={'전체':null,'하체':['squat','bss','deadlift'],'가슴':['bench'],'등':['row','deadlift'],'어깨':['ohp']};
+const PARTS={'전체':null,'하체':['squat','bss','deadlift'],'가슴':['bench'],'등':['row','deadlift'],'어깨':['ohp','bench'],'팔':['row','bench','ohp']};
 const PART_OF=k=>Object.keys(PARTS).filter(p=>PARTS[p]&&PARTS[p].includes(k)).join(', ');
 $('exs').innerHTML=Object.entries(EX).map(([k,e])=>`<button class="ex" type="button" data-k="${k}" aria-pressed="false">${e.name}<small>${PART_OF(k)}</small></button>`).join('');
 let part=store.get('part')||'전체';if(!(part in PARTS))part='전체';
 function renderParts(){$('parts').innerHTML=Object.keys(PARTS).map(p=>`<button type="button" data-p="${p}" aria-pressed="${p===part}">${p}</button>`).join('');
   $('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>{part=b.dataset.p;store.set('part',part);renderParts()});
   $('exs').querySelectorAll('.ex').forEach(b=>b.hidden=!!PARTS[part]&&!PARTS[part].includes(b.dataset.k))}
-renderParts();
+function renderRec(){const R=recEx(goalNow().sel),box=$('exs');if(!box)return;
+  [...box.querySelectorAll('.ex')].sort((a,b)=>{const ia=R.indexOf(a.dataset.k),ib=R.indexOf(b.dataset.k);return (ia<0?99:ia)-(ib<0?99:ib)}).forEach(b=>{box.appendChild(b);const r=R.includes(b.dataset.k);b.querySelector('small').innerHTML=(r?'<span class="rec">내 목표 부위</span> ':'')+PART_OF(b.dataset.k)})}
+renderParts();renderRec();
 $('exs').querySelectorAll('.ex').forEach(b=>b.onclick=()=>{setExercise(b.dataset.k);setTab('how')});
 $('pick').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
 $('rec').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
@@ -1207,7 +1228,11 @@ function renderReps(){
   }
   $('sumList').innerHTML=L.map(x=>`<li>${x}</li>`).join('');
 }
-function renderAll(){drawChart();renderReps();draw();renderBody();try{renderCompare();renderTrend()}catch(e){}}
+function renderAll(){drawChart();renderReps();draw();renderBody();try{renderCompare();renderTrend();renderBodyBox()}catch(e){}}
+function renderBodyBox(){const ok=!!S.segs&&S.src!=='demo'&&S.reps&&S.reps.length,miss=SEGS.filter(k=>!(+PROF[k]>0));
+  $('bodyBox').hidden=!ok||(!miss.length&&!S.bodyMsg);if($('bodyBox').hidden)return;
+  $('bSave2').hidden=!miss.length||!!S.bodyMsg;
+  $('bodyMsg').textContent=S.bodyMsg||`${miss.map(k=>SEGN[k]).join(', ')} 길이가 아직 저장되지 않았습니다. 이번 판정에는 이 영상에서 잰 비율을 썼습니다. 저장해 두면 다음 영상부터 같은 비율로 판정합니다. 줄자로 잰 값이 있으면 방법 화면에서 고칠 수 있습니다.`}
 function renderBody(){
   const g=segs(),H=+PROF.H||175,r=(a,b)=>g[a]/g[b],R=(a,b)=>STD[a]/STD[b],L=[];
   $('bodySrc').textContent=g.src==='input'?'입력한 길이로 기준을 맞추고 있습니다.':g.src==='video'?'영상에서 잰 비율로 기준을 맞추고 있습니다. 직접 잰 길이를 넣으면 더 정확합니다.':'아직 내 비율이 없어 표준 비율(키 '+H+'cm 기준)을 쓰고 있습니다.';
@@ -1241,6 +1266,7 @@ $('bEst').onclick=()=>{
   good.forEach(s=>PROF[s]=est[s]);saveProf();analyse();renderAll();
   $('bodySrc').textContent=`영상에서 잰 길이를 키 ${H}cm에 맞춰 넣었습니다.`+(bad.length?` ${bad.map(s=>SEGN[s]).join(', ')}는 영상에서 제대로 잡히지 않아 비워 두었습니다.`:'')+(PROF.H?'':' 키를 넣으면 cm 값이 더 정확해집니다.')+' 팔은 카메라 쪽으로 향하면 짧게 잡히니 직접 재서 고쳐 주세요.';
 };
+$('bSave2').onclick=()=>{$('bEst').onclick();S.bodyMsg=$('bodySrc').textContent;renderBodyBox()};
 const ro=new ResizeObserver(()=>{drawChart();draw()});ro.observe($('stage'));ro.observe($('fig'));
 function loop(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
