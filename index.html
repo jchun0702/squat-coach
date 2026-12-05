@@ -207,17 +207,93 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;white-space:normal!important}.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:500;color:var(--mute)}}
 @media(max-width:860px){.main,.sum{grid-template-columns:minmax(0,1fr)}.stage{min-height:260px;aspect-ratio:auto;height:min(calc((100vw - 32px) * 1.05),72vh)}.tips{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.g .num{font-size:24px}.count .num{font-size:56px}}
+/* ---------- app shell ---------- */
+h1,h2,h3{font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+.num{font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+h2{font-size:22px}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation;overscroll-behavior-y:none}
+input,textarea,select,.rules,.srcs{-webkit-user-select:text;user-select:text}
+.appbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.appbar .hrow{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-height:40px}
+.appbar h1{font-size:20px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.appbar .menuBtn{width:40px;height:40px;border:0;background:var(--panel);border-radius:12px}
+.appbar .who{border:0;min-height:36px;background:var(--panel);margin-left:0}
+.steps4{position:static;max-width:1240px;margin:8px auto 0;padding:0;grid-template-columns:repeat(4,1fr);gap:4px;background:none}
+.steps4[hidden]{display:none}
+.steps4 button{min-height:34px;border:0;border-radius:99px;background:var(--panel);font-size:13px;gap:5px}
+.steps4 i{width:18px;height:18px;font-size:11px}
+.steps4 button[aria-current=page]{background:var(--ink);color:var(--bg)}.steps4 button[aria-current=page] i{background:var(--red)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar button{display:grid;justify-items:center;gap:2px;padding:4px 0;border:0;background:none;color:var(--mute);font:600 11px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.tabbar button[aria-current=page]{color:var(--red)}.tabbar button[aria-current=page] svg{fill:color-mix(in srgb,var(--red) 18%,transparent)}
+.tabbar button:active{transform:scale(.92)}
+.band{padding-top:16px;padding-bottom:8px}
+.enter{animation:enter .22s ease-out}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.enter{animation:none}}
+.btn{border:0;background:var(--panel);border-radius:14px;min-height:48px;font-weight:600;justify-content:center}
+.btn.pri{box-shadow:0 6px 18px color-mix(in srgb,var(--red) 30%,transparent)}
+.btn.big{width:100%;min-height:56px;font-size:17px;font-weight:700}
+@media(max-width:600px){[data-tab] .btns>.btn,[data-tab] .btns>label.btn{flex:1 1 calc(50% - 4px)}}
+.card{background:var(--panel);border-radius:18px;padding:16px;margin-bottom:12px}
+.card .chd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.card .chd b{font-size:17px}.card .chd span{font-size:13px;color:var(--mute)}
+.lnk{border:0;background:none;color:var(--red);font:600 14px "IBM Plex Sans KR",sans-serif;cursor:pointer;padding:4px}
+.hero{display:grid;gap:6px;padding:4px 0 16px}.hero small{color:var(--mute);font-size:14px}.hero strong{font-size:26px;line-height:1.3;letter-spacing:-.02em;margin-bottom:8px}
+.qex{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:4px}.qex button{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:99px;border:0;background:var(--panel);color:var(--ink);font:600 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.week div{display:grid;gap:4px;justify-items:center;font-size:12px;color:var(--mute)}
+.week i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bg);font-style:normal;font-weight:700;color:#fff}.week .on i{background:var(--red)}.week .today span{color:var(--ink);font-weight:700}.week .today i{box-shadow:0 0 0 2px var(--ink)}
+.mini svg{display:block;width:100%;max-width:300px;margin:0 auto}.mini .sil{fill:color-mix(in srgb,var(--ink) 7%,var(--bg));stroke:color-mix(in srgb,var(--ink) 20%,transparent);stroke-width:.6}.mini .mus,.mini .hm{fill:color-mix(in srgb,var(--ink) 13%,var(--bg));stroke:color-mix(in srgb,var(--ink) 22%,transparent);stroke-width:.5}
+.mini .hm{fill:var(--red)}.mini .glab{font:600 8px "IBM Plex Sans KR",sans-serif;fill:var(--mute);text-anchor:middle}
+.mini svg .hm.z{fill:color-mix(in srgb,var(--ink) 13%,var(--bg))}
+.hrow2{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.hrow2:first-child{border-top:0}.hrow2 b{display:block;font-size:15px}.hrow2 span{font-size:13px;color:var(--mute)}
+.sc{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-weight:700;font-size:16px;color:#fff;background:var(--grn)}.sc.mid{background:var(--yel)}.sc.bad{background:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .dh{font-size:12px;color:var(--mute);padding-bottom:4px}
+.cal button{aspect-ratio:1;border:0;border-radius:12px;background:none;color:var(--ink);font:500 15px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.cal button.ok{background:color-mix(in srgb,var(--grn) 30%,transparent);font-weight:700}.cal button.mid{background:color-mix(in srgb,var(--yel) 35%,transparent);font-weight:700}.cal button.bad{background:color-mix(in srgb,var(--red) 30%,transparent);font-weight:700}
+.cal button.today{box-shadow:inset 0 0 0 2px var(--ink)}.cal button.sel{background:var(--ink);color:var(--bg)}
+.trow{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;font-size:14px}.trow i{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}.trow u{display:block;height:100%;background:var(--grn)}.trow em{font-style:normal;font-weight:700}.trow span{grid-column:2/-1;font-size:12px;color:var(--mute)}
+.card.list{padding:4px 0}.card.list>*{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:54px;padding:0 16px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-decoration:none;cursor:pointer;text-align:left}
+.card.list>*:first-child{border-top:0}.card.list b{font-weight:600}.card.list span{color:var(--mute);font-size:13px}.card.list>*::after{content:"›";color:var(--mute);font-size:22px;margin-left:4px}
+#meBody .body h2{font-size:19px}
+body[data-view=goal] .tabbar{display:none}
+body[data-view=me] .onlyGoal{display:none}
+body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
+.ver{text-align:center;margin:16px 0}
+.exs.grid .ex{border:0;background:var(--panel);border-radius:18px;min-height:84px}
+.exs.grid .ex[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gmodes button,.gchips button,.parts button,.gnow button{border:0}.gmodes button{background:var(--panel)}
+.gnow{border-radius:14px}
+.stage{border-radius:20px}
+.rep{border:0;background:var(--panel);border-radius:16px}
+.fb,.goal{border-radius:18px}
+.sheetIn{border-radius:0}
 </style>
 </head><body>
 
-<header class="band wrap hdr">
-  <div class="hrow"><h1 id="appTitle">운동 자세 코치</h1><p class="ver" id="ver"></p><button class="who" id="whoBtn" type="button"></button><button class="menuBtn" id="menuBtn" type="button" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>
-  <nav class="steps4" aria-label="단계"><button type="button" data-go="goal"><i>1</i>목표</button><button type="button" data-go="pick"><i>2</i>운동</button><button type="button" data-go="how"><i>3</i>방법</button><button type="button" data-go="an"><i>4</i>분석</button><button type="button" data-go="res"><i>5</i>결과</button></nav>
+<header class="appbar">
+  <div class="hrow"><h1 id="appTitle">자세 코치</h1><button class="who" id="whoBtn" type="button"></button><button class="menuBtn" id="menuBtn" type="button" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>
+  <nav class="steps4" id="flowNav" aria-label="분석 단계"><button type="button" data-go="pick"><i>1</i>운동</button><button type="button" data-go="how"><i>2</i>방법</button><button type="button" data-go="an"><i>3</i>분석</button><button type="button" data-go="res"><i>4</i>결과</button></nav>
 </header>
+<nav class="tabbar" id="tabbar" aria-label="화면"><button type="button" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></button><button type="button" data-t="flow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm8 3.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><span>분석</span></button><button type="button" data-t="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"/></svg><span>기록</span></button><button type="button" data-t="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0"/></svg><span>나</span></button></nav>
 
-<section class="band wrap" data-tab="goal" hidden>
-  <h2 style="margin-top:0">운동 목적과 목표 부위</h2>
-  <p class="lede" style="margin-top:0">먼저 무엇을 위해 운동하는지 알려 주세요. 판정 기준, 하는 방법 안내, 예시 뼈대가 여기에 맞춰집니다. 언제든 다시 바꿀 수 있습니다.</p>
+<section class="band wrap" data-tab="home" hidden>
+  <div class="hero"><small id="hDate"></small><strong id="hHello">오늘도 좋은 자세로</strong><button class="btn pri big" type="button" id="hStart">자세 분석 시작</button><div class="qex" id="hQuick"></div></div>
+  <div class="card"><div class="chd"><b>이번 주</b><span id="hWeekN"></span></div><div class="week" id="hWeek"></div></div>
+  <div class="card"><div class="chd"><b>이번 주 쓴 부위</b><span>분석한 운동의 주동근</span></div><div class="mini" id="hMap"></div><p class="note" id="hMapNote"></p></div>
+  <div class="card"><div class="chd"><b>최근 분석</b><button class="lnk" type="button" id="hAll">전체 기록</button></div><div id="hRecent"></div></div>
+  <div class="card"><div class="chd"><b>내 목표</b><button class="lnk" type="button" id="hGoal">바꾸기</button></div><p id="hGoalTxt" style="margin:0"></p></div>
+</section>
+
+<section class="band wrap" data-tab="log" hidden>
+  <div class="card"><div class="chd"><button class="lnk" type="button" id="cPrev" aria-label="지난달">〈</button><b id="cTitle2"></b><button class="lnk" type="button" id="cNext" aria-label="다음달">〉</button></div><div class="cal" id="cal"></div></div>
+  <div class="card"><div class="chd"><b id="dayTitle">최근 분석</b></div><div id="dayList"></div></div>
+  <div class="card"><div class="chd"><b>운동별 변화</b><span>좋음 비율, 최근 4주와 그 전 4주</span></div><div id="exTrend"></div></div>
+</section>
+
+<section class="band wrap" data-tab="goal me" hidden>
+  <h2 style="margin-top:0" class="onlyGoal">운동 목적과 목표 부위</h2>
+  <p class="lede onlyGoal" style="margin-top:0">무엇을 위해 운동하는지 알려 주세요. 판정 기준과 안내가 여기에 맞춰집니다.</p>
   <h3 class="gq">무엇을 위해 운동하나요?</h3>
   <div class="gmodes" id="gModes" role="group" aria-label="목적"></div>
   <h3 class="gq">키우고 싶은 부위</h3>
@@ -228,12 +304,26 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
   <label class="gmix" id="gMixW" hidden><span>엉덩이 <b id="gMixV">50</b> : 허벅지 앞 <b id="gMixQ">50</b></span><input type="range" id="gMix" min="0" max="100" step="10" value="50"></label>
   <p class="note" id="gNote"></p>
   <div class="gload" id="gLoad"></div>
-  <div class="btns" style="margin-top:18px"><button class="btn pri" type="button" id="gNext">다음: 운동 고르기</button></div>
+  <div class="btns onlyGoal" style="margin-top:18px"><button class="btn pri big" type="button" id="gNext">시작하기</button></div>
+</section>
+
+<section class="band wrap" data-tab="me" hidden>
+  <div class="card" id="meBody"></div>
+  <div class="card list">
+    <button type="button" id="mUsers"><b>사용자</b><span id="mUserN"></span></button>
+    <button type="button" id="mTune"><b>내 기준</b><span>틀림으로 표시한 점</span></button>
+    <button type="button" id="mHow"><b>앱 쓰는 법</b><span></span></button>
+    <a href="guide.html"><b>설명서</b><span></span></a>
+    <a href="info.html"><b>기준과 근거 논문</b><span></span></a>
+    <button type="button" id="mData"><b>익명 기록 설정</b><span></span></button>
+    <button type="button" id="mShare"><b>친구에게 보내기</b><span></span></button>
+  </div>
+  <p class="ver" id="ver"></p>
 </section>
 
 <section class="band wrap" data-tab="pick">
   <p class="gnow"></p>
-  <p class="lede" style="margin-top:0">어떤 운동을 할까요? 고르면 하는 방법부터 보여 드려요. 영상은 폰 밖으로 나가지 않습니다.</p>
+  
   <div class="parts" id="parts" role="group" aria-label="운동 부위"></div>
   <div class="exs grid" id="exs" role="group" aria-label="운동 선택"></div>
   <label class="ctop" id="ctop" hidden><input type="checkbox" id="cTop"><span>익명 숫자 기록 보내기 (영상은 안 보냄, 만 14세 이상) <a href="info.html#privacy">자세히</a></span></label>
@@ -420,10 +510,17 @@ function ov(step,msg,pct,btn){const t=$('tprog');t.hidden=false;$('tpMsg').textC
   const o=$('ovl');o.hidden=false;$('ovStep').textContent=step||'';$('ovMsg').textContent=msg||'';
   $('ovBigW').hidden=pct==null;if(pct!=null)$('ovBig').style.width=Math.max(2,pct)+'%';$('ovBtn').hidden=!btn}
 function ovHide(){$('ovl').hidden=true;$('tprog').hidden=true}
-function setTab(k){document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=!e.dataset.tab.split(' ').includes(k));
+const FLOW=['pick','how','an','res'],TT={home:'자세 코치',log:'기록',me:'나',goal:'목표 정하기'};let lastFlow='pick';
+function setTab(k){if(FLOW.includes(k))lastFlow=k;
+  document.querySelectorAll('[data-tab]').forEach(e=>{const on=e.dataset.tab.split(' ').includes(k);if(on&&e.hidden){e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter')}e.hidden=!on});
+  const t=FLOW.includes(k)?'flow':k==='goal'?'me':k;document.querySelectorAll('#tabbar button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('flowNav').hidden=!FLOW.includes(k);document.body.dataset.view=k;
+  $('appTitle').textContent=FLOW.includes(k)?EX[EXK].name:TT[k];
+  if(k==='home')renderHome();if(k==='log')renderLog();if(k==='me')renderMe();
   document.querySelectorAll('.steps4 button').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));curTab=k;
   scrollTo(0,0);requestAnimationFrame(()=>{try{drawChart();draw()}catch(e){}})}
-let curTab='pick';document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setTab(b.dataset.go));
+let curTab='home';document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>setTab(b.dataset.t==='flow'?lastFlow:b.dataset.t));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setTab(b.dataset.go));
 function toStage(){if($('stage').offsetParent===null)setTab('an');const st=$('stage'),r=st.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)st.scrollIntoView({behavior:'smooth',block:'center'})}
 window.addEventListener('error',e=>{try{$('status').textContent='오류: '+e.message;ov('문제가 생겼습니다','오류: '+e.message+'. 이 화면을 캡처해 보내 주세요.',null,false)}catch(_){}});
 window.addEventListener('unhandledrejection',e=>{try{$('status').textContent='오류: '+(e.reason&&e.reason.message||e.reason)}catch(_){}});
@@ -1152,7 +1249,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='1.11';
+const APP_VER='2.0';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -1233,7 +1330,7 @@ document.querySelectorAll('#gfig .gsel,#gChips button').forEach(e=>{const t=()=>
   e.addEventListener('click',t);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t()}})});
 $('gMix').addEventListener('input',e=>{$('gMixV').textContent=e.target.value;$('gMixQ').textContent=100-e.target.value});
 $('gMix').addEventListener('change',e=>setGoal({mix:+e.target.value}));
-$('gNext').onclick=()=>{if(!PROF.goal)setGoal({});setTab('pick')};
+$('gNext').onclick=()=>{if(!PROF.goal)setGoal({});setTab('home')};
 
 // ---------- judge the same video by another goal ----------
 const CMP={'glute':{f:1,mode:'hyp'},'quad':{f:-1,mode:'hyp'},'bal':{f:0,mode:'hyp'},'str':{f:0,mode:'str'},'joint':{f:0,mode:'joint'},'novice':{f:0,mode:'novice'}};
@@ -1331,7 +1428,7 @@ function setExercise(k){
   const ex=EX[k];$('camhint').innerHTML=ex.hint;
   setGL();$('vselW').hidden=!(ex.views||ex.frontal);
   $('tips').innerHTML=ex.tips.map(([h,p])=>`<div class="tip"><h3>${h}</h3><p>${p}</p></div>`).join('');
-  $('tipsTitle').textContent=ex.name+' 정확하게 재려면';$('anTitle').textContent=ex.name+' 분석';$('appTitle').textContent=ex.name;
+  $('tipsTitle').textContent=ex.name+' 정확하게 재려면';$('anTitle').textContent=ex.name+' 분석';if(FLOW.includes(curTab))$('appTitle').textContent=ex.name;
   $('howTitle').textContent=ex.name+' 하는 방법';
   renderGoalHow();
   renderBody();renderGoal();
@@ -1569,6 +1666,45 @@ $('bSave2').onclick=()=>{$('bEst').onclick();S.bodyMsg=$('bodySrc').textContent;
 S.viewSel=store.get('viewSel')||'auto';$('viewSel').value=S.viewSel;
 $('viewSel').onchange=e=>{S.viewSel=e.target.value;store.set('viewSel',S.viewSel);if(S.src==='demo')makeDemo();else{analyse();renderAll()}};
 const ro=new ResizeObserver(()=>{drawChart();draw()});ro.observe($('stage'));ro.observe($('fig'));
+// ---------- home, log, me ----------
+const DAY=864e5,d0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()},goodOf=x=>{const g=x.g||[];return g.length?g.filter(v=>v==='ok').length/g.length:0};
+const histItem=x=>{const d=new Date(x.at),ok=(x.g||[]).filter(g=>g==='ok').length,pc=Math.round(goodOf(x)*100);
+  return `<div class="hrow2"><div class="sc ${pc>=70?'ok':pc>=40?'mid':'bad'}">${pc}</div><div><b>${EXN(x.ex)}</b><span>${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}, ${x.n}회 중 좋음 ${ok}회</span></div></div>`};
+function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
+function renderHome(){const h=CU().hist||[],ws=weekStart(),wk=h.filter(x=>x.at>=ws),now=new Date();
+  $('hDate').textContent=`${now.getMonth()+1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일`;
+  $('hHello').textContent=wk.length?`이번 주 ${new Set(wk.map(x=>d0(x.at))).size}일 운동했어요`:'이번 주 첫 세트를 찍어 볼까요?';
+  $('hWeekN').textContent=`분석 ${wk.length}번`;
+  $('hWeek').innerHTML=[...'월화수목금토일'].map((n,i)=>{const t=ws+i*DAY,c=h.filter(x=>x.at>=t&&x.at<t+DAY).length,today=d0(Date.now())===t;return `<div class="${c?'on':''}${today?' today':''}"><i>${c||''}</i><span>${n}</span></div>`}).join('');
+  const cnt={};wk.forEach(x=>{const p=(EX[x.ex]||{}).prime;if(p)cnt[p]=(cnt[p]||0)+x.n});const mx=Math.max(1,...Object.values(cnt));
+  const m=$('gfig').cloneNode(true);m.removeAttribute('id');m.setAttribute('aria-hidden','true');m.querySelectorAll('[tabindex]').forEach(e=>{e.removeAttribute('tabindex');e.removeAttribute('role')});
+  m.querySelectorAll('.gsel').forEach(e=>{const v=cnt[e.dataset.r]||0;e.setAttribute('class',v?'hm':'hm z');if(v)e.style.fillOpacity=.25+.75*v/mx});$('hMap').replaceChildren(m);
+  $('hMapNote').textContent=Object.keys(cnt).length?Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([r,v])=>`${REG[r].n} ${v}회`).join(', '):'이번 주에 분석한 운동이 아직 없어요. 진할수록 많이 한 부위입니다.';
+  $('hRecent').innerHTML=h.length?h.slice(0,4).map(histItem).join(''):'<p class="note" style="margin:0">아직 기록이 없어요. 분석을 하면 여기에 쌓입니다.</p>';
+  const R=recEx(goalNow().sel);const Q=(R.length?R:['squat','bench','deadlift']).slice(0,4);
+  $('hQuick').innerHTML=Q.map(k=>`<button type="button" data-k="${k}">${EX[k].name}</button>`).join('');
+  $('hQuick').querySelectorAll('button').forEach(b=>b.onclick=()=>{setExercise(b.dataset.k);setTab('how')});
+  $('hGoalTxt').textContent=goalLabel()}
+$('hStart').onclick=()=>setTab(lastFlow==='res'&&S.reps.length?'res':'pick');$('hAll').onclick=()=>setTab('log');$('hGoal').onclick=()=>setTab('me');
+let calM=(()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()})(),calSel=null;
+function renderLog(){const h=CU().hist||[],y=Math.floor(calM/12),mo=calM%12,first=new Date(y,mo,1),days=new Date(y,mo+1,0).getDate(),pad=(first.getDay()+6)%7,today=d0(Date.now());
+  $('cTitle2').textContent=`${y}년 ${mo+1}월`;
+  let c=[...'월화수목금토일'].map(n=>`<span class="dh">${n}</span>`).join('')+'<span></span>'.repeat(pad);
+  for(let i=1;i<=days;i++){const t=new Date(y,mo,i).getTime(),L=h.filter(x=>x.at>=t&&x.at<t+DAY),g=L.length?L.reduce((a,x)=>a+goodOf(x),0)/L.length:0;
+    c+=`<button type="button" data-d="${t}" class="${L.length?(g>=.7?'ok':g>=.4?'mid':'bad'):''}${t===today?' today':''}${t===calSel?' sel':''}">${i}</button>`}
+  $('cal').innerHTML=c;$('cal').querySelectorAll('button').forEach(b=>b.onclick=()=>{calSel=+b.dataset.d===calSel?null:+b.dataset.d;renderLog()});
+  const L=calSel?h.filter(x=>x.at>=calSel&&x.at<calSel+DAY):h.slice(0,10);
+  $('dayTitle').textContent=calSel?`${new Date(calSel).getMonth()+1}월 ${new Date(calSel).getDate()}일`:'최근 분석';
+  $('dayList').innerHTML=L.length?L.map(histItem).join(''):'<p class="note" style="margin:0">이 날은 분석 기록이 없어요.</p>';
+  const now=Date.now(),ex=[...new Set(h.map(x=>x.ex))];
+  $('exTrend').innerHTML=ex.length?ex.map(k=>{const A=h.filter(x=>x.ex===k&&now-x.at<28*DAY),B=h.filter(x=>x.ex===k&&now-x.at>=28*DAY&&now-x.at<56*DAY),av=a=>a.length?Math.round(a.reduce((s,x)=>s+goodOf(x),0)/a.length*100):null,a=av(A),b=av(B);
+    return `<div class="trow"><b>${EXN(k)}</b><i><u style="width:${a||0}%"></u></i><em>${a==null?'-':a+'%'}</em><span>${b==null?'이전 기록 없음':(a-b>=0?'▲ ':'▼ ')+Math.abs(a-b)+'%p'}</span></div>`}).join(''):'<p class="note" style="margin:0">운동을 분석하면 운동별 변화가 여기에 나옵니다.</p>'}
+$('cPrev').onclick=()=>{calM--;calSel=null;renderLog()};$('cNext').onclick=()=>{calM++;calSel=null;renderLog()};
+function renderMe(){$('mUserN').textContent=CU().name+` (사용자 ${USERS.list.length}명)`;
+  const b=document.querySelector('[data-tab~=how] .body');if(b&&b.parentElement!==$('meBody'))$('meBody').appendChild(b)}
+['mUsers','mTune','mData'].forEach(id=>$(id).onclick=()=>{openMenu();const t={mUsers:'ulist',mTune:'tuneList',mData:'dataSec'}[id];setTimeout(()=>{const e=$(t);if(e)e.scrollIntoView({block:'start'})},50)});
+$('mHow').onclick=()=>showHowto(true);$('mShare').onclick=()=>$('shareBtn').click();
+
 function loop(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
   if(S.src==='live'){liveStep(now);draw()}
@@ -1584,7 +1720,7 @@ $('ver').textContent='버전 '+APP_VER+(navigator.standalone||matchMedia('(displ
 if('serviceWorker' in navigator){let reloaded=false;const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloaded||S.src==='video'||S.src==='review'||stream||!$('tprog').hidden)return;reloaded=true;location.reload()})}
 renderUsers();
 renderData();syncTop();if(DATA_URL&&!embedded&&(consent==null||(consent==='yes'&&consentV!=='2')))setTimeout(showConsent,1200);else if(!embedded)setTimeout(showHowto,800);  // ask again once: version 2 sends more items
-setExercise(EXK);setTab(PROF.goal?'pick':'goal');requestAnimationFrame(loop);
+setExercise(EXK);setTab(PROF.goal?'home':'goal');requestAnimationFrame(loop);
 }
 </script>
 </body></html>
