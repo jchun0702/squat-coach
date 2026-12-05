@@ -1081,7 +1081,7 @@ async function loadVideo(file){
     draw();ov('2/3 단계',landmarker?'자세 인식 준비 완료':'자세 인식 엔진을 준비하는 중입니다. 처음 한 번만 10초쯤 걸려요',8);
     let lm=await getLandmarker();
     const D0=vid.duration&&isFinite(vid.duration)?vid.duration:0;if(!D0)throw new Error('영상 길이를 읽지 못했습니다');
-    const dur=Math.min(D0,90),step=dur>30?1/10:1/15,F=[];
+    const dur=Math.min(D0,300),step=dur>120?1/8:dur>30?1/10:1/15,F=[];
     S={...S,bodyMsg:null,src:'video',frames:[],reps:[],dur,aspect:vid.videoWidth/vid.videoHeight,t:0};
     $('tag').textContent='내 영상';
     rot=0;const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1148,7 +1148,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='1.9';
+const APP_VER='1.10';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -1269,7 +1269,7 @@ async function startLive(){
     clearTimeout(camKeepT);camKeep=null;
     if(!store.get('camTip')){store.set('camTip','1');if(/iPhone|iPad/.test(navigator.userAgent))setTimeout(()=>{$('status').innerHTML+='<br><span class="note">아이폰에서 매번 묻지 않게 하려면: 주소창의 가가(aA) 버튼 > 웹 사이트 설정 > 카메라 > 허용</span>'},1500)}
     vid.removeAttribute('src');vid.srcObject=stream;await vid.play();
-    S={...S,bodyMsg:null,src:'live',frames:[],reps:[],dur:0,aspect:(vid.videoWidth||16)/(vid.videoHeight||9),t:0,playing:true};
+    S={...S,liveBest:null,bodyMsg:null,src:'live',frames:[],reps:[],dur:0,aspect:(vid.videoWidth||16)/(vid.videoHeight||9),t:0,playing:true};
     liveT0=performance.now();spoken=0;lastDet=0;
     $('tag').textContent='실시간 카메라';$('liveBtn').textContent='실시간 멈추기';$('flip').hidden=false;$('vbar').hidden=true;
     $('status').innerHTML=EX[EXK].hint;
@@ -1283,7 +1283,10 @@ function stopLive(silent){
   // Keep the camera paused for 3 minutes instead of closing it, so the next set starts without a new permission prompt.
   if(stream){stream.getTracks().forEach(t=>t.enabled=false);dropCam();camKeep={s:stream,facing:stream._f};camKeepT=setTimeout(dropCam,180000);stream=null}
   vid.srcObject=null;$('liveBtn').textContent='실시간 분석';$('flip').hidden=true;$('vbar').hidden=false;
-  if(S.src==='live'&&!silent){S.src='review';S.playing=false;S.t=S.dur;analyse();renderAll();$('tag').textContent='방금 한 세트';$('status').textContent=`${S.reps.length}회를 기록했습니다. 아래 반복 카드를 누르면 그 순간의 자세를 볼 수 있습니다.`;afterAnalysis()}
+  if(S.src==='live'&&!silent){S.src='review';S.playing=false;
+    // drop the time spent walking back to the phone: it can hold half-seen poses that throw off the count
+    const best=S.liveBest||[];if(best.length){const end=best[best.length-1].t1+.6;S.frames=S.frames.filter(f=>f.t<=end);S.dur=Math.min(S.dur,end)}
+    S.t=S.dur;analyse();if(S.reps.length<best.length)S.reps=best;S.liveBest=null;renderAll();$('tag').textContent='방금 한 세트';$('status').textContent=`${S.reps.length}회를 기록했습니다. 아래 반복 카드를 누르면 그 순간의 자세를 볼 수 있습니다.`;afterAnalysis()}
 }
 let liveMiss=0;
 function liveStep(now){
@@ -1295,8 +1298,8 @@ function liveStep(now){
   if(liveMiss===60&&lmMake){lmMake().then(x=>{landmarker=x;engine='CPU'});lmMake=null}
   const f={t,lm:toLm(l0)};S.frames.push(f);
   S.t=t;S.dur=t;
-  if(S.frames.length>4000)S.frames.splice(0,1000);
-  if(now-lastAna>400){lastAna=now;analyse();drawChart();
+  if(S.frames.length>12000)S.frames.splice(0,2000);
+  if(now-lastAna>400){lastAna=now;analyse();drawChart();if(S.reps.length>=(S.liveBest||[]).length&&S.reps.length)S.liveBest=S.reps.slice();
     if(S.reps.length>spoken){spoken=S.reps.length;const r=S.reps[spoken-1];renderReps();
       const k=r.issues[0];say(spoken+'회. '+(k?SHORT[k[0]]:'좋아요'))}}
   else if(f.lm)f.m=metrics(f.lm,S.aspect,S.side);
