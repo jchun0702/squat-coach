@@ -272,6 +272,11 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
 .dset>b{font-size:14px}.dset .num{font-size:20px;text-align:center}.dset .num small{font-size:12px}.dset div{display:grid;gap:2px;font-size:13px;color:var(--mute)}
 .dset.cur{background:color-mix(in srgb,var(--red) 7%,transparent);border-radius:10px;padding-left:8px;padding-right:8px}
 .daysay{margin:12px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.fbk{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.fbk button{border:1px solid var(--line);background:var(--card,transparent);color:inherit;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}
+.fbk button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#fbm textarea,#fbm input:not([type]),#fbm select{width:100%;box-sizing:border-box}
+#fbm select,#fbm input:not([type]){display:block;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);margin-top:6px;-webkit-appearance:none;appearance:none}
+#fbAttachW{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:12px 0}#fbAttachW[hidden]{display:none}
 </style>
 </head><body>
 
@@ -319,6 +324,7 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
     <button type="button" id="mHow"><b>앱 쓰는 법</b><span></span></button>
     <a href="guide.html"><b>설명서</b><span></span></a>
     <a href="info.html"><b>기준과 근거 논문</b><span></span></a>
+    <button type="button" id="mFb"><b>의견 보내기</b><span>오류, 제안, 이상한 판정</span></button>
     <button type="button" id="mData"><b>익명 기록 설정</b><span></span></button>
     <button type="button" id="mShare"><b>친구에게 보내기</b><span></span></button>
   </div>
@@ -434,7 +440,7 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
     <label class="fbnote">한 줄 메모 (이 폰에만 저장)<textarea id="fbNote" rows="2" placeholder="예: 3회는 충분히 앉았는데 얕다고 나옴"></textarea></label>
     <p class="note" id="fbSaved"></p>
   </div>
-  <div class="btns" style="margin-top:20px"><button class="btn pri" type="button" data-go="an">다시 분석하기</button><button class="btn" type="button" data-go="how">운동 방법 다시 보기</button><button class="btn" type="button" data-go="pick">다른 운동 고르기</button></div>
+  <div class="btns" style="margin-top:20px"><button class="btn pri" type="button" data-go="an">다시 분석하기</button><button class="btn" type="button" data-go="how">운동 방법 다시 보기</button><button class="btn" type="button" id="resFb">이 결과에 의견 보내기</button><button class="btn" type="button" data-go="pick">다른 운동 고르기</button></div>
 </section>
 
 <section class="band wrap" data-tab="how" hidden>
@@ -493,6 +499,20 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
   </div>
 </div>
 
+<div class="consent" id="fbm" hidden role="dialog" aria-labelledby="fbT">
+  <div class="cbox">
+    <h3 id="fbT">의견 보내기</h3>
+    <p class="note" style="margin-top:0">운영자가 직접 읽습니다. 이상한 판정, 오류, 바랐으면 하는 기능 무엇이든 적어 주세요.</p>
+    <div class="fbk" id="fbKind" role="group" aria-label="종류"><button type="button" data-k="bug">오류</button><button type="button" data-k="judge">판정이 이상해요</button><button type="button" data-k="idea">제안</button><button type="button" data-k="good">좋았어요</button><button type="button" data-k="etc">기타</button></div>
+    <label class="fbnote">관련 운동<select id="fbEx"></select></label>
+    <label class="fbnote">내용<textarea id="fbText" rows="5" maxlength="1000" placeholder="예: 힙 쓰러스트 3회째에 허리가 꺾였는데 좋음으로 나왔어요"></textarea></label>
+    <label class="fbnote">답장 받을 연락처 (선택)<input id="fbContact" maxlength="100" placeholder="이메일이나 인스타그램 아이디"></label>
+    <label class="cchk" id="fbAttachW"><input type="checkbox" id="fbAttach"> 방금 분석한 숫자(관절 각도, 판정)도 함께 보내기. 영상은 보내지 않습니다.</label>
+    <p class="note" id="fbMsg" aria-live="polite"></p>
+    <div class="btns"><button class="btn pri" id="fbSend" type="button">보내기</button><button class="btn" id="fbClose" type="button">닫기</button></div>
+    <p class="note" style="margin-bottom:0">보내는 것: 적은 내용, 종류, 운동, 기기 종류(아이폰, 안드로이드 등), 앱 버전, 익명 기기 번호, 적었다면 연락처. 연락처는 답장에만 쓰고 답장 뒤 지웁니다. <a href="info.html#privacy">개인정보 안내</a></p>
+  </div>
+</div>
 <div class="consent" id="howto" hidden role="dialog" aria-labelledby="hTitle">
   <div class="cbox">
     <h3 id="hTitle">앱 쓰는 법</h3>
@@ -1274,7 +1294,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.1';
+const APP_VER='2.2';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -1716,6 +1736,26 @@ $('bSave2').onclick=()=>{$('bEst').onclick();S.bodyMsg=$('bodySrc').textContent;
 S.viewSel=store.get('viewSel')||'auto';$('viewSel').value=S.viewSel;
 $('viewSel').onchange=e=>{S.viewSel=e.target.value;store.set('viewSel',S.viewSel);if(S.src==='demo')makeDemo();else{analyse();renderAll()}};
 const ro=new ResizeObserver(()=>{drawChart();draw()});ro.observe($('stage'));ro.observe($('fig'));
+// ---------- feedback to the operator ----------
+let fbK='idea';const fbDev=()=>/iPhone|iPad/.test(navigator.userAgent)?'iOS':/Android/.test(navigator.userAgent)?'Android':'기타';
+function openFb(fromRes){$('fbEx').innerHTML='<option value="">운동과 관련 없음</option>'+Object.keys(EX).map(k=>`<option value="${k}">${EX[k].name}</option>`).join('');$('fbEx').value=fromRes||curTab==='res'?EXK:'';
+  if(fromRes)fbK='judge';$('fbKind').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===fbK));
+  const has=S.reps.length&&S.src!=='demo';$('fbAttachW').hidden=!has;$('fbAttach').checked=!!(has&&fromRes);$('fbMsg').textContent='';$('fbSend').disabled=false;$('menu').hidden=true;$('fbm').hidden=false;setTimeout(()=>$('fbText').focus(),50)}
+$('fbKind').querySelectorAll('button').forEach(b=>b.onclick=()=>{fbK=b.dataset.k;$('fbKind').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('fbClose').onclick=()=>{$('fbm').hidden=true};$('mFb').onclick=()=>openFb(false);$('resFb').onclick=()=>openFb(true);
+function fbPost(d){return fetch(DATA_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})}
+// a message that could not leave (no signal at the gym) waits on the phone and goes out the next time the app opens
+function fbFlush(){let q=[];try{q=JSON.parse(store.get('fbQueue')||'[]')}catch(e){}if(!q.length||!navigator.onLine)return;store.set('fbQueue','[]');
+  q.forEach(d=>fbPost(d).catch(()=>{let r=[];try{r=JSON.parse(store.get('fbQueue')||'[]')}catch(e){}r.push(d);store.set('fbQueue',JSON.stringify(r.slice(-10)))}))}
+$('fbSend').onclick=()=>{const t=$('fbText').value.trim();if(t.length<2){$('fbMsg').textContent='내용을 적어 주세요.';return}
+  if(!DATA_URL){$('fbMsg').textContent='지금은 보낼 곳이 설정되어 있지 않습니다.';return}
+  let att=null;if($('fbAttach').checked&&!$('fbAttachW').hidden){try{const a=summary();att={ex:a.ex,view:a.view,mode:a.mode,n:a.n,reps:a.reps,goal:a.goal,kg:a.kg}}catch(e){}}
+  const d={v:1,kind:'fb',app:APP_VER,id:anonId,type:fbK,ex:$('fbEx').value,text:t.slice(0,1000),contact:$('fbContact').value.trim().slice(0,100),dev:fbDev(),att};
+  $('fbSend').disabled=true;
+  const done=ok=>{$('fbMsg').textContent=ok?'보냈습니다. 고맙습니다!':'인터넷이 안 되어 폰에 넣어 두었습니다. 다음에 앱을 열 때 보냅니다.';$('fbText').value='';$('fbContact').value='';setTimeout(()=>{$('fbm').hidden=true},1600)};
+  if(!navigator.onLine){let q=[];try{q=JSON.parse(store.get('fbQueue')||'[]')}catch(e){}q.push(d);store.set('fbQueue',JSON.stringify(q.slice(-10)));done(false);return}
+  fbPost(d).then(()=>done(true)).catch(()=>{let q=[];try{q=JSON.parse(store.get('fbQueue')||'[]')}catch(e){}q.push(d);store.set('fbQueue',JSON.stringify(q.slice(-10)));done(false)})};
+setTimeout(fbFlush,3000);addEventListener('online',fbFlush);
 // ---------- home, log, me ----------
 const DAY=864e5,d0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()},goodOf=x=>{const g=x.g||[];return g.length?g.filter(v=>v==='ok').length/g.length:0};
 const histItem=x=>{const d=new Date(x.at),ok=(x.g||[]).filter(g=>g==='ok').length,pc=Math.round(goodOf(x)*100);
