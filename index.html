@@ -159,6 +159,7 @@ svg text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute);paint-order:st
 .rep dl{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin:8px 0;font-size:14px}
 .rep dt{color:var(--mute)}.rep dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rep p{margin:0;font-size:14px}
+.sethd{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:14px 0 2px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg)}.sethd b{font-size:18px}.sethd span{font-size:14px;flex:1}.sethd .btn{min-height:36px;padding:0 12px;font-size:14px;background:var(--bg);color:var(--ink)}
 .iss{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .iss li{display:grid;gap:3px;padding:9px 11px;border-radius:9px;background:var(--panel);border-left:5px solid var(--yel)}.iss li.bad{border-left-color:var(--red)}
 .iss b{font-size:16px}.iss .mv{font-size:14px;color:var(--mute)}.iss .mv em{font-style:normal;font-weight:700;color:var(--ink)}.iss .tx{font-size:14px;line-height:1.5}
@@ -478,6 +479,7 @@ function frontalCheck(r,F,a,bi,b,single,vgLegs){const m0=F[a].m,RR=F.slice(a,b+1
   if(ts>8)r.issues.push(['trunkSide',`몸통이 옆으로 ${Math.round(ts)}° 기울었습니다. 가슴을 정면으로 두고 곧게 내려가 보세요.`,[Math.round(ts)+'°','8° 이하']]);
   return{tilt,ts,sh,vg}}
 const VIEWN={side:'옆에서',front:'앞에서',back:'뒤에서'};
+const vidSrc=()=>S.src==='video'||(S.src==='review'&&S.recVid);
 
 // ---------- training goal ----------
 // focus f: +1 glutes, -1 front thigh, 0 balanced. mode: hyp (muscle), str (strength), joint (easier on joints), novice.
@@ -918,6 +920,8 @@ function analyse(){
       if(state==='up'){if(h[i]>top-.15*r)lastTop=i;if(h[i]<top-.3*r){state='down';start=lastTop}}
       else if(h[i]>top-.25*r){reps.push(buildRep(F,h,start,i));state='up';lastTop=i}}}
   S.reps=reps;
+  // split into sets wherever the lifter rested more than 10 seconds between reps
+  let k=0;reps.forEach((r,i)=>{if(i&&r.t0-reps[i-1].t1>10)k++;r.set=k});S.nSets=reps.length?k+1:0;
 }
 function buildRep(F,h,a,b){
   let bi=a;for(let i=a;i<=b;i++)if(h[i]<h[bi])bi=i;
@@ -1024,7 +1028,7 @@ function makeDemo(){
     for(let i=0;i<8;i++)push(d,v);
     for(let i=0;i<up*fps;i++)push(d*(1+Math.cos(Math.PI*i/(up*fps)))/2,v);
     for(let i=0;i<14;i++)push(0,v)});
-  S={...S,src:'demo',frames:F,dur:t,aspect:D.asp,t:0,playing:true};
+  S={...S,recVid:false,src:'demo',frames:F,dur:t,aspect:D.asp,t:0,playing:true};
   vid.pause();vid.removeAttribute('src');vid.srcObject=null;
   $('tag').textContent='예시 (가상 인물)';
   $('status').textContent=`${EX[EXK].name} 예시를 재생하고 있습니다. 직접 찍은 영상이나 실시간 분석으로 바꿔 보세요.`;
@@ -1082,7 +1086,7 @@ async function loadVideo(file){
     let lm=await getLandmarker();
     const D0=vid.duration&&isFinite(vid.duration)?vid.duration:0;if(!D0)throw new Error('영상 길이를 읽지 못했습니다');
     const dur=Math.min(D0,300),step=dur>120?1/8:dur>30?1/10:1/15,F=[];
-    S={...S,bodyMsg:null,src:'video',frames:[],reps:[],dur,aspect:vid.videoWidth/vid.videoHeight,t:0};
+    S={...S,recVid:false,bodyMsg:null,src:'video',frames:[],reps:[],dur,aspect:vid.videoWidth/vid.videoHeight,t:0};
     $('tag').textContent='내 영상';
     rot=0;const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     let ts=LTS+1,base=LTS+1,found=0,blanks=0,mode='seek',restarts=0,rotTried=false,triedSeek=false;  // seeking gives the same frames every run; playing is the fallback for phones that return empty frames
@@ -1148,7 +1152,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='1.10';
+const APP_VER='1.11';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -1269,24 +1273,39 @@ async function startLive(){
     clearTimeout(camKeepT);camKeep=null;
     if(!store.get('camTip')){store.set('camTip','1');if(/iPhone|iPad/.test(navigator.userAgent))setTimeout(()=>{$('status').innerHTML+='<br><span class="note">아이폰에서 매번 묻지 않게 하려면: 주소창의 가가(aA) 버튼 > 웹 사이트 설정 > 카메라 > 허용</span>'},1500)}
     vid.removeAttribute('src');vid.srcObject=stream;await vid.play();
-    S={...S,liveBest:null,bodyMsg:null,src:'live',frames:[],reps:[],dur:0,aspect:(vid.videoWidth||16)/(vid.videoHeight||9),t:0,playing:true};
-    liveT0=performance.now();spoken=0;lastDet=0;
+    S={...S,recVid:false,liveBest:null,bodyMsg:null,src:'live',frames:[],reps:[],dur:0,aspect:(vid.videoWidth||16)/(vid.videoHeight||9),t:0,playing:true};
+    liveT0=performance.now();spoken=0;lastDet=0;startRec(stream);
     $('tag').textContent='실시간 카메라';$('liveBtn').textContent='실시간 멈추기';$('flip').hidden=false;$('vbar').hidden=true;
     $('status').innerHTML=EX[EXK].hint;
     say(EX[EXK].name+', 준비되면 시작하세요');renderAll();
   }catch(e){$('status').textContent='카메라를 열지 못했습니다: '+(e&&e.message?e.message:'권한을 확인해 주세요');stopLive(true)}
 }
+// record the live set on the phone only, so it can be replayed with the skeleton after stopping
+let rec=null,recChunks=[],recUrl=null;
+function startRec(st){rec=null;recChunks=[];if(recUrl){URL.revokeObjectURL(recUrl);recUrl=null}
+  if(!window.MediaRecorder)return;const ty=['video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}});
+  try{rec=new MediaRecorder(st,ty?{mimeType:ty,videoBitsPerSecond:1500000}:{videoBitsPerSecond:1500000});rec.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data)};rec.start(1000)}catch(e){rec=null}}
+function useRec(){const r=rec;rec=null;if(!r||r.state==='inactive')return;
+  r.onstop=()=>{if(!recChunks.length||S.src!=='review')return;recUrl=URL.createObjectURL(new Blob(recChunks,{type:r.mimeType||'video/webm'}));recChunks=[];
+    vid.srcObject=null;vid.src=recUrl;vid.muted=true;vid.playsInline=true;
+    vid.onloadedmetadata=()=>{vid.onloadedmetadata=null;
+      // a recorded webm often reports no length until it has been seeked to the end once
+      if(!isFinite(vid.duration)){vid.currentTime=1e9;vid.addEventListener('seeked',()=>{vid.currentTime=S.t||0},{once:true})}
+      S.recVid=true;vid.currentTime=Math.min(S.t||0,S.dur);$('tag').textContent='방금 한 세트 (녹화 영상)';
+      $('status').textContent+=' 녹화한 영상이 폰에만 있어 뼈대와 함께 다시 볼 수 있습니다. 앱을 닫으면 지워집니다.';draw()}};
+  try{r.stop()}catch(e){}}
 let camKeep=null,camKeepT=0;
 function dropCam(){clearTimeout(camKeepT);if(camKeep){camKeep.s.getTracks().forEach(t=>t.stop());camKeep=null}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!stream)dropCam()});
 function stopLive(silent){
+  if(silent&&rec){try{rec.stop()}catch(e){}rec=null}
   // Keep the camera paused for 3 minutes instead of closing it, so the next set starts without a new permission prompt.
   if(stream){stream.getTracks().forEach(t=>t.enabled=false);dropCam();camKeep={s:stream,facing:stream._f};camKeepT=setTimeout(dropCam,180000);stream=null}
   vid.srcObject=null;$('liveBtn').textContent='실시간 분석';$('flip').hidden=true;$('vbar').hidden=false;
   if(S.src==='live'&&!silent){S.src='review';S.playing=false;
     // drop the time spent walking back to the phone: it can hold half-seen poses that throw off the count
     const best=S.liveBest||[];if(best.length){const end=best[best.length-1].t1+.6;S.frames=S.frames.filter(f=>f.t<=end);S.dur=Math.min(S.dur,end)}
-    S.t=S.dur;analyse();if(S.reps.length<best.length)S.reps=best;S.liveBest=null;renderAll();$('tag').textContent='방금 한 세트';$('status').textContent=`${S.reps.length}회를 기록했습니다. 아래 반복 카드를 누르면 그 순간의 자세를 볼 수 있습니다.`;afterAnalysis()}
+    S.t=S.dur;analyse();if(S.reps.length<best.length)S.reps=best;S.liveBest=null;useRec();renderAll();$('tag').textContent='방금 한 세트';$('status').textContent=`${S.reps.length}회를 기록했습니다. 아래 반복 카드를 누르면 그 순간의 자세를 볼 수 있습니다.`;afterAnalysis()}
 }
 let liveMiss=0;
 function liveStep(now){
@@ -1341,11 +1360,11 @@ $('ovBtn').onclick=()=>{ovHide();setTab('res')};
 $('liveBtn').onclick=()=>{if(stream)stopLive();else{toStage();startLive()}};
 $('flip').onclick=()=>{facing=facing==='environment'?'user':'environment';startLive()};
 $('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').textContent=voiceOn?'음성 켬':'음성 끔';if(!voiceOn&&'speechSynthesis' in window)speechSynthesis.cancel()};
-$('play').onclick=()=>{S.playing=!S.playing;if(S.src==='video'){S.playing?vid.play().catch(()=>{}):vid.pause()}$('play').textContent=S.playing?'일시정지':'재생'};
+$('play').onclick=()=>{S.playing=!S.playing;if(vidSrc()){S.playing?vid.play().catch(()=>{}):vid.pause()}$('play').textContent=S.playing?'일시정지':'재생'};
 // slow view: normal, half, quarter speed
 $('speed').onclick=()=>{S.rate=S.rate===1?0.5:S.rate===0.5?0.25:1;vid.playbackRate=S.rate;$('speed').textContent=S.rate===1?'느리게 보기':S.rate===0.5?'0.5배 속도':'0.25배 속도';$('speed').setAttribute('aria-pressed',S.rate<1)};
 // step one analysed frame back or forward, paused
-function stepF(d){if(S.src==='live'||!S.frames.length)return;S.playing=false;if(S.src==='video')vid.pause();$('play').textContent='재생';
+function stepF(d){if(S.src==='live'||!S.frames.length)return;S.playing=false;if(vidSrc())vid.pause();$('play').textContent='재생';
   const F=S.frames;let i=F.indexOf(frameAt(S.t));i=clamp(i+d,0,F.length-1);seekTo(F[i].t)}
 $('prevF').onclick=()=>stepF(-1);$('nextF').onclick=()=>stepF(1);
 // ---------- fix joints by hand ----------
@@ -1382,7 +1401,7 @@ $('uNew').onclick=()=>{const n=(prompt('새 사용자 이름','')||'').trim().sl
 $('uRename').onclick=()=>{const u=CU(),n=(prompt('이름 바꾸기',u.name)||'').trim().slice(0,20);if(!n)return;u.name=n;saveUsers();renderUsers()};
 $('uBody').onclick=()=>{closeMenu();setTab('how');setTimeout(()=>$('b_H').scrollIntoView({block:'center',behavior:'smooth'}),50)};
 
-function seekTo(t){S.t=clamp(t,0,S.dur);if(S.src==='video')vid.currentTime=S.t;draw()}
+function seekTo(t){S.t=clamp(t,0,S.dur);if(vidSrc())vid.currentTime=S.t;draw()}
 const embedded=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 if(embedded)$('liveBtn').hidden=true;
 if('serviceWorker' in navigator&&!embedded&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1395,7 +1414,7 @@ function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#1a1a1a';ctx.fillRect(0,0,W,H);
   let bw=W,bh=W/S.aspect;if(bh>H){bh=H;bw=H*S.aspect}const ox=(W-bw)/2,oy=(H-bh)/2;S.geo={ox,oy,bw,bh};
   const X=p=>ox+p.x*bw,Y=p=>oy+p.y*bh,R=u=>u*bh;
-  if((S.src==='video'||S.src==='live')&&vid.readyState>=2){if(rot&&S.src==='video'){const sw=rot===180?bw:bh,sh=rot===180?bh:bw;ctx.save();ctx.translate(ox+bw/2,oy+bh/2);ctx.rotate(rot*Math.PI/180);ctx.drawImage(vid,-sw/2,-sh/2,sw,sh);ctx.restore()}else ctx.drawImage(vid,ox,oy,bw,bh)}
+  if((vidSrc()||S.src==='live')&&vid.readyState>=2){if(rot&&S.src==='video'){const sw=rot===180?bw:bh,sh=rot===180?bh:bw;ctx.save();ctx.translate(ox+bw/2,oy+bh/2);ctx.rotate(rot*Math.PI/180);ctx.drawImage(vid,-sw/2,-sh/2,sw,sh);ctx.restore()}else ctx.drawImage(vid,ox,oy,bw,bh)}
   else{ctx.fillStyle='#232323';ctx.fillRect(ox,oy+bh*.885,bw,bh*.115);
     ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ox+bw*.05,oy+bh*.885);ctx.lineTo(ox+bw*.95,oy+bh*.885);ctx.stroke()}
   const f=frameAt(S.t);
@@ -1462,14 +1481,16 @@ function drawChart(){
 // touch or drag on the chart to move the video to that moment
 {let down=false;const at=e=>{const b=$('fig').getBoundingClientRect();seekTo((e.clientX-b.left-CH.l)/(b.width-CH.l-CH.r)*S.dur)};
  $('fig').addEventListener('pointerdown',e=>{if(!S.dur||S.src==='live')return;down=true;try{$('fig').setPointerCapture(e.pointerId)}catch(_){}
-   S.playing=false;if(S.src==='video')vid.pause();$('play').textContent='재생';at(e)});
+   S.playing=false;if(vidSrc())vid.pause();$('play').textContent='재생';at(e)});
  $('fig').addEventListener('pointermove',e=>{if(down)at(e)});
  ['pointerup','pointercancel'].forEach(n=>$('fig').addEventListener(n,()=>down=false))}
 
+const setHd=k=>{const L=S.reps.filter(r=>r.set===k),g=L.filter(r=>!r.issues.length).length;return `<div class="sethd"><b>${k+1}세트</b><span>${L.length}회, 좋음 ${g}회, ${L[0].t0.toFixed(0)}초부터</span><button type="button" class="btn" data-st="${L[0].t0}">이 세트 보기</button></div>`};
 const issHTML=r=>r.issues.length?`<ul class="iss">${r.issues.map(x=>`<li class="${r.grade}"><b>${SHORT[x[0]]||x[0]}</b>${x[2]?`<span class="mv">지금 <em>${x[2][0]}</em>, 목표 ${x[2][1]}</span>`:''}<span class="tx">${x[1]}</span></li>`).join('')}</ul>`:'<p class="good">좋습니다. 그대로 유지하세요.</p>';
 function renderReps(){
   const R=S.reps,ex=EX[EXK];
-  $('reps').innerHTML=R.length?R.map((r,i)=>`<div class="repw"><button class="rep" type="button" data-t="${r.tb}"><h3>${i+1}회 <span class="pill ${r.grade}">${r.label}</span></h3><dl>${r.rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${issHTML(r)}${r.soft&&r.soft.length?`<p class="note">내 의견에 맞춰 약하게 본 점: ${r.soft.map(x=>SHORT[x[0]]||x[0]).join(', ')}</p>`:''}</button>${S.src==='demo'?'':`<div class="rfb"><span>이 판정</span><button type="button" data-i="${i}" data-v="1" aria-pressed="${fbRep(i)===1}">맞음</button><button type="button" data-i="${i}" data-v="0" aria-pressed="${fbRep(i)===0}">틀림</button></div>`}</div>`).join(''):'<p class="empty">아직 찾은 반복이 없습니다.</p>';
+  $('reps').innerHTML=R.length?R.map((r,i)=>`${S.nSets>1&&(i===0||R[i-1].set!==r.set)?setHd(r.set):''}<div class="repw"><button class="rep" type="button" data-t="${r.tb}"><h3>${i+1}회 <span class="pill ${r.grade}">${r.label}</span></h3><dl>${r.rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${issHTML(r)}${r.soft&&r.soft.length?`<p class="note">내 의견에 맞춰 약하게 본 점: ${r.soft.map(x=>SHORT[x[0]]||x[0]).join(', ')}</p>`:''}</button>${S.src==='demo'?'':`<div class="rfb"><span>이 판정</span><button type="button" data-i="${i}" data-v="1" aria-pressed="${fbRep(i)===1}">맞음</button><button type="button" data-i="${i}" data-v="0" aria-pressed="${fbRep(i)===0}">틀림</button></div>`}</div>`).join(''):'<p class="empty">아직 찾은 반복이 없습니다.</p>';
+  $('reps').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{seekTo(+b.dataset.st);S.playing=false;vid.pause();$('play').textContent='재생';$('stage').scrollIntoView({block:'center',behavior:'smooth'})});
   $('reps').querySelectorAll('.rep').forEach(b=>b.onclick=()=>{seekTo(+b.dataset.t);S.playing=false;vid.pause();$('play').textContent='재생';$('stage').scrollIntoView({block:'center',behavior:'smooth'})});
   $('reps').querySelectorAll('.rfb button').forEach(b=>b.onclick=()=>{if(!curHist)return;const i=+b.dataset.i,v=+b.dataset.v,prev=curHist.fb.reps[i],nv=prev===v?null:v;curHist.fb.reps[i]=nv;
     const r=S.reps[i];if(r){const tu=tuneOf(EXK),keys=[...r.issues,...(r.soft||[])].map(x=>x[0]),d=x=>x===0?1:x===1?-1:0;keys.forEach(k=>tu[k]=clamp((tu[k]||0)-d(prev)+d(nv),0,6))}
@@ -1487,6 +1508,10 @@ function renderReps(){
   const L=[];
   if(R.length){
     const good=R.map((r,i)=>[r.issues.length,i]).sort((a,b)=>a[0]-b[0]);
+    if(S.nSets>1){const per=[...Array(S.nSets)].map((_,k)=>{const L=R.filter(r=>r.set===k);return{n:L.length,bad:L.filter(r=>r.issues.length).length}});
+      L.push(`영상에서 세트 ${S.nSets}개를 찾았습니다 (10초 넘게 쉰 곳에서 나눔). `+per.map((x,k)=>`${k+1}세트 ${x.n}회 중 고칠 점 ${x.bad}회`).join(', ')+'.');
+      const f=per[0].n?per[0].bad/per[0].n:0,l=per[per.length-1].n?per[per.length-1].bad/per[per.length-1].n:0;
+      if(l>f+.2)L.push('마지막 세트에서 고칠 점이 더 많았습니다. 지친 상태라면 세트 사이 휴식을 늘리거나 마지막 세트 무게를 줄여 보세요.')}
     L.push(`가장 깔끔한 반복은 ${good[0][1]+1}회, 가장 아쉬운 반복은 ${good[good.length-1][1]+1}회입니다.`);
     const late=R.slice(Math.ceil(R.length/2)).filter(r=>r.issues.length).length,early=R.slice(0,Math.ceil(R.length/2)).filter(r=>r.issues.length).length;
     if(R.length>=4&&late>early)L.push('뒤쪽 반복에서 문제가 더 많았습니다. 지쳤다는 신호일 수 있으니 세트당 횟수를 줄여 보세요.');
@@ -1549,8 +1574,8 @@ function loop(now){
   if(S.src==='live'){liveStep(now);draw()}
   else if(S.playing){
     if(S.src==='demo'){S.t+=dt*S.rate;if(S.t>S.dur)S.t=0;draw()}
-    else if(S.src==='video'&&S.frames.length&&vid.paused&&!vid.seeking&&!$('ovl').classList.contains('slim')){S.playing=false;$('play').textContent='재생';draw()}  // the phone stopped playback: show 재생 so one tap starts it
-    else if(S.src==='video'&&S.frames.length&&!vid.paused){S.t=vid.currentTime;if(vid.ended||S.t>=S.dur-.05){vid.currentTime=0;vid.play().catch(()=>{})}draw()}
+    else if(vidSrc()&&S.frames.length&&vid.paused&&!vid.seeking&&!$('ovl').classList.contains('slim')){S.playing=false;$('play').textContent='재생';draw()}  // the phone stopped playback: show 재생 so one tap starts it
+    else if(vidSrc()&&S.frames.length&&!vid.paused){S.t=vid.currentTime;if(vid.ended||S.t>=S.dur-.05){vid.currentTime=0;vid.play().catch(()=>{})}draw()}
   }
   requestAnimationFrame(loop);
 }
