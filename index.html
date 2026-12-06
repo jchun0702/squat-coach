@@ -587,7 +587,7 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
 <script>
 {
 const $=id=>document.getElementById(id);
-window.__dbg=()=>({S,EX,PROF});
+window.__dbg=()=>({S,EX,PROF,analyse,setEx:k=>{EXK=k}});
 const cv=$('cv'),ctx=cv.getContext('2d'),vid=$('vid');
 // Big overlay on the stage so phone users always see what is happening.
 function ov(step,msg,pct,btn){const t=$('tprog');t.hidden=false;$('tpMsg').textContent=msg||'';$('tpStep').textContent=step||'';$('tpBar').style.width=(pct==null?100:Math.max(2,pct))+'%';
@@ -773,7 +773,7 @@ const hipsFirst=(F,bi,b,key)=>{const k=bi+Math.max(2,Math.round((b-bi)*.4));retu
 
 const EX={
  squat:{name:'백스쿼트',prime:'quad',views:true,how:['바를 승모근 위(하이바)나 그보다 조금 아래 뒤어깨(로우바)에 얹고, 발은 어깨너비, 발끝은 살짝 바깥으로 둡니다.','숨을 들이마셔 배에 힘을 주고, 엉덩이와 무릎을 함께 굽혀 앉습니다. 무릎은 발끝 방향을 따라갑니다.','허벅지가 바닥과 평행해질 때까지 내려갑니다. 뒤꿈치는 바닥에서 떨어지지 않습니다.','발 전체로 바닥을 밀어 가슴과 엉덩이가 함께 올라오게 서고, 올라오며 숨을 내쉽니다.'],sig:m=>m.hipH,
-  hint:'<b>옆에서</b> 무릎 높이로 찍으세요. 앞이나 뒤에서 찍으면 무릎 방향, 골반 수평, 좌우 균형을 봅니다.',
+  hint:'<b>옆에서</b> 허리 아래 높이로 찍으세요. 삼각대가 없으면 물병이나 가방에 기대어 바닥에 세워도 됩니다. 앞이나 뒤에서 찍으면 무릎 방향, 골반 수평, 좌우 균형을 봅니다.',
   gauges:[['무릎 각도',m=>m.knee],['상체 기울기',m=>m.trunk],['정강이 기울기',m=>m.shin]],
   meter:['깊이: 허벅지가 수평에 얼마나 가까운지','평행',m=>thighPos(m.thighA)],
   chart:{title:'허벅지 각도 흐름 (0° 아래면 평행 이하)',val:m=>m.thighA,lo:-30,hi:95,ref:0,refLabel:'평행',ticks:[-30,0,30,60,90]},
@@ -803,7 +803,7 @@ const EX={
     if(heel>.04)r.issues.push(['heel','뒤꿈치가 들렸습니다. 발 전체로 바닥을 누르며 앉아 보세요.']);
     if(hipsFirst(F,bi,b,'trunk')>(G.mode==='novice'?12:8))r.issues.push(['hipFirstS','일어설 때 엉덩이가 먼저 올라옵니다. 가슴과 엉덩이가 같이 올라오게 밀어 보세요.']);
     r.rows=[['허벅지 각도',(m.thighA>0?'수평보다 ':'수평 아래 ')+Math.abs(Math.round(m.thighA))+'°'],['상체 / 체형상 예상',Math.round(m.trunk)+'° / '+Math.round(aExp)+'°'],['정강이 기울기',Math.round(m.shin)+'°'],['가장 굽힌 무릎',Math.round(r.min('knee'))+'°'],['내려감 / 올라옴',sec(r.down,r.up)],['판정 목표',goalLabel()]]},
-  tips:[['옆에서, 무릎 높이에서','휴대폰을 무릎 높이에 세우고 몸 정옆 2~3m에서 찍습니다. 머리부터 발끝까지 화면에 들어와야 합니다.'],['정면은 무릎 방향 확인용','정면 영상으로는 무릎이 안쪽으로 모이는지와 좌우 쏠림을 봅니다. 깊이와 상체 각도는 옆 영상이 정확합니다.'],['하이바와 로우바','바를 등 아래쪽에 얹는 로우바는 상체가 더 숙여집니다. 이때 상체 알림은 참고만 하세요.']]},
+  tips:[['옆에서, 허리 아래 높이','몸 정옆 2~3m에서 찍습니다. 머리부터 발끝까지 화면에 들어와야 합니다. 무릎 높이가 가장 좋지만, 허리보다 낮기만 하면 괜찮습니다.'],['삼각대가 없다면','폰을 물병이나 가방에 기대어 바닥에 세우거나, 벤치나 원판 위에 올려 두세요. 친구가 들어 줄 때는 쪼그려 앉아 허리 아래에서 들어 달라고 하세요. 위에서 내려다보며 찍으면 깊이와 몸통 각도가 몇 도 달라질 수 있습니다.'],['정면은 무릎 방향 확인용','정면 영상으로는 무릎이 안쪽으로 모이는지와 좌우 쏠림을 봅니다. 깊이와 상체 각도는 옆 영상이 정확합니다.'],['하이바와 로우바','바를 등 아래쪽에 얹는 로우바는 상체가 더 숙여집니다. 이때 상체 알림은 참고만 하세요.']]},
  bss:{name:'불가리안 스플릿 스쿼트',prime:'glute',views:true,how:['벤치에서 한 걸음쯤 앞에 서서 뒷발 등을 벤치에 올립니다.','앞발은 내려갔을 때 앞무릎이 발끝 바로 위에 오는 거리에 둡니다.','몸통을 세운 채 뒷무릎이 바닥 가까이 갈 때까지 곧게 내려갑니다. 앞무릎이 약 90° 굽혀지면 충분합니다.','앞발 전체로 바닥을 밀어 올라옵니다. 한쪽을 다 하고 반대쪽을 합니다.'],sig:m=>m.hipH,
   hint:'<b>옆에서</b> 앞다리 쪽을 찍으면 깊이와 상체를, <b>뒤에서</b> 찍으면 골반 수평과 앞무릎 방향을 봅니다. 한쪽 다리씩 따로 찍습니다.',
   gauges:[['앞무릎 각도',m=>m.knee],['엉덩이 각도',m=>m.hip],['상체 기울기',m=>m.trunk]],
@@ -829,7 +829,7 @@ const EX={
     if(m.trunk>tMax)r.issues.push(['trunkB',`상체가 ${Math.round(m.trunk)}° 숙여졌습니다. `+(G.f<-.3?'허벅지 앞 목표라면 몸통을 세워 보세요.':'몸통을 조금 세워 보세요.'),[Math.round(m.trunk)+'°',tMax+'° 이하']]);
     else if(G.f>.5&&m.trunk<15)r.issues.push(['leanG',`상체가 ${Math.round(m.trunk)}°로 거의 서 있습니다. 엉덩이 목표라면 15~30° 앞으로 숙여 내려가 보세요.`]);
     r.rows=[['앞다리',S.side==='l'?'왼쪽':'오른쪽'],['가장 굽힌 앞무릎',Math.round(kMin)+'°'],['무릎과 발끝',toe>0?'발끝보다 '+pct(toe)+' 앞':'발끝 뒤'],['상체 기울기',Math.round(m.trunk)+'°'],['내려감 / 올라옴',sec(r.down,r.up)],['판정 목표',goalLabel()]]},
-  tips:[['앞다리 쪽 옆에서','앞다리 쪽 정옆, 무릎 높이에서 찍습니다. 뒷발과 벤치까지 화면에 들어와야 합니다.'],['한쪽씩 따로','한 영상에는 한쪽 다리만 담으세요. 바닥에 있는 발을 앞다리로 알아봅니다.'],['뒷발 높이','연구에서는 뒷발을 무릎뼈 아래 높이의 상자에 올렸습니다. 보통 벤치 높이가 여기에 가깝습니다.']]},
+  tips:[['앞다리 쪽 옆에서','앞다리 쪽 정옆, 허리 아래 높이에서 찍습니다. 삼각대가 없으면 물병이나 가방에 기대어 바닥에 세워도 됩니다. 뒷발과 벤치까지 화면에 들어와야 합니다.'],['한쪽씩 따로','한 영상에는 한쪽 다리만 담으세요. 바닥에 있는 발을 앞다리로 알아봅니다.'],['뒷발 높이','연구에서는 뒷발을 무릎뼈 아래 높이의 상자에 올렸습니다. 보통 벤치 높이가 여기에 가깝습니다.']]},
  bench:{name:'벤치프레스',prime:'chest',how:['머리, 어깨, 엉덩이를 벤치에 붙이고 두 발은 바닥에 둡니다.','어깨너비보다 넓게, 엄지를 감아 바를 잡고 가슴 위 팔을 편 자리에서 시작합니다.','위팔을 몸통에서 45~60° 벌린 채 바를 가슴 가운데로 천천히 내립니다. 바닥에서 전완은 바닥과 수직입니다.','가슴에서 튕기지 않고 처음 자리까지 밀어 올립니다. 엉덩이는 계속 붙어 있습니다.'],sig:m=>m.wrUp,
   hint:'<b>벤치 옆에서</b> 벤치 높이로 찍으세요. 팔, 어깨, 엉덩이가 모두 보여야 합니다.',
   gauges:[['팔꿈치 각도',m=>m.elbow],['전완 기울기',m=>m.forearm],['바 닿는 위치',m=>m.touch*100,'%']],
@@ -914,7 +914,7 @@ const EX={
     r.rows=[['시작 상체 각도',Math.round(st.trunk)+'°'],['당길 때 상체 들림',rise>0?Math.round(rise)+'°':'없음'],['바와 몸통 거리',pct(pk.barTorso)],['가장 굽힌 팔꿈치',Math.round(pk.elbow)+'°'],['내림 / 당김',sec(r.up,r.down)]]},
   tips:[['옆에서, 엉덩이 높이','몸 정옆에서 찍어야 상체 각도와 바가 몸통에 닿는지를 볼 수 있습니다.'],['상체 각도는 고정','당길 때 상체가 들리면 반동으로 드는 것입니다. 무게를 줄이고 각도를 유지해 보세요.'],['허리 보호','숙인 자세라 허리 부담이 큽니다. 배에 힘을 주고 허리를 곧게 유지하세요. 통증이 있으면 가슴 받침 로우로 바꿔 보세요.']]},
  frontsquat:{name:'프론트 스쿼트',prime:'quad',views:true,how:['바를 쇄골과 어깨 앞에 얹고, 팔꿈치를 앞으로 높이 들어 위팔이 바닥과 거의 평행하게 합니다.','발은 어깨너비, 발끝은 살짝 바깥으로 둡니다.','가슴과 팔꿈치를 세운 채 엉덩이와 무릎을 함께 굽혀 허벅지가 바닥과 평행해질 때까지 앉습니다.','발 전체로 바닥을 밀어 일어서며, 내내 팔꿈치가 떨어지지 않게 합니다.'],sig:m=>m.hipH,
-  hint:'<b>옆에서</b> 무릎 높이로 찍으세요. 앞이나 뒤에서 찍으면 무릎 방향과 골반 수평을 봅니다.',
+  hint:'<b>옆에서</b> 허리 아래 높이로 찍으세요. 삼각대가 없으면 물병이나 가방에 기대어 바닥에 세워도 됩니다. 앞이나 뒤에서 찍으면 무릎 방향과 골반 수평을 봅니다.',
   gauges:[['무릎 각도',m=>m.knee],['상체 기울기',m=>m.trunk],['정강이 기울기',m=>m.shin]],
   meter:['깊이: 허벅지가 수평에 얼마나 가까운지','평행',m=>thighPos(m.thighA)],
   chart:{title:'허벅지 각도 흐름 (0° 아래면 평행 이하)',val:m=>m.thighA,lo:-30,hi:95,ref:0,refLabel:'평행',ticks:[-30,0,30,60,90]},
@@ -926,7 +926,7 @@ const EX={
   judge(r,F,a,bi,b){EX.squat.judge(r,F,a,bi,b);if(S.view!=='side')return;const m=F[bi].m;r.issues=r.issues.filter(x=>x[0]!=='trunkShin');
     if(m.trunk>30)r.issues.push(['trunkF',`상체가 ${Math.round(m.trunk)}° 숙여졌습니다. 팔꿈치를 앞으로 높이 들면 가슴이 같이 섭니다.`,[Math.round(m.trunk)+'°','30° 이하']]);
     r.rows=r.rows.map(x=>x[0]==='상체 / 체형상 예상'?['상체 기울기',Math.round(m.trunk)+'°']:x)},
-  tips:[['옆에서, 무릎 높이에서','몸 정옆 2~3m에서 무릎 높이로 찍습니다. 머리부터 발끝까지 화면에 들어와야 합니다.'],['앞이나 뒤에서','앞이나 뒤에서 찍으면 무릎이 안쪽으로 모이는지와 골반이 한쪽으로 기우는지를 봅니다.'],['손목이 불편하면','손가락 두세 개만 바에 걸거나, 팔을 엇갈려 잡아도 됩니다.']]},
+  tips:[['옆에서, 허리 아래 높이','몸 정옆 2~3m에서 허리보다 낮은 높이로 찍습니다. 머리부터 발끝까지 화면에 들어와야 합니다. 삼각대가 없으면 물병이나 가방에 기대어 바닥에 세우세요.'],['앞이나 뒤에서','앞이나 뒤에서 찍으면 무릎이 안쪽으로 모이는지와 골반이 한쪽으로 기우는지를 봅니다.'],['손목이 불편하면','손가락 두세 개만 바에 걸거나, 팔을 엇갈려 잡아도 됩니다.']]},
  rdl:{name:'루마니안 데드리프트',prime:'ham',how:['바를 어깨너비로 잡고 똑바로 섭니다. 무릎은 살짝만 굽혀 고정합니다.','엉덩이를 뒤로 빼며 상체를 숙이고, 바는 허벅지를 스치듯 내려갑니다.','허벅지 뒤가 당기는 곳까지 내려갑니다. 보통 바가 무릎 아래, 정강이 가운데쯤입니다. 등은 곧게 폅니다.','엉덩이를 앞으로 밀어 똑바로 섭니다. 무릎은 내내 거의 같은 각도입니다.'],sig:m=>m.liftH,
   hint:'<b>정옆에서</b> 엉덩이 높이로 찍으세요. 바, 발, 머리가 모두 보여야 합니다.',
   gauges:[['엉덩이 각도',m=>m.hip],['무릎 각도',m=>m.knee],['상체 기울기',m=>m.trunk]],
@@ -1032,6 +1032,9 @@ function htGeo(T,B){if(!T||!B)return null;const s=S.side,A=S.aspect||1,P=(l,k)=>
   const t=((hp.x-sh.x)*ux+(hp.y-sh.y)*uy)/L/L,ly=sh.y+uy*t,above=ly-hp.y;
   const a1=Math.atan2(above,t*L),a2=Math.atan2(above,(1-t)*L);
   return{over:deg(a1+a2),drop:(hb.y-hp.y)/tor,dx:(hb.x-hp.x)*dir/tor}}
+// judgments that lean on angles in the picture and drift most when the phone is held high or set on the floor
+const CAMK=['depth','depthNear','depthB','trunkShin','hipFirstS','trunkB','romH','lockH','hipFirst','lockD','upright','kneeToe'];
+const camMsg=()=>S.cam?`<p class="note" style="margin:8px 0 0">📐 폰이 ${S.cam==='high'?'몸보다 꽤 높은 곳에서 내려다보며':'바닥 가까이에서 올려다보며'} 찍힌 것 같습니다. 횟수와 좌우 균형은 그대로 믿어도 되지만, 앉은 깊이와 몸통 각도는 실제와 몇 도 다를 수 있습니다. 다음엔 폰을 허리 아래 높이에 두면 더 정확합니다.</p>`:'';
 const SHORT={overH:'허리 말고 엉덩이로',pathH:'엉덩이를 곧게 내리세요',depth:'조금 더 앉으세요',depthNear:'한 뼘만 더',trunkShin:'가슴을 세우세요',heel:'뒤꿈치 붙이세요',hipFirstS:'가슴과 엉덩이 같이',valgus:'무릎을 바깥으로',shift:'양발에 고르게',depthB:'조금 더 내려가세요',kneeToe:'앞발을 조금 앞으로',trunkB:'몸통을 세우세요',romB:'가슴까지 내리세요',lockB:'끝까지 펴세요',touchHigh:'조금 더 아래에 닿게',touchLow:'조금 더 위에 닿게',forearm:'전완을 수직으로',hipLift:'엉덩이 붙이세요',barAway:'바를 몸에 붙이세요',shBehind:'어깨를 바 위로',hipFirst:'등 각도 유지',lockD:'끝까지 서세요',lockO:'팔을 끝까지',barFwd:'바를 머리 위로',leanBack:'허리 젖히지 마세요',kneeDip:'무릎 고정',romO:'쇄골까지 내리세요',upright:'더 숙이세요',leanG:'엉덩이 목표: 더 숙이기',jerk:'반동 없이',romR:'끝까지 당기세요'};
 const FIRST={overH:'맨 위에서 더 올리려 하지 말고 어깨, 엉덩이, 무릎이 일직선인 곳에서 멈추세요. 그 이상은 허리가 대신 젖혀지는 것입니다.',pathH:'내려가는 길을 먼저 고치세요. 어깨를 벤치에 고정한 채 엉덩이가 바닥 쪽으로 곧게 오르내리면 엉덩이에 힘이 계속 실립니다.',depth:'깊이를 먼저 챙기세요. 무게보다 허벅지가 평행까지 내려가는 것이 우선입니다.',depthNear:'거의 다 왔습니다. 한 뼘만 더 앉는 연습을 해 보세요.',trunkShin:'상체와 정강이를 평행하게 맞추는 연습을 해 보세요. 고블릿 스쿼트가 감을 잡는 데 도움이 됩니다.',heel:'발 전체로 바닥을 누르는 감각부터 챙기세요. 발목이 뻣뻣하다면 발목 가동성 운동을 함께 해 보세요.',hipFirstS:'일어설 때 가슴과 엉덩이가 같이 올라오게 연습해 보세요. 무게를 조금 줄이면 쉬워집니다.',valgus:'무릎 방향부터 잡아 보세요. 무릎이 발끝 방향을 따라가게 밀어내는 연습이 좋습니다.',shift:'좌우 균형부터 맞춰 보세요. 거울 앞에서 가볍게 반복하며 양발 무게를 느껴 보세요.',depthB:'깊이부터 챙기세요. 앞무릎이 90°쯤 굽혀질 때까지 내려가는 것이 기준입니다.',kneeToe:'앞발 위치를 반 발짝 앞으로 옮겨 보세요.',trunkB:'몸통 각도를 정해 두고 매번 같게 해 보세요.',romB:'가동 범위부터 챙기세요. 무게를 조금 줄이고 가슴까지 내리는 연습이 좋습니다.',lockB:'매 반복 팔을 끝까지 펴는 습관을 들여 보세요.',touchHigh:'바가 닿는 위치를 가슴 가운데에서 조금 아래로 옮겨 보세요.',touchLow:'바가 닿는 위치를 가슴 가운데로 올려 보세요.',forearm:'그립 너비를 조절해 바닥에서 전완이 수직이 되게 맞춰 보세요.',hipLift:'엉덩이를 벤치에 붙이는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.',barAway:'바를 몸에 붙이는 것부터 챙기세요. 겨드랑이에 힘을 주고 바를 몸 쪽으로 당긴다는 느낌이 도움이 됩니다.',shBehind:'시작 자세에서 어깨가 바 바로 위나 조금 앞에 오게 자리를 다시 잡아 보세요.',hipFirst:'바닥에서 출발할 때 등 각도를 유지한 채 다리로 바닥을 밀어 보세요.',lockD:'맨 위에서 엉덩이를 끝까지 미는 마무리를 챙겨 보세요.',lockO:'머리 위에서 팔꿈치를 끝까지 펴는 마무리를 챙겨 보세요.',barFwd:'바가 얼굴을 지나면 머리를 바 아래로 넣어 바가 발 중앙 위에 오게 해 보세요.',leanBack:'몸통 힘부터 챙기세요. 엉덩이와 배에 힘을 주면 허리가 덜 젖혀집니다.',kneeDip:'스트릭트 프레스라면 무릎을 고정하고 팔과 어깨로만 밀어 보세요.',romO:'매 반복 바를 쇄골 높이까지 내려 보세요.',upright:'상체를 더 숙이는 것부터 챙기세요. 엉덩이를 뒤로 빼면 숙이기가 쉬워집니다.',jerk:'무게를 줄이고 상체 각도를 고정한 채 당겨 보세요.',romR:'바를 몸통까지 끝까지 당기는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.'};
 const WHY={overH:'엉덩이를 끝까지 편 뒤 더 올라가는 높이는 대부분 허리를 젖혀서 만든 것입니다. 엉덩이 근육 일은 늘지 않고 허리 부담만 늘어납니다.',pathH:'엉덩이가 뒤로 빠지면 무릎을 많이 굽혀 허벅지 앞으로 밀게 되고, 앞으로 밀리면 등이 벤치에서 미끄러집니다. 둘 다 엉덩이에 실리는 힘이 줄어듭니다.',depth:'깊이가 얕으면 엉덩이와 허벅지 근육이 일하는 구간이 짧아집니다. 깊게 앉은 훈련에서 엉덩이 근육이 더 커졌다는 연구가 있습니다 (Kubo 2019).',
@@ -1111,11 +1114,23 @@ function analyse(){
   S.hipBase=med(F.map(f=>f.m.hipPx));
   const sg=frontalOn()?(m=>m.hipT):ex.sig,raw=F.map(f=>sg(f.m)),h=raw.map((_,i)=>{let s=0,n=0;for(let j=i-2;j<=i+2;j++)if(j>=0&&j<raw.length){s+=raw[j];n++}return s/n});
   const so=[...h].sort((a,b)=>a-b),top=so[Math.floor(so.length*.9)],bot=so[Math.floor(so.length*.03)],r=top-bot;
-  const reps=[];
+  // camera height: when standing, a camera held high shrinks the shins against the torso, one on the floor does the opposite
+  {const s=S.side,T=k=>({x:k.x*S.aspect,y:k.y}),st=F.filter((f,i)=>h[i]>=top-.1*Math.max(r,.01)&&['hip','kn','an','sh'].every(k=>(f.lm[s+k].v??1)>=.5));
+   S.cam=null;if(st.length>=5&&S.src!=='demo'){const q=med(st.map(f=>dist(T(f.lm[s+'kn']),T(f.lm[s+'an']))/(dist(T(f.lm[s+'sh']),T(f.lm[s+'hip']))||1e-6)));
+     const exp=+PROF.shank>0&&+PROF.trunk>0?PROF.shank/PROF.trunk:.854,rq=q/exp;S.camQ=rq;if(rq<.75)S.cam='high';else if(rq>1.3)S.cam='low'}}
+  // candidate reps, then drop the ones that are not real: too shallow next to the deepest, too fast,
+  // walking (hips travel sideways), or with the legs barely seen. This also leaves out walking in, setting up and racking.
+  const C=[];
   if(r>.12){let state='up',start=0,lastTop=0;
     for(let i=0;i<F.length;i++){
       if(state==='up'){if(h[i]>top-.15*r)lastTop=i;if(h[i]<top-.3*r){state='down';start=lastTop}}
-      else if(h[i]>top-.25*r){reps.push(buildRep(F,h,start,i));state='up';lastTop=i}}}
+      else if(h[i]>top-.25*r){const a=start,b=i;let mn=Infinity,x0=Infinity,x1=-Infinity,vs=0;
+        for(let j=a;j<=b;j++){mn=Math.min(mn,h[j]);const x=F[j].m.hmx;x0=Math.min(x0,x);x1=Math.max(x1,x);vs+=['hip','kn','an'].reduce((t,k)=>t+(F[j].lm[S.side+k].v??1),0)/3}
+        C.push({a,b,d:Math.max(h[a],h[b])-mn,dur:F[b].t-F[a].t,mv:(x1-x0)/(S.segs.trunk||1),vis:vs/(b-a+1)});state='up';lastTop=i}}}
+  let K=C.filter(c=>c.dur>=.5&&c.dur<=20&&c.mv<=1.1&&(c.vis>=.45||S.src==='demo'));
+  const dmax=Math.max(0,...K.map(c=>c.d));K=K.filter(c=>c.d>=.45*dmax);
+  S.dropped=C.length-K.length;S._C=C;
+  const reps=K.map(c=>buildRep(F,h,c.a,c.b));
   S.reps=reps;
   // split into sets wherever the lifter rested more than 10 seconds between reps
   let k=0;reps.forEach((r,i)=>{if(i&&r.t0-reps[i-1].t1>10)k++;r.set=k});S.nSets=reps.length?k+1:0;
@@ -1125,6 +1140,7 @@ function buildRep(F,h,a,b){
   const r={t0:F[a].t,t1:F[b].t,tb:F[bi].t,down:F[bi].t-F[a].t,up:F[b].t-F[bi].t,issues:[],rows:[],grade:'ok',label:'좋음',
     min:k=>Math.min(...F.slice(a,b+1).map(f=>f.m[k]))};
   EX[EXK].judge(r,F,a,bi,b);if(r.grade==='ok'&&r.issues.length){r.grade='mid';r.label='확인'}
+  if(S.cam)r.issues.forEach(x=>{if(CAMK.includes(x[0])&&!/확실하지/.test(x[1]))x[1]+=` (${S.cam==='high'?'위에서':'아래에서'} 찍혀 이 값은 실제와 몇 도 다를 수 있습니다)`});
   const tu=tuneOf(EXK);r.soft=r.issues.filter(([k])=>(tu[k]||0)>=3);if(r.soft.length){r.issues=r.issues.filter(([k])=>(tu[k]||0)<3);[r.grade,r.label]=byIssues(r)}
   const m=F[bi].m,k={};['knee','hip','trunk','shin','thighA','elbow','forearm','touch','barMid','barTorso','lean','shAhead','kneeToe'].forEach(x=>k[x]=Math.round(m[x]*10)/10);r.k=k;r.min=undefined;return r;
 }
@@ -1349,7 +1365,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.3';
+const APP_VER='2.4';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -1727,6 +1743,7 @@ function renderReps(){
       `<div class="tally"><b>고칠 점 한눈에</b>${E.map(([q,n])=>`<div class="tl"><span>${SHORT[q]||q}</span><i><u style="width:${n/R.length*100}%"></u></i><em>${n}/${R.length}회</em></div>`).join('')}</div>`;
     $('seeWorst').onclick=()=>{seekTo(w.tb);S.playing=false;vid.pause();$('play').textContent='재생';$('stage').scrollIntoView({block:'center',behavior:'smooth'})}}
   else $('sumMain').innerHTML=`<div class="focus ok"><small>이번 세트</small><strong>${R.length}회 모두 안정적입니다</strong><p>무게나 횟수를 조금씩 늘려도 좋겠습니다.</p></div>`;
+  if(R.length&&S.src!=='demo')$('sumMain').insertAdjacentHTML('beforeend',camMsg()+(S.dropped?`<p class="note" style="margin:8px 0 0">걸어 들어오기, 바 잡기처럼 반복이 아닌 움직임 ${S.dropped}개는 세지 않았습니다. 영상은 자르지 않고 그대로 넣어도 됩니다.</p>`:''));
   const L=[];
   if(R.length){
     const good=R.map((r,i)=>[r.issues.length,i]).sort((a,b)=>a[0]-b[0]);
