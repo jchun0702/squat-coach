@@ -350,6 +350,14 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
 .pkbox{max-height:86vh;display:flex;flex-direction:column}.pkhd{display:flex;justify-content:space-between;align-items:center}.pkhd h3{margin:0}
 #pkQ{box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:500 16px "IBM Plex Sans KR",sans-serif;background:var(--bg);color:var(--ink);margin:10px 0 4px}
 #pkParts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px 0}#pkParts button{flex:0 0 auto}
+.pkpic{position:relative;display:block}.pkplay{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:10px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+svg.xpic[data-k]{cursor:pointer}.rtc svg.xpic,.pk svg.xpic{cursor:inherit}
+#ani{z-index:45;inset:0;display:flex;align-items:flex-end}#ani[hidden]{display:none}.anis{max-width:420px;width:100%;margin:0 auto}.anihd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.anihd h2{margin:0 0 2px}
+#aniPic svg.xpic{width:min(72vw,260px);height:min(72vw,260px);display:block;margin:12px auto;border-radius:18px}
+.anihow{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.55}.anihow li{margin:0 0 6px}
+.wkbar{display:flex;gap:5px;margin:0 0 10px}.wkbar i{flex:1;height:6px;border-radius:3px;background:var(--line)}.wkbar i.on{background:var(--red)}
+.planon{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:var(--panel);font-size:14px}
+.pmonth{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--panel);font-size:14px;line-height:1.5}.pmonth span{display:block;font-size:12px}.pmonth .up{color:var(--grn)}.pmonth .dn{color:var(--mute)}
 .pkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow-y:auto;padding-bottom:4px}
 .pk{display:grid;justify-items:center;gap:3px;border:0;border-radius:14px;background:var(--panel);padding:8px 4px;color:var(--ink);cursor:pointer;font:inherit;text-align:center}
 .pk .xpic{width:64px;height:64px}.pk b{font-size:13px;line-height:1.25}.pk span{font-size:11px;color:var(--mute);display:grid}.pk em{font-style:normal;color:var(--red);font-weight:700}
@@ -413,6 +421,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
 <section class="band wrap" data-tab="me" hidden style="padding-bottom:0">
   <div class="prof"><div class="ava" id="pAva"></div><div class="pinfo"><b id="pName"></b><span id="pGoal"></span></div><button class="lnk" type="button" id="pSwitch">바꾸기</button></div>
   <div class="pstats"><div><b class="num" id="pS1">0</b><span>자세 분석</span></div><div><b class="num" id="pS2">0</b><span>루틴 운동</span></div><div><b class="num" id="pS3">0</b><span>연속 운동 주</span></div></div>
+  <p class="pmonth" id="pMonth" hidden></p>
   <div class="card" id="pPrW"><div class="chd"><b>나의 최고 기록</b><span>추정 1회 최대 무게</span></div><div id="pPr"></div></div>
   <h3 class="msub">목표</h3>
 </section>
@@ -641,6 +650,9 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
     <p class="note" style="margin-bottom:0">보내는 것: 적은 내용, 종류, 운동, 기기 종류(아이폰, 안드로이드 등), 앱 버전, 익명 기기 번호, 적었다면 연락처. 연락처는 답장에만 쓰고 답장 뒤 지웁니다. <a href="info.html#privacy">개인정보 안내</a></p>
   </div>
 </div>
+<div class="consent" id="ani" hidden role="dialog" aria-labelledby="aniT"><div class="cbox anis">
+  <div class="anihd"><div><h2 id="aniT">운동</h2><p class="note" id="aniSub" style="margin:0"></p></div><button type="button" class="btn" id="aniClose">닫기</button></div>
+  <div id="aniPic"></div><ol id="aniHow" class="anihow"></ol></div></div>
 <div class="consent" id="picker" hidden role="dialog" aria-labelledby="pkT">
   <div class="cbox pkbox">
     <div class="pkhd"><h3 id="pkT">운동 고르기</h3><button class="btn" type="button" id="pkClose">닫기</button></div>
@@ -1457,7 +1469,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.8';
+const APP_VER='2.9';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -2020,7 +2032,51 @@ const XMAP={squat:'squat',frontsquat:'frontsquat',bss:'bss',deadlift:'deadlift',
  latpull:'latpull',pullup:'pullup',seatedrow:'seatedrow',dbrow:'dbrow',chestpress:'chestpress',dbbench:'dbbench',inclinedb:'incline',pecdeck:'pecdeck',dip:'dip',shpress:'dbsh',dbshpress:'dbsh',
  facepull:'facepull',reardelt:'reardelt',legpress:'legpress',hack:'squat',legext:'legext',gobletsq:'goblet',lunge:'lunge',legcurl:'legcurl',hipabd:'hipabd',kickback:'kickback',glutebr:'glutebr',
  pushdown:'pushdown',hammer:'hammer',cablecurl:'cablecurl',calf:'calf'};
-function exPic(k){const P=XPOSE[XMAP[k]]||XPOSE.squat,pr=LIBP(k)||(k==='calf'?'calf':null),pt=a=>a.join(' ');
+// second position of each move; the animation goes back and forth between XPOSE and this
+const XB={
+ squat:{h:[31,8],sh:[30,14],el:[25,17],wr:[29,12],hip:[29,32],kn:[31,43]},
+ frontsquat:{h:[31,6],sh:[30,12],el:[37,16],wr:[34,12],hip:[29,32],kn:[31,43]},
+ goblet:{h:[31,6],sh:[30,12],el:[34,23],wr:[35,18],hip:[29,32],kn:[31,43]},
+ bss:{h:[30,6],sh:[30,12],el:[30,20],wr:[31,28],hip:[28,30],kn:[37,42],kn2:[20,39]},
+ lunge:{h:[30,6],sh:[30,12],el:[30,20],wr:[31,28],hip:[29,30],kn:[37,42],kn2:[24,42],an2:[16,53]},
+ deadlift:{h:[31,8],sh:[30,14],el:[30,22],wr:[30,30],hip:[29,32],kn:[30,43]},
+ rdl:{h:[31,8],sh:[30,14],el:[30,22],wr:[30,30],hip:[29,32],kn:[30,43]},
+ hipthrust:{hip:[29,41],kn:[41,34],el:[21,35],wr:[29,38]},
+ glutebr:{hip:[30,51],kn:[40,42],wr:[24,54]},
+ bench:{el:[23,38],wr:[19,27]},dbbench:{el:[23,38],wr:[19,27]},
+ incline:{el:[28,27],wr:[25,18]},
+ chestpress:{el:[21,27],wr:[31,23]},
+ pecdeck:{el:[18,20],wr:[23,24]},
+ dip:{h:[31,3],sh:[30,9],el:[29,20],hip:[31,27],kn:[28,37],an:[21,42],toe:[22,45]},
+ ohp:{h:[28,10],el:[34,20],wr:[33,14]},
+ dbsh:{el:[32,24],wr:[31,17]},
+ row:{el:[30,25],wr:[34,33]},
+ dbrow:{el:[30,23],wr:[34,30]},
+ latpull:{el:[21,30],wr:[25,20]},
+ pullup:{h:[29,6],sh:[29,12],el:[20,10],hip:[29,30],kn:[31,39],an:[28,47],toe:[33,48]},
+ seatedrow:{h:[19,19],sh:[21,25],el:[17,31],wr:[27,30]},
+ facepull:{el:[33,13],wr:[41,11]},
+ reardelt:{el:[34,19],wr:[42,21]},
+ lateral:{el:[21,22],wr:[20,29],el2:[39,22],wr2:[40,29]},
+ hipabd:{kn:[22,40],an:[22,54],kn2:[38,40],an2:[38,54],m:['kn','kn2']},
+ curl:{wr:[32,37]},hammer:{wr:[32,37]},cablecurl:{wr:[32,37]},
+ skull:{wr:[20,9]},
+ pushdown:{wr:[38,22]},
+ kickback:{kn2:[24,42],an2:[18,50]},
+ legpress:{kn:[37,35],an:[50,30],toe:[52,25]},
+ legcurl:{an:[51,38],toe:[53,33]},
+ legext:{an:[40,49],toe:[45,50]},
+ calf:{h:[31,3],sh:[30,9],el:[30,19],wr:[31,28],hip:[30,27],kn:[30,38],an:[30,47]}};
+// joints at time t (0 = XPOSE, 1 = XB); equipment held by a hand or foot moves with it
+function xJ(k,t){const P=XPOSE[XMAP[k]]||XPOSE.squat,B=XB[XMAP[k]]||{},J={...P};if(!t)return J;
+  for(const j in B)if(j!=='m'&&P[j])J[j]=[P[j][0]+(B[j][0]-P[j][0])*t,P[j][1]+(B[j][1]-P[j][1])*t];
+  const ms=(B.m||['wr','wr2','an','an2']).filter(j=>B[j]&&P[j]);
+  if(P.p&&ms.length)J.p=P.p.replace(/<[^>]+>/g,el=>{const a=n=>{const m=el.match(new RegExp(' '+n+'="([-\\d.]+)"'));return m?+m[1]:null},cab=el.includes('xp-cab');
+    const c=el.startsWith('<circle')?[a('cx'),a('cy')]:el.startsWith('<rect')?[a('x')+a('width')/2,a('y')+a('height')/2]:el.startsWith('<line')?(cab?[a('x1'),a('y1')]:[(a('x1')+a('x2'))/2,(a('y1')+a('y2'))/2]):null;if(!c)return el;
+    const j=ms.find(j=>Math.hypot(P[j][0]-c[0],P[j][1]-c[1])<=(j.startsWith('wr')?6:4.5));if(!j)return el;const dx=J[j][0]-P[j][0],dy=J[j][1]-P[j][1];
+    return cab?el.replace(/x1="[^"]+" y1="[^"]+"/,`x1="${a('x1')+dx}" y1="${a('y1')+dy}"`):`<g transform="translate(${dx} ${dy})">${el}</g>`});
+  return J}
+function exPic(k,J){const P=J||XPOSE[XMAP[k]]||XPOSE.squat,pr=LIBP(k)||(k==='calf'?'calf':null),pt=a=>a.join(' ');
   const pl=a=>`<polyline points="${a.filter(Boolean).map(pt).join(' ')}"/>`;
   let body=pl([P.sh,P.el,P.wr])+pl([P.sh,P.hip])+pl([P.hip,P.kn,P.an,P.toe]);
   if(P.f)body+=pl([P.sh2,P.el2,P.wr2])+pl([P.hip2,P.kn2,P.an2])+pl([P.sh,P.sh2])+pl([P.hip,P.hip2])+pl([[(P.sh[0]+P.sh2[0])/2,P.sh[1]],[(P.hip[0]+P.hip2[0])/2,P.hip[1]]]);
@@ -2034,7 +2090,7 @@ function exPic(k){const P=XPOSE[XMAP[k]]||XPOSE.squat,pr=LIBP(k)||(k==='calf'?'c
   else if(pr==='shoulder')hl=dot(P.sh,3.6)+(P.f?dot(P.sh2,3.6):'');
   else if(pr==='arm')hl=seg(P.sh,P.el)+seg(P.el,P.wr);
   else if(pr==='calf')hl=seg(P.kn,P.an);
-  return `<svg class="xpic" viewBox="0 0 60 60" aria-hidden="true"><line class="xp-fl" x1="0" y1="56" x2="60" y2="56"/>${P.p||''}<g class="xp-b">${body}</g>${hl}<circle class="xp-h" cx="${P.h[0]}" cy="${P.h[1]}" r="4.2"/></svg>`}
+  return `<svg class="xpic" data-k="${k}" viewBox="0 0 60 60" aria-hidden="true"><line class="xp-fl" x1="0" y1="56" x2="60" y2="56"/>${P.p||''}<g class="xp-b">${body}</g>${hl}<circle class="xp-h" cx="${P.h[0]}" cy="${P.h[1]}" r="4.2"/></svg>`}
 // ---------- exercise picker: pictures, body part filter, search ----------
 let pickCb=null,pickPart='all';
 const PICKP=[['all','전체'],['chest','가슴'],['back','등'],['shoulder','어깨'],['arm','팔'],['glute','엉덩이'],['quad','허벅지 앞'],['ham','허벅지 뒤'],['etc','기타']];
@@ -2044,14 +2100,26 @@ function renderPicker(){const q=$('pkQ').value.trim();
   $('pkParts').querySelectorAll('button').forEach(b=>b.onclick=()=>{pickPart=b.dataset.p;renderPicker()});
   const all=[...Object.keys(EX),...Object.keys(MX)].filter(k=>{const p=LIBP(k)||'etc';return(pickPart==='all'||p===pickPart)&&(!q||LIBN(k).includes(q))});
   const sel=goalNow().sel||[];all.sort((a,b)=>(sel.includes(LIBP(b))-sel.includes(LIBP(a)))||(canAna(b)-canAna(a)));
-  $('pkGrid').innerHTML=all.length?all.map(k=>`<button type="button" class="pk" data-k="${k}">${exPic(k)}<b>${escH(LIBN(k))}</b><span>${LIBP(k)?REG[LIBP(k)].n:'종아리'}${canAna(k)?'<em>자세 분석</em>':''}</span></button>`).join(''):'<p class="note">찾는 운동이 없어요.</p>';
+  $('pkGrid').innerHTML=all.length?all.map(k=>`<button type="button" class="pk" data-k="${k}"><span class="pkpic">${exPic(k)}<span class="pkplay" data-ani="${k}" role="button" aria-label="${escH(LIBN(k))} 동작 보기">▶</span></span><b>${escH(LIBN(k))}</b><span>${LIBP(k)?REG[LIBP(k)].n:'종아리'}${canAna(k)?'<em>자세 분석</em>':''}</span></button>`).join(''):'<p class="note">찾는 운동이 없어요.</p>';
   $('pkGrid').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{$('picker').hidden=true;const f=pickCb;pickCb=null;if(f)f(b.dataset.k)})}
+// ---------- tap a picture: the move plays back and forth ----------
+let aniK=null,aniRaf=0,aniT0=0;
+function aniOpen(k){aniK=k;const e=EX[k];$('aniT').textContent=LIBN(k);
+  $('aniSub').textContent=(LIBP(k)?REG[LIBP(k)].n:'종아리')+(canAna(k)?', 카메라 자세 분석 가능':'');
+  $('aniHow').innerHTML=e&&e.how?e.how.map(x=>`<li>${escH(x)}</li>`).join(''):'';$('aniHow').hidden=!(e&&e.how);
+  $('ani').hidden=false;aniT0=performance.now();cancelAnimationFrame(aniRaf);aniStep()}
+function aniStep(){if(!aniK||$('ani').hidden)return;const ph=((performance.now()-aniT0)/2600)%1,u=ph<.5?ph*2:2-ph*2,t=u*u*(3-2*u);
+  $('aniPic').innerHTML=exPic(aniK,xJ(aniK,t));aniRaf=requestAnimationFrame(aniStep)}
+$('aniClose').onclick=()=>{$('ani').hidden=true;aniK=null;cancelAnimationFrame(aniRaf)};
+$('ani').addEventListener('click',e=>{if(e.target===$('ani'))$('aniClose').click()});
+document.addEventListener('click',e=>{const pl=e.target.closest('[data-ani]');if(pl){e.stopPropagation();e.preventDefault();aniOpen(pl.dataset.ani);return}
+  const sv=e.target.closest('svg.xpic[data-k]');if(!sv||sv.closest('.pk,.rtc,#aniPic'))return;e.stopPropagation();aniOpen(sv.dataset.k)},true);
 $('pkQ').oninput=renderPicker;$('pkClose').onclick=()=>{$('picker').hidden=true;pickCb=null};
 
 // ---------- routine browser and detail ----------
 let rdId=null;
 function rtCard(r,mine){const fit=!mine&&rtFit(r)>=2,ex=[...new Set(r.days.flatMap(d=>d.it.map(i=>i[0])))],n=r.days.reduce((a,d)=>a+d.it.length,0);
-  return `<button type="button" class="rtc" data-open="${r.id}"><div class="rtc-p">${ex.slice(0,3).map(exPic).join('')}</div><div class="rtc-t"><b>${escH(r.n)}</b><span>${r.days.length>1?r.days.length+'일 나눔, ':''}운동 ${n}개${r.freq?', '+escH(r.freq):''}</span><div class="tags">${fit?'<span class="fit">내 목표에 맞음</span>':''}${(r.mode||[]).map(m=>`<span>${MODEN[m]}</span>`).join('')}</div></div></button>`}
+  return `<button type="button" class="rtc" data-open="${r.id}"><div class="rtc-p">${ex.slice(0,3).map(k=>exPic(k)).join('')}</div><div class="rtc-t"><b>${escH(r.n)}</b><span>${r.days.length>1?r.days.length+'일 나눔, ':''}운동 ${n}개${r.freq?', '+escH(r.freq):''}</span><div class="tags">${fit?'<span class="fit">내 목표에 맞음</span>':''}${(r.mode||[]).map(m=>`<span>${MODEN[m]}</span>`).join('')}</div></div></button>`}
 let rtF='all';
 function renderRt(){const u=CU(),mine=u.routines||[];
   $('rtCur').hidden=!u.wo;if(u.wo)$('rtCur').innerHTML=`<div class="chd"><b>진행 중인 운동</b></div><p style="margin:0 0 10px">${escH(u.wo.name)}</p><div class="rbtns"><button type="button" class="go" id="rtResume">이어서 하기</button></div>`;
@@ -2067,11 +2135,12 @@ function renderRd(){const r=rtGet(rdId);if(!r){setTab('rt');return}const mine=(C
   $('rdBody').innerHTML=`<div class="hero" style="padding-bottom:6px"><small>${mine?'내 루틴':'기본 루틴'}</small><strong>${escH(r.n)}</strong></div>
    <div class="tags rdtags">${fit?'<span class="fit">내 목표에 맞음</span>':''}${(r.mode||[]).map(m=>`<span>${MODEN[m]}</span>`).join('')}${r.freq?`<span>${escH(r.freq)}</span>`:''}<span>쉬는 시간 ${fmtT(r.rest||90)}</span></div>
    ${r.d?`<p class="lede" style="margin:10px 0 14px">${escH(r.d)}</p>`:''}
+   ${(CU().plan||{}).rid===r.id?`<p class="planon">이번 주 루틴으로 정해 두었어요. 홈의 '오늘의 루틴'에서 다음 운동이 이어집니다.</p>`:`<button type="button" class="btn pri big" id="rdPlan" style="margin:0 0 6px">이번 주 이 루틴 해 보기</button><p class="note" style="margin:0 0 14px">첫 운동을 바로 시작하고, 홈의 '오늘의 루틴'에 다음 운동이 차례로 나와요.</p>`}
    ${r.days.map((d,di)=>`<div class="card"><div class="chd"><b>${r.days.length>1?escH(d.n):'운동 목록'}</b><span>${d.it.length}개</span></div>
      ${d.it.map(([k,ns,nr])=>`<div class="rdi">${exPic(k)}<div><b>${escH(LIBN(k))}</b><span>${ns}세트 × ${nr}회${LIBP(k)?', '+REG[LIBP(k)].n:''}</span></div>${canAna(k)?'<em>자세 분석</em>':''}</div>`).join('')}
      <button type="button" class="btn pri big" data-start="${r.id}" data-day="${di}" style="margin-top:10px">${r.days.length>1?escH(d.n)+' ':''}시작</button></div>`).join('')}
    <div class="btns">${mine?`<button class="btn" type="button" data-edit="${r.id}">고치기</button>`:`<button class="btn" type="button" data-copy="${r.id}">내 루틴으로 복사해 고치기</button>`}<button class="btn" type="button" id="rdBack">목록으로</button></div>`;
-  const sec=$('rdBody');sec.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>woStart(b.dataset.start,+b.dataset.day));
+  const sec=$('rdBody');if($('rdPlan'))$('rdPlan').onclick=()=>planSet(r.id);sec.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>woStart(b.dataset.start,+b.dataset.day));
   sec.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const c=JSON.parse(JSON.stringify(rtGet(b.dataset.copy)));c.id='r'+Date.now().toString(36);c.n=c.n+' (내 것)';delete c.sel;reOpen(c,true)});
   sec.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>reOpen(JSON.parse(JSON.stringify(rtGet(b.dataset.edit))),false));$('rdBack').onclick=()=>setTab('rt')}
 $('rtNew').onclick=()=>reOpen({id:'r'+Date.now().toString(36),n:'내 루틴',mode:[goalNow().mode||'hyp'],rest:90,days:[{n:'1일차',it:[]}]},true);
@@ -2104,7 +2173,7 @@ function alertNote(t){const p=document.createElement('p');p.className='note';p.s
 function woStart(id,di){const u=CU();if(u.wo&&!confirm('진행 중인 운동이 있습니다. 그만두고 새로 시작할까요?'))return;
   const r=rtGet(id),d=r.days[di];
   u.wo={rid:id,day:di,name:r.n+(r.days.length>1?' '+d.n:''),at:Date.now(),rest:r.rest||90,items:d.it.map(([k,ns,nr])=>{const L=lastOf(k);return{ex:k,goal:nr,sets:Array.from({length:ns},(_,j)=>({kg:L&&L[Math.min(j,L.length-1)]?L[Math.min(j,L.length-1)].kg:'',reps:nr,done:false}))}})};
-  saveUsers();setTab('rw')}
+  saveUsers();setTab('rw');return true}
 function renderRw(){const w=CU().wo;if(!w){setTab('rt');return}
   $('rwTitle').textContent=w.name;
   const done=w.items.reduce((a,i)=>a+i.sets.filter(s=>s.done).length,0),all=w.items.reduce((a,i)=>a+i.sets.length,0);
@@ -2142,10 +2211,13 @@ function renderWoLog(){const W=CU().wlog||[],L=calSel?W.filter(x=>x.at>=calSel&&
   $('woList').innerHTML=L.length?L.map(woLine).join(''):`<p class="note" style="margin:0">${calSel?'이 날은 루틴 기록이 없어요.':'루틴으로 운동하면 세트마다 무게와 횟수가 여기 쌓입니다.'}</p>`}
 $('woGo').onclick=()=>setTab('rt');
 // next day of the routine used last time, for the home card
-function rtNext(){const W=CU().wlog||[],l=W.find(x=>rtGet(x.rid));if(!l)return null;const r=rtGet(l.rid);return{r,di:(l.day+1)%r.days.length}}
+function rtPlan(){const u=CU(),p=u.plan;if(!p||!rtGet(p.rid))return null;const r=rtGet(p.rid),W=(u.wlog||[]).filter(x=>x.rid===p.rid);
+  const since=W.filter(x=>x.at>=p.at).length,wk=W.filter(x=>x.at>=weekStart()).length,f=+((r.freq||'').match(/(\d)/)||[])[1]||r.days.length;return{r,di:since%r.days.length,wk,f}}
+function rtNext(){const pl=rtPlan();if(pl)return pl;const W=CU().wlog||[],l=W.find(x=>rtGet(x.rid));if(!l)return null;const r=rtGet(l.rid);return{r,di:(l.day+1)%r.days.length}}
+function planSet(id){const u=CU();if(woStart(id,0)){u.plan={rid:id,at:Date.now()-1000};saveUsers()}}
 function renderRtHome(){const u=CU(),nx=rtNext();
   if(u.wo){$('hRtBody').innerHTML=`<p style="margin:0 0 10px">${escH(u.wo.name)} 진행 중</p><div class="rbtns"><button type="button" class="go" id="hRtGo">이어서 하기</button></div>`;$('hRtGo').onclick=()=>setTab('rw');return}
-  if(nx){const d=nx.r.days[nx.di];$('hRtBody').innerHTML=`<p style="margin:0 0 4px"><b>${escH(nx.r.n)}${nx.r.days.length>1?' '+escH(d.n):''}</b></p><p class="note" style="margin:0 0 10px">${d.it.map(i=>escH(LIBN(i[0]))).join(', ')}</p><div class="rbtns"><button type="button" class="go" id="hRtGo">시작</button></div>`;$('hRtGo').onclick=()=>woStart(nx.r.id,nx.di);return}
+  if(nx){const d=nx.r.days[nx.di];$('hRtBody').innerHTML=`${nx.f?`<p class="note" style="margin:0 0 6px">이번 주 루틴, ${nx.wk}/${nx.f}번 했어요</p><div class="wkbar">${Array.from({length:nx.f},(_,i)=>`<i class="${i<nx.wk?'on':''}"></i>`).join('')}</div>`:''}<p style="margin:0 0 4px"><b>${escH(nx.r.n)}${nx.r.days.length>1?' '+escH(d.n):''}</b></p><p class="note" style="margin:0 0 10px">${d.it.map(i=>escH(LIBN(i[0]))).join(', ')}</p><div class="rbtns"><button type="button" class="go" id="hRtGo">시작</button></div>`;$('hRtGo').onclick=()=>woStart(nx.r.id,nx.di);return}
   const b=[...RTB].sort((a,c)=>rtFit(c)-rtFit(a))[0];
   $('hRtBody').innerHTML=`<p class="note" style="margin:0 0 6px">내 목표에 맞는 추천</p><p style="margin:0 0 10px"><b>${escH(b.n)}</b>, ${escH(b.freq)}</p><div class="rbtns"><button type="button" class="go" id="hRtGo">${b.days.length>1?escH(b.days[0].n)+' ':''}시작</button><button type="button" id="hRtSee">다른 루틴 보기</button></div>`;
   $('hRtGo').onclick=()=>woStart(b.id,0);$('hRtSee').onclick=()=>setTab('rt')}
@@ -2255,6 +2327,9 @@ function renderMe(){const u=CU();$('mUserN').textContent=u.name+` (사용자 ${U
   $('pAva').textContent=(u.name||'나').trim().slice(0,1);$('pName').textContent=u.name;$('pGoal').textContent=goalLabel();
   const W=u.wlog||[],H=u.hist||[];$('pS1').textContent=H.length;$('pS2').textContent=W.length;
   {const wk=new Set([...W,...H].map(x=>{const d=new Date(x.at);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}));let n=0,t=weekStart();if(!wk.has(t))t-=7*DAY;while(wk.has(t)){n++;t-=7*DAY}$('pS3').textContent=n}
+  {const n=new Date(),m0=new Date(n.getFullYear(),n.getMonth(),1).getTime(),p0=new Date(n.getFullYear(),n.getMonth()-1,1).getTime(),vol=a=>a.reduce((t,w)=>t+w.items.reduce((x,i)=>x+i.sets.reduce((y,s)=>y+(+s.kg||0)*(+s.reps||0),0),0),0);
+   const cm=W.filter(w=>w.at>=m0),pm=W.filter(w=>w.at>=p0&&w.at<Math.min(m0,p0+(n-m0))),v=Math.round(vol(cm)),pv=Math.round(vol(pm)),dv=v-pv,f=x=>x.toLocaleString('ko-KR');
+   $('pMonth').hidden=!cm.length&&!W.some(w=>w.at>=p0&&w.at<m0);$('pMonth').innerHTML=`<b>${n.getMonth()+1}월</b> 총 <b class="num">${f(v)}kg</b> 들어 올렸어요, 운동 ${cm.length}번${pm.length?`<span class="${dv>=0?'up':'dn'}">지난달 이맘때보다 ${dv>=0?'+':''}${f(dv)}kg</span>`:''}`}
   {const best={};W.forEach(w=>w.items.forEach(i=>i.sets.forEach(s=>{const v=e1rm(s.kg,s.reps);if(v>((best[i.ex]||{}).v||0))best[i.ex]={v,s,at:w.at}})));
    const L=Object.entries(best).sort((a,b)=>b[1].v-a[1].v).slice(0,5);$('pPrW').hidden=!L.length;
    $('pPr').innerHTML=L.map(([k,b])=>`<div class="rdi">${exPic(k)}<div><b>${escH(LIBN(k))}</b><span>${b.s.kg}kg × ${b.s.reps}회, ${new Date(b.at).getMonth()+1}월 ${new Date(b.at).getDate()}일</span></div><em class="num">${Math.round(b.v)}kg</em></div>`).join('')}
