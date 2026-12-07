@@ -106,7 +106,7 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .gnow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--panel);font-size:14px}
 .gnow button{min-height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px "IBM Plex Sans KR",sans-serif;cursor:pointer}
 .gmix[hidden]{display:none}
-.gmix{display:grid;gap:4px;margin-top:10px;font-size:14px}.gmix input{width:100%;accent-color:var(--red)}
+.gmix{display:grid;gap:4px;margin-top:10px;font-size:14px}.gwhy{margin-top:6px}.gwhy summary{cursor:pointer;color:var(--mute);font-size:13px}.gmixe{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}.gmix input{width:100%;accent-color:var(--red)}
 .steps li.gstep{font-weight:600}.steps li.gstep::marker{color:var(--red)}
 .gload{margin-top:10px;padding:12px;border-radius:10px;background:var(--bg);font-size:14px}.gload b{display:block;margin-bottom:4px}
 #cmpSel{display:block;font:16px "IBM Plex Sans KR",sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;margin:4px 0 10px}
@@ -118,7 +118,7 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .repw{display:grid;gap:6px}
 .rfb{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}.rfb button{min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}
 .exs.grid .ex{min-height:72px;border-radius:14px;font-size:17px;font-weight:700;white-space:normal;display:grid;place-content:center;gap:2px}.exs.grid .ex small{font-size:12px;font-weight:500;opacity:.65}.exs .ex[hidden]{display:none}
-.parts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px 0 0}.parts button{flex:0 0 auto;min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "IBM Plex Sans KR",sans-serif;cursor:pointer}.parts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.parts button{flex:0 0 auto;min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "IBM Plex Sans KR",sans-serif;cursor:pointer}.parts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #howto .steps{margin:8px 0 14px}
 .ovl .step{font-size:14px;opacity:.8}.ovl .msg{font-size:20px;font-weight:700;line-height:1.35}
 .ovl .big{width:min(320px,80%);height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
@@ -260,7 +260,7 @@ body[data-view=goal] .tabbar{display:none}
 body[data-view=me] .onlyGoal{display:none}
 body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
 .ver{text-align:center;margin:16px 0}
-.exs.grid .ex{border:0;background:var(--panel);border-radius:18px;min-height:84px}
+.exs.grid .ex{border:0;background:var(--panel);border-radius:18px;min-height:84px;padding:10px 8px}.exs.grid .ex .xpic{width:54px;height:54px;margin:0 auto 4px}
 .exs.grid .ex[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .gmodes button,.gchips button,.parts button,.gnow button{border:0}.gmodes button{background:var(--panel)}
 .gnow{border-radius:14px}
@@ -308,7 +308,7 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
 .reit input,.reday input,#re input,#reName,#rwAdd,.reday select{box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 8px;font:500 16px "IBM Plex Sans KR",sans-serif;background:var(--bg);color:var(--ink);width:100%}
 .reit .ops{display:flex;gap:2px}.reit .ops button,.rdh button{border:0;background:var(--bg);border-radius:8px;width:32px;height:36px;color:var(--ink);cursor:pointer}
 .wsum{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}.wsum b{color:var(--ink);font-size:15px}.wsum .pr{color:var(--red);font-weight:700}
-.shots{background:var(--panel);border-radius:18px;padding:12px;margin:0 0 14px}
+.shots{background:var(--panel);border-radius:18px;padding:12px;margin:0 0 14px}.schips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.schips button{min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}.schips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sbig{margin:0;background:var(--bg);border-radius:14px;padding:8px}.sbig svg{width:100%;height:auto;display:block}.sbig figcaption{font-size:15px;font-weight:600;text-align:center;margin:4px 0 2px}
 .shead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}.shead span{font-size:13px;color:var(--mute)}
 .srow3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .srow3 figure{margin:0;background:var(--bg);border-radius:12px;padding:6px 4px 8px;text-align:center}
@@ -349,7 +349,7 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
 .wex .wh{justify-content:flex-start}.wex .wh .xpic{width:40px;height:40px}.wex .wh b{flex:1}.wex .wh span{display:flex;align-items:center}.wex .wh button.x:disabled{opacity:.25}
 .pkbox{max-height:86vh;display:flex;flex-direction:column}.pkhd{display:flex;justify-content:space-between;align-items:center}.pkhd h3{margin:0}
 #pkQ{box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:500 16px "IBM Plex Sans KR",sans-serif;background:var(--bg);color:var(--ink);margin:10px 0 4px}
-#pkParts{flex-wrap:wrap;overflow:visible;flex:0 0 auto;gap:6px;margin:8px 0}#pkParts button{flex:0 0 auto}.pkgrid{flex:1 1 auto;min-height:0}
+#pkParts{flex-wrap:wrap;overflow:visible;flex:0 0 auto;gap:6px;margin:8px 0}#pkParts button{flex:0 0 auto}.pkgrid{flex:1 1 auto;min-height:0}.setops{display:grid;grid-template-columns:1fr 1fr;gap:8px}.setops .wadd:disabled{opacity:.35}
 .pkpic{position:relative;display:block}.pkplay{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:10px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 svg.xpic[data-k]{cursor:pointer}.rtc svg.xpic,.pk svg.xpic{cursor:inherit}
 #ani{z-index:45;inset:0;display:flex;align-items:flex-end}#ani[hidden]{display:none}.anis{max-width:420px;width:100%;margin:0 auto}.anihd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.anihd h2{margin:0 0 2px}
@@ -431,11 +431,11 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
   <h3 class="gq">무엇을 위해 운동하나요?</h3>
   <div class="gmodes" id="gModes" role="group" aria-label="목적"></div>
   <h3 class="gq">키우고 싶은 부위</h3>
-  <p class="note" style="margin-top:0">그림이나 아래 이름을 누르세요. 여러 곳을 골라도 됩니다. 고른 부위에 맞는 운동을 다음 화면에서 먼저 보여 드립니다.</p>
+  <p class="note" style="margin-top:0">그림이나 이름을 누르세요. 여러 곳을 골라도 돼요.</p>
   <div class="gfigw"><svg id="gfig" viewBox="0 0 220 230" role="group" aria-label="키우고 싶은 부위 고르기"><g transform="translate(5,0)"><ellipse class="sil" cx="50" cy="15" rx="9" ry="11"/><path class="sil" d="M45 24 L55 24 L56 31 L44 31 Z"/><g class="sil"><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z"/><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="chest" tabindex="0" role="button" aria-label="가슴" aria-pressed="false"><path d="M50 37 C44 36 37 37 33 41 C32 47 36 52 43 52 C47 52 50 50 50 47 Z"/><path d="M50 37 C44 36 37 37 33 41 C32 47 36 52 43 52 C47 52 50 50 50 47 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="shoulder" tabindex="0" role="button" aria-label="어깨" aria-pressed="false"><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z"/><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M50 54 C46 54 43 55 42 57 L41 84 C43 92 47 96 50 97 Z"/><path d="M50 54 C46 54 43 55 42 57 L41 84 C43 92 47 96 50 97 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="arm" tabindex="0" role="button" aria-label="팔" aria-pressed="false"><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z"/><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="quad" tabindex="0" role="button" aria-label="허벅지 앞" aria-pressed="false"><path d="M34 104 C33 116 35 132 39 145 C41 149 46 149 47 145 C48 134 49 122 49 114 C45 109 39 105 34 104 Z"/><path d="M34 104 C33 116 35 132 39 145 C41 149 46 149 47 145 C48 134 49 122 49 114 C45 109 39 105 34 104 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M39 160 C39 172 40 186 41 198 L44 198 C45 186 45 172 45 160 Z"/><path d="M39 160 C39 172 40 186 41 198 L44 198 C45 186 45 172 45 160 Z" transform="translate(100,0) scale(-1,1)"/></g><text class="glab" x="50" y="224">앞</text></g><g transform="translate(115,0)"><ellipse class="sil" cx="50" cy="15" rx="9" ry="11"/><path class="sil" d="M45 24 L55 24 L56 31 L44 31 Z"/><g class="sil"><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z"/><path d="M50 29 C43 29 35 30 30 33 C25 36 24 42 24 49 L21 76 C20 86 18 98 17 112 C16 117 17 121 19 122 C21 122 22 119 22 114 C24 100 26 88 28 78 L30 63 C31 72 33 80 34 88 C34 94 33 99 33 104 C32 116 34 130 37 146 C38 153 37 160 37 168 C37 181 38 193 39 203 C37 205 35 207 36 209 L47 209 C47 206 47 204 46 203 C46 193 47 180 47 168 C47 160 47 153 48 146 C49 132 50 118 50 108 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="back" tabindex="0" role="button" aria-label="등" aria-pressed="false"><path d="M50 27 C45 29 39 31 34 34 C40 36 45 42 50 50 Z"/><path d="M50 27 C45 29 39 31 34 34 C40 36 45 42 50 50 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="shoulder" tabindex="0" role="button" aria-label="어깨" aria-pressed="false"><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z"/><path d="M30 33 C26 35 24 40 25 47 C27 44 30 41 34 38 C33 35 32 34 30 33 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="back" tabindex="0" role="button" aria-label="등" aria-pressed="false"><path d="M49 52 C43 50 37 47 32 43 C31 54 33 66 38 76 C43 74 47 70 49 66 Z"/><path d="M49 52 C43 50 37 47 32 43 C31 54 33 66 38 76 C43 74 47 70 49 66 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="arm" tabindex="0" role="button" aria-label="팔" aria-pressed="false"><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z"/><path d="M26 50 C24 56 23 64 24 72 C26 70 28 62 29 54 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="glute" tabindex="0" role="button" aria-label="엉덩이" aria-pressed="false"><path d="M50 96 C44 94 37 95 34 100 C33 108 36 115 42 116 C47 116 50 113 50 109 Z"/><path d="M50 96 C44 94 37 95 34 100 C33 108 36 115 42 116 C47 116 50 113 50 109 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="gsel" data-r="ham" tabindex="0" role="button" aria-label="허벅지 뒤" aria-pressed="false"><path d="M35 119 C35 130 37 140 40 147 C43 149 46 149 47 146 C48 136 48 126 48 118 C44 117 39 117 35 119 Z"/><path d="M35 119 C35 130 37 140 40 147 C43 149 46 149 47 146 C48 136 48 126 48 118 C44 117 39 117 35 119 Z" transform="translate(100,0) scale(-1,1)"/></g><g class="mus"><path d="M38 156 C37 164 38 172 40 178 C42 179 45 178 46 175 C47 168 47 161 46 155 C43 154 40 154 38 156 Z"/><path d="M38 156 C37 164 38 172 40 178 C42 179 45 178 46 175 C47 168 47 161 46 155 C43 154 40 154 38 156 Z" transform="translate(100,0) scale(-1,1)"/></g><text class="glab" x="50" y="224">뒤</text></g></svg></div>
   <div class="gchips" id="gChips" role="group" aria-label="부위"><button type="button" data-r="chest" aria-pressed="false">가슴</button><button type="button" data-r="shoulder" aria-pressed="false">어깨</button><button type="button" data-r="back" aria-pressed="false">등</button><button type="button" data-r="arm" aria-pressed="false">팔</button><button type="button" data-r="glute" aria-pressed="false">엉덩이</button><button type="button" data-r="quad" aria-pressed="false">허벅지 앞</button><button type="button" data-r="ham" aria-pressed="false">허벅지 뒤</button></div>
   <div class="grec" id="gRec"></div>
-  <label class="gmix" id="gMixW" hidden><span>엉덩이 <b id="gMixV">50</b> : 허벅지 앞 <b id="gMixQ">50</b></span><input type="range" id="gMix" min="0" max="100" step="10" value="50"></label>
+  <label class="gmix" id="gMixW" hidden><span>둘 중 어디에 더 힘을 실을까요? <b id="gMixT">반반</b></span><input type="range" id="gMix" min="0" max="100" step="10" value="50"><span class="gmixe"><span>허벅지 앞 위주</span><span>엉덩이 위주</span></span></label>
   <p class="note" id="gNote"></p>
   <div class="gload" id="gLoad"></div>
   <div class="btns onlyGoal" style="margin-top:18px"><button class="btn pri big" type="button" id="gNext">시작하기</button></div>
@@ -463,6 +463,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
 
 <section class="band wrap" data-tab="pick">
   <p class="gnow"></p>
+  <p class="note" style="margin:10px 0 0">카메라로 자세를 봐 드릴 수 있는 운동이에요. 찍을 운동을 고르세요.</p>
   
   <div class="parts" id="parts" role="group" aria-label="운동 부위"></div>
   <div class="exs grid" id="exs" role="group" aria-label="운동 선택"></div>
@@ -770,7 +771,8 @@ let GOV=null;  // a goal set only while comparing
 const goalNow=()=>GOV||Object.assign({f:0,mode:'hyp'},PROF.goal||{});
 function goalLabel(g){g=g||goalNow();const f=g.f||0;
   const gs=g.sel||[],other=gs.filter(r=>REG[r]&&r!=='glute'&&r!=='quad').map(r=>REG[r].n);
-  const foc=gs.includes('glute')&&gs.includes('quad')?`엉덩이 ${Math.round((f+1)*50)} : 허벅지 앞 ${100-Math.round((f+1)*50)}`:Math.abs(f)<.15?'':f>=.85?'엉덩이 위주':f<=-.85?'허벅지 앞 위주':`엉덩이 ${Math.round((f+1)*50)} : 허벅지 앞 ${100-Math.round((f+1)*50)}`;
+  const v=Math.round((f+1)*50),mw=v>=70?'엉덩이 위주':v>50?'엉덩이 조금 더':v===50?'엉덩이와 허벅지 앞 고르게':v>30?'허벅지 앞 조금 더':'허벅지 앞 위주';
+  const foc=gs.includes('glute')&&gs.includes('quad')?mw:Math.abs(f)<.15?'':mw;
   return [...other,foc].filter(Boolean).concat(MODES[g.mode]).join(', ')}
 // blend a setting between its balanced value and its glute or front-thigh value
 const GP=(base,glute,quad)=>{const f=goalNow().f||0;return f>=0?base+f*(glute-base):base+(-f)*(quad-base)};
@@ -1469,7 +1471,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.10';
+const APP_VER='2.11';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -1554,9 +1556,9 @@ function renderGoal(){const g=goalNow(),sel=g.sel||[];
   $('gModes').querySelectorAll('button').forEach(b=>b.onclick=()=>setGoal({mode:b.dataset.m}));
   $('gMixW').hidden=!(sel.includes('glute')&&sel.includes('quad'));
   const R=recEx(sel);$('gRec').hidden=!R.length;$('gRec').innerHTML=R.length?'<b>고른 부위가 주동근인 운동</b>'+sel.filter(r=>REG[r]).map(r=>`${REG[r].n}: ${Object.keys(EX).filter(k=>EX[k].prime===r).map(k=>EX[k].name).join(', ')}`).join('<br>'):'';
-  renderRec();const mx=g.mix??50;$('gMix').value=mx;$('gMixV').textContent=mx;$('gMixQ').textContent=100-mx;
-  const L=LOADS[g.mode];$('gLoad').innerHTML=`<b>${MODES[g.mode]}: 무게와 횟수</b>${L.t}<br><span class="note">${L.why} ${GRADE_TXT[L.g]}</span>`;
-  $('gNote').textContent='엉덩이와 허벅지 앞은 스쿼트와 불가리안 스플릿 스쿼트의 판정, 안내, 예시 뼈대까지 바꿉니다. 다른 부위는 맞는 운동을 추천하고, 목적에 따라 무게와 횟수 안내가 바뀝니다.';
+  renderRec();const mx=g.mix??50;$('gMix').value=mx;$('gMixT').textContent=mixT(mx);
+  const L=LOADS[g.mode];$('gLoad').innerHTML=`<b>${MODES[g.mode]}: 무게와 횟수</b>${L.t}<details class="gwhy"><summary>왜 그런가요?</summary><span class="note">${L.why} ${GRADE_TXT[L.g]}</span></details>`;
+  $('gNote').textContent='고른 부위에 맞는 운동을 먼저 보여 드려요. 엉덩이와 허벅지 앞은 스쿼트 판정 기준도 바뀌어요.';
   document.querySelectorAll('.gnow').forEach(e=>{const how=e.closest('[data-tab=how]');e.innerHTML=`<span>내 목표: <b>${goalLabel()}</b>${how&&!GOAL_HOW[EXK]?'<br><span class="note" style="margin:0">이 운동은 목적에 따라 무게와 횟수 안내만 바뀝니다.</span>':''}</span><button type="button">바꾸기</button>`;e.querySelector('button').onclick=()=>setTab('goal')})}
 function setGoal(ch){const g=Object.assign({f:0,mode:'hyp',sel:[],mix:50},PROF.goal||{},ch),sel=g.sel||[];
   const hg=sel.includes('glute'),hq=sel.includes('quad');g.f=hg&&hq?(g.mix-50)/50:hg?1:hq?-1:0;
@@ -1565,7 +1567,8 @@ function setGoal(ch){const g=Object.assign({f:0,mode:'hyp',sel:[],mix:50},PROF.g
   queueSend()}
 document.querySelectorAll('#gfig .gsel,#gChips button').forEach(e=>{const t=()=>{const sel=[...(goalNow().sel||[])],i=sel.indexOf(e.dataset.r);if(i>=0)sel.splice(i,1);else sel.push(e.dataset.r);setGoal({sel})};
   e.addEventListener('click',t);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t()}})});
-$('gMix').addEventListener('input',e=>{$('gMixV').textContent=e.target.value;$('gMixQ').textContent=100-e.target.value});
+const mixT=v=>v>=70?'엉덩이 위주':v>50?'엉덩이 조금 더':v===50?'반반':v>30?'허벅지 앞 조금 더':'허벅지 앞 위주';
+$('gMix').addEventListener('input',e=>{$('gMixT').textContent=mixT(+e.target.value)});
 $('gMix').addEventListener('change',e=>setGoal({mix:+e.target.value}));
 $('gNext').onclick=()=>{if(!PROF.goal)setGoal({});setTab('home')};
 
@@ -1670,7 +1673,7 @@ function liveStep(now){
 function setExercise(k){
   EXK=k;try{localStorage.setItem('exk',k)}catch(e){}
   $('exs').querySelectorAll('.ex').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
-  const ex=EX[k];$('camhint').innerHTML=ex.hint;renderShots();
+  const ex=EX[k];$('camhint').innerHTML=(ex.hint||'').split('. ')[0].replace(/\.?$/,'.');renderShots();
   setGL();$('vselW').hidden=!(ex.views||ex.frontal);
   $('tips').innerHTML=ex.tips.map(([h,p])=>`<div class="tip"><h3>${h}</h3><p>${p}</p></div>`).join('');
   $('tipsTitle').textContent=ex.name+' 정확하게 재려면';$('anTitle').textContent=ex.name+' 분석';if(FLOW.includes(curTab))$('appTitle').textContent=ex.name;
@@ -1899,6 +1902,8 @@ const GA=()=>frontalOn()?FG:EX[EXK].gauges,MT=()=>frontalOn()?FM:EX[EXK].meter;
 function setGL(){GA().forEach((g,i)=>$('gl'+i).textContent=g[0]);$('mLabel').textContent=MT()[0];$('mMark').textContent=MT()[1]}
 function renderAll(){setGL();drawChart();renderReps();draw();renderBody();try{renderCompare();renderTrend();renderBodyBox()}catch(e){}}
 function renderBodyBox(){const ok=!!S.segs&&S.src!=='demo'&&S.reps&&S.reps.length,miss=SEGS.filter(k=>!(+PROF[k]>0));
+  if(ok&&miss.length===SEGS.length&&!S.bodyMsg&&!S.autoBody&&S.view==='side'){S.autoBody=1;$('bEst').onclick();
+    if(SEGS.some(k=>+PROF[k]>0)){S.bodyMsg='이 영상에서 몸 비율을 재서 저장해 두었어요. 다음 영상부터 이 비율로 판정해요. 줄자로 잰 값이 있으면 나 탭의 내 몸 비율에서 고칠 수 있어요.';return renderBodyBox()}}
   $('bodyBox').hidden=!ok||(!miss.length&&!S.bodyMsg);if($('bodyBox').hidden)return;
   $('bSave2').hidden=!miss.length||!!S.bodyMsg;
   $('bodyMsg').textContent=S.bodyMsg||`${miss.map(k=>SEGN[k]).join(', ')} 길이가 아직 저장되지 않았습니다. 이번 판정에는 이 영상에서 잰 비율을 썼습니다. 저장해 두면 다음 영상부터 같은 비율로 판정합니다. 줄자로 잰 값이 있으면 방법 화면에서 고칠 수 있습니다.`}
@@ -2132,8 +2137,9 @@ function aniStep(){if(!aniK||$('ani').hidden)return;const ph=((performance.now()
 $('aniClose').onclick=()=>{$('ani').hidden=true;aniK=null;cancelAnimationFrame(aniRaf)};
 $('ani').addEventListener('click',e=>{if(e.target===$('ani'))$('aniClose').click()});
 document.addEventListener('click',e=>{const pl=e.target.closest('[data-ani]');if(pl){e.stopPropagation();e.preventDefault();aniOpen(pl.dataset.ani);return}
-  const sv=e.target.closest('svg.xpic[data-k]');if(!sv||sv.closest('.pk,.rtc,#aniPic'))return;e.stopPropagation();aniOpen(sv.dataset.k)},true);
-$('pkQ').oninput=renderPicker;$('pkClose').onclick=()=>{$('picker').hidden=true;pickCb=null};
+  const sv=e.target.closest('svg.xpic[data-k]');if(!sv||sv.closest('.pk,.rtc,.ex,#aniPic'))return;e.stopPropagation();aniOpen(sv.dataset.k)},true);
+$('pkQ').oninput=renderPicker;
+document.querySelectorAll('#exs .ex').forEach(b=>b.insertAdjacentHTML('afterbegin',exPic(b.dataset.k)));$('pkClose').onclick=()=>{$('picker').hidden=true;pickCb=null};
 
 // ---------- routine browser and detail ----------
 let rdId=null;
@@ -2202,7 +2208,7 @@ function renderRw(){const w=CU().wo;if(!w){setTab('rt');return}
     <p class="wn">목표 ${it.sets.length}세트 × ${it.goal}회${L?', 지난번 '+L.map(s=>s.kg+'kg×'+s.reps).join(' '):''}</p>
     <div class="srow hd"><span>세트</span><span>지난번</span><span>kg</span><span>회</span><span></span></div>
     ${it.sets.map((s,si)=>`<div class="srow${s.done?' done':''}"><span class="num">${si+1}</span><span class="prev">${L&&L[si]?L[si].kg+'×'+L[si].reps:'-'}</span><input type="number" inputmode="decimal" min="0" max="500" step="0.5" value="${s.kg}" data-kg="${ii},${si}" aria-label="${si+1}세트 무게"><input type="number" inputmode="numeric" min="0" max="100" value="${s.reps}" data-rp="${ii},${si}" aria-label="${si+1}세트 횟수"><button type="button" data-ok="${ii},${si}" aria-label="${si+1}세트 완료" aria-pressed="${s.done}">✓</button></div>`).join('')}
-    <button type="button" class="wadd" data-addset="${ii}">+ 세트 추가</button></div>`}).join('');
+    <div class="setops"><button type="button" class="wadd" data-rmset="${ii}"${it.sets.length<2?' disabled':''}>− 세트 빼기</button><button type="button" class="wadd" data-addset="${ii}">+ 세트 추가</button></div></div>`}).join('');
   $('rwRest').innerHTML=[60,90,120,180].map(v=>`<button type="button" data-rs="${v}" aria-pressed="${w.rest===v}">${fmtT(v)}</button>`).join('');
   $('rwRest').querySelectorAll('button').forEach(b=>b.onclick=()=>{w.rest=+b.dataset.rs;saveUsers();restStart(w.rest);renderRw()});
   const W=$('rwList'),ix=v=>v.split(',').map(Number);
@@ -2211,6 +2217,7 @@ function renderRw(){const w=CU().wo;if(!w){setTab('rt');return}
   W.querySelectorAll('[data-rp]').forEach(e=>e.onchange=()=>{const[a,b]=ix(e.dataset.rp),v=parseInt(e.value);w.items[a].sets[b].reps=v>=0&&v<=100?v:'';saveUsers()});
   W.querySelectorAll('[data-ok]').forEach(e=>e.onclick=()=>{const[a,b]=ix(e.dataset.ok),s=w.items[a].sets[b];s.done=!s.done;saveUsers();
     if(s.done){try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}restStart(w.rest)}const y=scrollY;renderRw();scrollTo(0,y)});
+  W.querySelectorAll('[data-rmset]').forEach(e=>e.onclick=()=>{const it=w.items[+e.dataset.rmset];if(it.sets.length<2)return;let j=it.sets.map(s=>s.done).lastIndexOf(false);if(j<0)j=it.sets.length-1;it.sets.splice(j,1);saveUsers();const y=scrollY;renderRw();scrollTo(0,y)});
   W.querySelectorAll('[data-addset]').forEach(e=>e.onclick=()=>{const it=w.items[+e.dataset.addset],l=it.sets[it.sets.length-1];it.sets.push({kg:l?l.kg:'',reps:l?l.reps:it.goal,done:false});saveUsers();const y=scrollY;renderRw();scrollTo(0,y)});
   W.querySelectorAll('[data-mv]').forEach(e=>e.onclick=()=>{const[a,d]=ix(e.dataset.mv),b=a+d;if(b<0||b>=w.items.length)return;[w.items[a],w.items[b]]=[w.items[b],w.items[a]];saveUsers();renderRw()});
   W.querySelectorAll('[data-rmx]').forEach(e=>e.onclick=()=>{if(!confirm(LIBN(w.items[+e.dataset.rmx].ex)+'을(를) 오늘 운동에서 뺄까요?'))return;w.items.splice(+e.dataset.rmx,1);saveUsers();renderRw()});
@@ -2235,7 +2242,9 @@ function rtPlan(){const u=CU(),p=u.plan;if(!p||!rtGet(p.rid))return null;const r
 function rtNext(){const pl=rtPlan();if(pl)return pl;const W=CU().wlog||[],l=W.find(x=>rtGet(x.rid));if(!l)return null;const r=rtGet(l.rid);return{r,di:(l.day+1)%r.days.length}}
 function planSet(id){const u=CU();if(woStart(id,0)){u.plan={rid:id,at:Date.now()-1000};saveUsers()}}
 function renderRtHome(){const u=CU(),nx=rtNext();
-  if(u.wo){$('hRtBody').innerHTML=`<p style="margin:0 0 10px">${escH(u.wo.name)} 진행 중</p><div class="rbtns"><button type="button" class="go" id="hRtGo">이어서 하기</button></div>`;$('hRtGo').onclick=()=>setTab('rw');return}
+  if(u.wo){const w=u.wo,dn=w.items.reduce((a,i)=>a+i.sets.filter(x=>x.done).length,0),al=w.items.reduce((a,i)=>a+i.sets.length,0),nx=w.items.find(i=>i.sets.some(x=>!x.done)),mn=Math.max(1,Math.round((Date.now()-w.at)/60000));
+    $('hRtBody').innerHTML=`<p class="note" style="margin:0 0 6px">하다 만 운동이 있어요</p><p style="margin:0 0 4px"><b>${escH(w.name)}</b></p><p class="note" style="margin:0 0 8px">${mn<120?mn+'분 전에 시작':'어제 이전에 시작'}, 세트 ${dn}/${al} 끝${nx?`, 다음은 ${escH(LIBN(nx.ex))}`:''}</p><div class="wkbar">${w.items.map(i=>`<i class="${i.sets.every(x=>x.done)?'on':''}"></i>`).join('')}</div><div class="rbtns"><button type="button" class="go" id="hRtGo">${dn?'이어서 운동하기':'운동 시작하기'}</button><button type="button" id="hRtEnd">${dn?'여기까지 저장':'취소'}</button></div>`;
+    $('hRtGo').onclick=()=>setTab('rw');$('hRtEnd').onclick=()=>{if(dn){setTab('rw');$('rwDone').click()}else if(confirm('이 운동을 취소할까요?')){delete u.wo;saveUsers();renderRtHome();if(typeof woBar==='function')woBar()}};return}
   if(nx){const d=nx.r.days[nx.di];$('hRtBody').innerHTML=`${nx.f?`<p class="note" style="margin:0 0 6px">이번 주 루틴, ${nx.wk}/${nx.f}번 했어요</p><div class="wkbar">${Array.from({length:nx.f},(_,i)=>`<i class="${i<nx.wk?'on':''}"></i>`).join('')}</div>`:''}<p style="margin:0 0 4px"><b>${escH(nx.r.n)}${nx.r.days.length>1?' '+escH(d.n):''}</b></p><p class="note" style="margin:0 0 10px">${d.it.map(i=>escH(LIBN(i[0]))).join(', ')}</p><div class="rbtns"><button type="button" class="go" id="hRtGo">시작</button></div>`;$('hRtGo').onclick=()=>woStart(nx.r.id,nx.di);return}
   const b=[...RTB].sort((a,c)=>rtFit(c)-rtFit(a))[0];
   $('hRtBody').innerHTML=`<p class="note" style="margin:0 0 6px">내 목표에 맞는 추천</p><p style="margin:0 0 10px"><b>${escH(b.n)}</b>, ${escH(b.freq)}</p><div class="rbtns"><button type="button" class="go" id="hRtGo">${b.days.length>1?escH(b.days[0].n)+' ':''}시작</button><button type="button" id="hRtSee">다른 루틴 보기</button></div>`;
@@ -2283,10 +2292,14 @@ function rackSVG(){  // seen from above: four posts, lifter between, phone 45 de
    <rect class="sp-ph" x="36" y="122" width="12" height="7" rx="1.5" transform="rotate(-40 42 125)"/>
    <text class="sp-t" x="150" y="16" text-anchor="middle">위에서 본 모습</text><text class="sp-t" x="150" y="128" text-anchor="middle">앞</text>
    <text class="sp-t" x="14" y="150">약 45°, 2~3m</text></svg><p>랙이나 스미스 안에서는 비스듬히 앞쪽, 기둥 사이로</p>`}
-function renderShots(){const ex=EX[EXK],dir=/<b>([^<]+)<\/b>/.exec(ex.hint||''),d=dir?dir[1]:'옆에서';
-  $('shots').innerHTML=`<div class="shead"><b>이렇게 두면 돼요</b><span>${d}, 2~3m, 허리보다 낮게</span></div><div class="srow3">${['floor','bench','friend'].map(k=>`<figure>${shotSVG(k)}</figure>`).join('')}</div>
-   <div class="srow3 one"><figure>${rackSVG()}</figure><figure class="rtxt"><p><b>기구 안에서 찍을 때</b></p><p>정옆에서 찍으면 기둥이 다리를 가려 점이 엉뚱하게 잡힙니다. 기둥 사이 빈 곳으로 몸이 다 보이게, 앞쪽으로 45° 정도 돌아가서 찍으세요. 각도는 몇 도 달라질 수 있지만 횟수와 점은 훨씬 정확해집니다.</p></figure></div>
-   <p class="note" style="margin:6px 0 0">머리부터 발끝까지 화면에 들어오게. 폰이 허리보다 높으면 깊이와 몸통 각도가 몇 도 달라질 수 있습니다.</p>`}
+let shotK='floor';
+const SHOTS=[['floor','바닥에 세우기','물병이나 가방에 기대어 바닥에 세워요.'],['bench','벤치 위','벤치나 원판 위에 눕혀 세워요.'],['friend','친구가 들기','친구가 쪼그려 앉아 허리 아래에서 들어요.'],['rack','랙 안에서','기둥이 다리를 가리지 않게 앞쪽 45°에서, 기둥 사이로 찍어요.']];
+function renderShots(){const ex=EX[EXK],dir=/<b>([^<]+)<\/b>/.exec(ex.hint||''),d=dir?dir[1]:'옆에서',S3=SHOTS.find(x=>x[0]===shotK)||SHOTS[0];
+  $('shots').innerHTML=`<div class="shead"><b>폰 두는 법</b><span>${d}, 2~3m, 허리보다 낮게</span></div>
+   <div class="schips">${SHOTS.map(([k,n])=>`<button type="button" data-sk="${k}" aria-pressed="${k===S3[0]}">${n}</button>`).join('')}</div>
+   <figure class="sbig">${S3[0]==='rack'?rackSVG():shotSVG(S3[0]).replace(/<p>.*<\/p>$/,'')}<figcaption>${S3[2]}</figcaption></figure>
+   <p class="note" style="margin:8px 0 0">머리부터 발끝까지 화면에 다 들어오게 찍어 주세요.</p>`;
+  $('shots').querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{shotK=b.dataset.sk;renderShots()})}
 // ---------- feedback to the operator ----------
 let fbK='idea';const fbDev=()=>/iPhone|iPad/.test(navigator.userAgent)?'iOS':/Android/.test(navigator.userAgent)?'Android':'기타';
 function openFb(fromRes){$('fbEx').innerHTML='<option value="">운동과 관련 없음</option>'+Object.keys(EX).map(k=>`<option value="${k}">${EX[k].name}</option>`).join('');$('fbEx').value=fromRes||curTab==='res'?EXK:'';
