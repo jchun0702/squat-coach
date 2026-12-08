@@ -1574,14 +1574,14 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.14';
+const APP_VER='2.14.1';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let anonId=store.get('anonId');if(!anonId){anonId='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);store.set('anonId',anonId)}
 let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',consentV=store.get('consentV'),sid=null,sendTimer=null;
-function showConsent(){if(!DATA_URL||embedded)return;$('cBody').checked=bodyOk&&consentV==='2';$('cNew').hidden=!(consent==='yes'&&consentV!=='2');$('consent').hidden=false}
+function showConsent(){if(!DATA_URL||embedded||INST)return;$('cBody').checked=bodyOk&&consentV==='2';$('cNew').hidden=!(consent==='yes'&&consentV!=='2');$('consent').hidden=false}
 function renderData(){if(!DATA_URL||embedded)return;$('dataSec').hidden=false;
   $('dataState').textContent=(consent==='yes'?'익명 기록을 보내고 있습니다'+(bodyOk?(consentV==='2'?' (신체 정보 포함).':' (체형 비율 포함).'):' (신체 정보 제외).'):'익명 기록을 보내지 않습니다.')+' 익명 기기 번호: '+anonId}
 $('cYes').addEventListener('click',()=>setTimeout(showHowto,300));$('cNo').addEventListener('click',()=>setTimeout(showHowto,300));
@@ -2258,6 +2258,9 @@ $('instTog').onchange=e=>{if(e.target.checked){if(!confirm('기관 모드를 켤
   else{if(!confirm('기관 모드를 끌까요? 이번 세션 기록은 모두 지워집니다.')){e.target.checked=true;return}try{sessionStorage.removeItem('users')}catch(x){}store.set('inst','0')}location.reload()};
 $('instEnd').onclick=()=>{if(!confirm('세션을 끝낼까요? 이번 세션의 기록이 모두 지워집니다.'))return;try{sessionStorage.removeItem('users')}catch(x){}location.reload()};
 if(EASY)setTimeout(()=>{document.querySelectorAll('#exs .ex').forEach(b=>{if(!EASYK.includes(b.dataset.k))b.remove()});EASYK.forEach(k=>{const b=document.querySelector(`#exs .ex[data-k=${k}]`);if(b)$('exs').appendChild(b)});if(!EASYK.includes(EXK))setExercise('bwsquat')},0)
+if(EASY){$('hTitle').textContent='이렇게 써요';
+  document.querySelector('#howto ol').innerHTML='<li><b>운동 고르기</b>: 맨몸 스쿼트, 의자에서 일어서기, 벽 푸시업 중 하나를 눌러요.</li><li><b>방법 보기</b>: 그림과 순서를 보고 한 번 따라 해 봐요.</li><li><b>찍기</b>: 폰을 옆에 세우고 "실시간 분석"을 눌러요. 머리부터 발끝까지 화면에 나오게 해요.</li><li><b>결과</b>: 횟수와 고칠 점 하나를 말과 글로 알려 줘요.</li>';
+  const g=document.querySelector('#howto a[href="guide.html"]');if(g){g.href='care.html';g.textContent='직원용 안내'}}
 let safeOk=false,safeNext=null;
 function needSafe(go){if(safeOk||!(EASY||INST))return false;safeNext=go;$('safe').hidden=false;return true}
 $('safeOk').onclick=()=>{safeOk=true;$('safe').hidden=true;const f=safeNext;safeNext=null;if(f)f()};
@@ -2598,8 +2601,8 @@ if(!EX[EXK])EXK='squat';
 $('ver').textContent='버전 '+APP_VER+(navigator.standalone||matchMedia('(display-mode: standalone)').matches?' (홈 화면 앱)':'');
 if('serviceWorker' in navigator){let reloaded=false;const hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloaded||S.src==='video'||S.src==='review'||stream||!$('tprog').hidden)return;reloaded=true;location.reload()})}
 renderUsers();
-renderData();syncTop();if(DATA_URL&&!embedded&&(consent==null||(consent==='yes'&&consentV!=='2')))setTimeout(showConsent,1200);else if(!embedded)setTimeout(showHowto,800);  // ask again once: version 2 sends more items
-setExercise(EXK);setTab(PROF.goal?'home':'goal');requestAnimationFrame(loop);
+renderData();syncTop();if(DATA_URL&&!embedded&&!INST&&(consent==null||(consent==='yes'&&consentV!=='2')))setTimeout(showConsent,1200);else if(!embedded)setTimeout(showHowto,800);  // ask again once: version 2 sends more items
+setExercise(EASY&&!EASYK.includes(EXK)?'bwsquat':EXK);setTab(EASY?'pick':PROF.goal?'home':'goal');requestAnimationFrame(loop);
 }
 </script>
 </body></html>
