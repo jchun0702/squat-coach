@@ -238,6 +238,9 @@ input,textarea,select,.rules,.srcs{-webkit-user-select:text;user-select:text}
 @media(max-width:600px){[data-tab] .btns>.btn,[data-tab] .btns>label.btn{flex:1 1 calc(50% - 4px)}}
 .card{background:var(--panel);border-radius:18px;padding:16px;margin-bottom:12px}
 .card .chd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.card .chd b{font-size:17px}.card .chd span{font-size:13px;color:var(--mute)}
+.mbox{max-height:90vh;overflow-y:auto}.mq{margin:14px 0 6px;font-size:15px}.mq small{font-weight:400;color:var(--mute)}.cdin{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-top:6px}.cdin input{font:16px "IBM Plex Sans KR",sans-serif;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.hcd{display:block;margin:10px auto 0}.cdl .x{float:right;border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer}.cal button.cd{position:relative}.cal button.cd::before{content:'';position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:3px;border-radius:50%;background:var(--blue)}.cal button.cd.wo::after{margin-left:-6px}
+.bpsteps{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.5}#bpCv{display:block;max-width:100%;max-height:46vh;margin:10px auto;border-radius:12px}.bptab{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;font-size:15px;margin:6px 0}.bptab span{color:var(--mute);font-size:13px;align-self:center}.bptab b.num{text-align:right}
 .lnk{border:0;background:none;color:var(--red);font:600 14px "IBM Plex Sans KR",sans-serif;cursor:pointer;padding:4px}
 .hero{display:grid;gap:6px;padding:4px 0 16px}.hero small{color:var(--mute);font-size:14px}.hero strong{font-size:26px;line-height:1.3;letter-spacing:-.02em;margin-bottom:8px}
 .qex{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:4px}.qex button{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:99px;border:0;background:var(--panel);color:var(--ink);font:600 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}
@@ -403,7 +406,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
 <nav class="tabbar" id="tabbar" aria-label="화면"><button type="button" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></button><button type="button" data-t="flow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm8 3.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><span>분석</span></button><button type="button" data-t="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"/></svg><span>기록</span></button><button type="button" data-t="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0"/></svg><span>나</span></button></nav>
 
 <section class="band wrap" data-tab="home" hidden>
-  <div class="hero"><small id="hDate"></small><strong id="hHello">오늘도 좋은 자세로</strong><button class="btn pri big" type="button" id="hStart">자세 분석 시작</button><button class="btn big" type="button" id="hRt" style="margin-top:8px">루틴으로 운동하기</button></div>
+  <div class="hero"><small id="hDate"></small><strong id="hHello">오늘도 좋은 자세로</strong><button class="btn pri big" type="button" id="hStart">자세 분석 시작</button><button class="btn big" type="button" id="hRt" style="margin-top:8px">루틴으로 운동하기</button><button class="lnk hcd" type="button" id="hCd">+ 유산소만 기록하기</button></div>
   <div class="card" id="hRtCard"><div class="chd"><b>오늘의 루틴</b><button class="lnk" type="button" id="hRtAll">모든 루틴</button></div><div id="hRtBody"></div></div>
   <div class="card"><div class="chd"><b>이번 주</b><span id="hWeekN"></span></div><div class="week" id="hWeek"></div></div>
   <div class="card"><div class="chd"><b>이번 주 쓴 부위</b><span>분석한 운동의 주동근</span></div><div class="mini" id="hMap"></div><p class="note" id="hMapNote"></p></div>
@@ -413,7 +416,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
 
 <section class="band wrap" data-tab="log" hidden>
   <div class="card"><div class="chd"><button class="lnk" type="button" id="cPrev" aria-label="지난달">〈</button><b id="cTitle2"></b><button class="lnk" type="button" id="cNext" aria-label="다음달">〉</button></div><div class="cal" id="cal"></div></div>
-  <div class="card"><div class="chd"><b id="woTitle">운동 일지</b><button class="lnk" type="button" id="woGo">루틴</button></div><div id="woList"></div></div>
+  <div class="card"><div class="chd"><b id="woTitle">운동 일지</b><span><button class="lnk" type="button" id="woCd">+ 유산소</button><button class="lnk" type="button" id="woGo">루틴</button></span></div><div id="woList"></div></div>
   <div class="card"><div class="chd"><b id="dayTitle">최근 분석</b></div><div id="dayList"></div></div>
   <div class="card"><div class="chd"><b>운동별 변화</b><span>좋음 비율, 최근 4주와 그 전 4주</span></div><div id="exTrend"></div></div>
 </section>
@@ -500,7 +503,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
       <label>위팔 (어깨~팔꿈치)<input id="b_uarm" type="number" inputmode="decimal" placeholder="cm"></label>
       <label>아래팔 (팔꿈치~손목)<input id="b_farm" type="number" inputmode="decimal" placeholder="cm"></label>
     </div>
-    <div class="btns" style="margin-top:10px"><button class="btn" id="bEst" type="button">영상에서 추정</button><button class="btn" id="bClear" type="button">지우기</button></div>
+    <div class="btns" style="margin-top:10px"><button class="btn pri" id="bPhoto" type="button">사진 한 장으로 재기</button><button class="btn" id="bEst" type="button">영상에서 추정</button><button class="btn" id="bClear" type="button">지우기</button></div>
     <div class="bform" style="margin-top:10px">
       <label>나이대<select id="b_age"><option value="">선택 안 함</option><option>14~19</option><option>20대</option><option>30대</option><option>40대</option><option>50대</option><option>60대 이상</option></select></label>
       <label>성별<select id="b_sex"><option value="">선택 안 함</option><option value="m">남성</option><option value="f">여성</option></select></label>
@@ -637,6 +640,27 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
   </div>
 </div>
 
+<div class="consent" id="cdm" hidden role="dialog" aria-labelledby="cdT"><div class="cbox mbox">
+  <div class="pkhd"><h3 id="cdT">유산소 기록</h3><button class="btn" type="button" id="cdClose">닫기</button></div>
+  <p class="note" style="margin:4px 0 0">루틴이나 자세 분석 없이 유산소만 남겨요.</p>
+  <h4 class="mq">종류</h4><div class="schips" id="cdType"></div>
+  <h4 class="mq">시간</h4><div class="schips" id="cdMinQ"></div><label class="cdin">직접 넣기 (분)<input id="cdMin" type="number" inputmode="numeric" min="1" max="600"></label>
+  <div id="cdKmW"><h4 class="mq">거리 <small>(넣지 않아도 돼요)</small></h4><label class="cdin">km<input id="cdKm" type="number" inputmode="decimal" min="0" max="300" step="0.1"></label></div>
+  <h4 class="mq">얼마나 힘들었나요</h4><div class="schips" id="cdFeel"></div>
+  <h4 class="mq">날짜</h4><label class="cdin"><input id="cdDate" type="date"></label>
+  <p class="note" id="cdMsg" style="margin:8px 0 0"></p>
+  <button class="btn pri big" type="button" id="cdSave" style="margin-top:8px">저장</button>
+</div></div>
+<div class="consent" id="bph" hidden role="dialog" aria-labelledby="bpT"><div class="cbox mbox">
+  <div class="pkhd"><h3 id="bpT">사진 한 장으로 몸 비율 재기</h3><button class="btn" type="button" id="bpClose">닫기</button></div>
+  <ol class="bpsteps"><li>키를 넣어요.</li><li>앞에서, 머리부터 발끝까지 다 나오게 똑바로 선 사진을 찍어요. 팔은 몸 옆에 편하게 내려요.</li><li>몸에 붙는 옷이면 더 정확해요. 사진은 폰 밖으로 나가지 않아요.</li></ol>
+  <label class="cdin">키 (cm)<input id="bpH" type="number" inputmode="decimal" min="120" max="230" placeholder="예: 175"></label>
+  <div class="btns" style="margin-top:10px"><label class="btn pri" for="bpFile" id="bpPick">사진 찍기 또는 고르기</label><input id="bpFile" type="file" accept="image/*" hidden></div>
+  <p class="note" id="bpMsg" style="margin:8px 0 0"></p>
+  <canvas id="bpCv" hidden></canvas>
+  <div id="bpRes" hidden><div class="bptab" id="bpTab"></div><ul class="bread" id="bpRead"></ul>
+  <button class="btn pri big" type="button" id="bpSave">내 몸 비율로 저장</button></div>
+</div></div>
 <div class="consent" id="fbm" hidden role="dialog" aria-labelledby="fbT">
   <div class="cbox">
     <h3 id="fbT">의견 보내기</h3>
@@ -1471,7 +1495,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.11';
+const APP_VER='2.12';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -2141,6 +2165,61 @@ document.addEventListener('click',e=>{const pl=e.target.closest('[data-ani]');if
 $('pkQ').oninput=renderPicker;
 document.querySelectorAll('#exs .ex').forEach(b=>b.insertAdjacentHTML('afterbegin',exPic(b.dataset.k)));$('pkClose').onclick=()=>{$('picker').hidden=true;pickCb=null};
 
+// ---------- cardio only: no routine, no camera ----------
+const CDT=[['walk','걷기',1],['run','러닝',1],['bike','실내 자전거',1],['row','로잉 머신',1],['stair','계단 오르기 (스텝밀)',0],['rope','줄넘기',0],['swim','수영',1],['etc','기타',0]];
+const CDF=[['easy','편하게'],['mid','적당히'],['hard','힘들게']];
+let cdS={t:'run',f:'mid'};
+const cdN=k=>(CDT.find(x=>x[0]===k)||CDT[7])[1];
+function cdOpen(){cdS={t:cdS.t,f:'mid'};$('cdMin').value='';$('cdKm').value='';$('cdMsg').textContent='';
+  const d=new Date();$('cdDate').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;$('cdDate').max=$('cdDate').value;cdRender();$('cdm').hidden=false}
+function cdRender(){const ch=(id,L,cur,f)=>{$(id).innerHTML=L.map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{f(b.dataset.v);cdRender()})};
+  ch('cdType',CDT,cdS.t,v=>cdS.t=v);ch('cdFeel',CDF,cdS.f,v=>cdS.f=v);
+  ch('cdMinQ',[10,20,30,45,60].map(m=>[String(m),m+'분']),$('cdMin').value,v=>$('cdMin').value=v);
+  $('cdKmW').hidden=!(CDT.find(x=>x[0]===cdS.t)||[])[2]}
+$('cdMin').oninput=cdRender;
+$('cdSave').onclick=()=>{const m=Math.round(+$('cdMin').value),km=+$('cdKm').value||0;
+  if(!(m>=1&&m<=600)){$('cdMsg').textContent='시간을 골라 주세요.';return}
+  const dv=$('cdDate').value.split('-').map(Number),now=new Date();let at=now.getTime();
+  if(dv.length===3){const d=new Date(dv[0],dv[1]-1,dv[2],now.getHours(),now.getMinutes());at=Math.min(d.getTime(),now.getTime())}
+  const u=CU();u.cardio=u.cardio||[];u.cardio.push({id:'c'+Date.now().toString(36),at,t:cdS.t,min:m,km:$('cdKmW').hidden?0:Math.round(km*10)/10,f:cdS.f});
+  u.cardio.sort((a,b)=>b.at-a.at);if(u.cardio.length>500)u.cardio.length=500;saveUsers();$('cdm').hidden=true;
+  try{renderLog()}catch(e){}try{renderMe()}catch(e){}if(typeof toast==='function')toast('유산소를 기록했어요');};
+$('cdClose').onclick=()=>{$('cdm').hidden=true};$('hCd').onclick=cdOpen;$('woCd').onclick=cdOpen;
+function cdLine(c){const d=new Date(c.at);return `<div class="wsum cdl"><b>유산소: ${escH(cdN(c.t))}</b><button type="button" class="x" data-cdel="${c.id}">지우기</button><span>${d.getMonth()+1}월 ${d.getDate()}일, ${c.min}분${c.km?', '+c.km+'km':''}, ${(CDF.find(x=>x[0]===c.f)||CDF[1])[1]}</span></div>`}
+// ---------- body proportions from one standing photo ----------
+$('bPhoto').onclick=()=>{$('bpH').value=PROF.H||'';$('bpMsg').textContent='';$('bpCv').hidden=true;$('bpRes').hidden=true;$('bph').hidden=false};
+$('bpClose').onclick=()=>{$('bph').hidden=true};
+let bpEst=null;
+$('bpFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const H=+$('bpH').value,msg=t=>$('bpMsg').textContent=t;
+  if(!(H>=120&&H<=230)){msg('먼저 키를 120~230cm 사이로 넣어 주세요.');$('bpH').focus();return}
+  $('bpRes').hidden=true;msg('사진에서 관절을 찾는 중이에요...');
+  try{const img=new Image();img.src=URL.createObjectURL(f);await img.decode();
+    const k=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*k),h=Math.round(img.naturalHeight*k),cv=$('bpCv');cv.width=w;cv.height=h;
+    const c=cv.getContext('2d');c.drawImage(img,0,0,w,h);URL.revokeObjectURL(img.src);cv.hidden=false;
+    const lm=await getLandmarker();LTS=Math.max(LTS+1,Math.round(performance.now()));const res=lm.detectForVideo(cv,LTS),p=res.landmarks&&res.landmarks[0];
+    if(!p){msg('사람을 찾지 못했어요. 몸 전체가 크게 나오게 다시 찍어 주세요.');return}
+    const L=toLm(p),P=q=>({x:L[q].x*w,y:L[q].y*h}),ok=q=>L[q].v>=.5,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+    const foot=['lhe','rhe','lft','rft','lan','ran'].filter(ok);
+    if(!ok('nose')||foot.length<2||L.nose.y<0||Math.max(...foot.map(q=>L[q].y))>1.02){msg('머리부터 발끝까지 다 나온 사진이 필요해요. 조금 멀리서 다시 찍어 주세요.');return}
+    const sk=(q,b)=>['l','r'].filter(s=>ok(s+q)&&ok(s+b)).map(s=>D(P(s+q),P(s+b)));
+    const px={trunk:sk('sh','hip'),thigh:sk('hip','kn'),shank:sk('kn','an'),uarm:sk('sh','el'),farm:sk('el','wr')};
+    const footY=Math.max(...foot.map(q=>P(q).y)),pxH=(footY-P('nose').y)/.905;  // the nose sits at about 90% of standing height
+    const legs=px.thigh.concat(px.shank);if(P('lkn').y<P('lhip').y||!legs.length){msg('똑바로 선 사진으로 다시 해 주세요.');return}
+    const est={};SEGS.forEach(s=>{if(px[s].length)est[s]=Math.round(Math.max(...px[s])/pxH*H*2)/2});
+    const bad=badSegs(est,H);bad.forEach(s=>delete est[s]);
+    // draw the found points so the person can check them
+    c.lineWidth=Math.max(2,w/180);c.strokeStyle='#ff4d55';c.fillStyle='#fff';
+    ['l','r'].forEach(s=>{[['sh','el','wr'],['sh','hip','kn','an']].forEach(ch=>{const v=ch.filter(q=>ok(s+q));if(v.length<2)return;c.beginPath();v.forEach((q,i)=>{const a=P(s+q);i?c.lineTo(a.x,a.y):c.moveTo(a.x,a.y)});c.stroke()});
+      ['sh','el','wr','hip','kn','an'].forEach(q=>{if(!ok(s+q))return;const a=P(s+q);c.beginPath();c.arc(a.x,a.y,c.lineWidth*1.6,0,7);c.fill();c.stroke()})});
+    if(Object.keys(est).length<2){msg('관절이 잘 안 보여서 재지 못했어요. 몸에 붙는 옷을 입고 앞에서 다시 찍어 주세요.');return}
+    bpEst={H,est};const cmp=(v,s)=>v>s*1.06?'긴 편':v<s*.94?'짧은 편':'보통';
+    $('bpTab').innerHTML=SEGS.map(s=>est[s]?`<b>${SEGN[s]}</b><span>${cmp(est[s],STD[s]*H)} (보통 ${Math.round(STD[s]*H)}cm)</span><b class="num">${est[s]}cm</b>`:`<b>${SEGN[s]}</b><span>사진에서 잘 안 보였어요</span><b>-</b>`).join('');
+    $('bpRead').innerHTML='';$('bpSave').disabled=false;$('bpSave').textContent='내 몸 비율로 저장';$('bpRes').hidden=false;
+    msg('빨간 점이 관절 자리와 맞는지 보세요. 많이 어긋나면 다시 찍는 게 좋아요.')}
+  catch(err){msg('사진을 읽지 못했어요. 다른 사진으로 해 보세요.')}};
+$('bpSave').onclick=()=>{if(!bpEst)return;PROF.H=bpEst.H;Object.assign(PROF,bpEst.est);saveProf();try{analyse()}catch(e){}renderAll();try{queueSend()}catch(e){}
+  $('bodySrc').textContent='사진에서 잰 길이를 저장했어요. 자세 판정 기준이 이 비율에 맞춰집니다.';
+  $('bpRead').innerHTML=$('bodyRead').innerHTML;$('bpSave').disabled=true;$('bpSave').textContent='저장했어요';$('bpMsg').textContent='저장했어요. 아래는 내 체형이 운동에 주는 영향이에요.'};
 // ---------- routine browser and detail ----------
 let rdId=null;
 function rtCard(r,mine){const fit=!mine&&rtFit(r)>=2,ex=[...new Set(r.days.flatMap(d=>d.it.map(i=>i[0])))],n=r.days.reduce((a,d)=>a+d.it.length,0);
@@ -2232,9 +2311,10 @@ $('rwDone').onclick=()=>{const u=CU(),w=u.wo;if(!w)return;
   u.wo=null;saveUsers();restStop();calSel=d0(Date.now());calM=(()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()})();setTab('log')};
 function woLine(w){const d=new Date(w.at),vol=Math.round(w.items.reduce((a,i)=>a+i.sets.reduce((b,s)=>b+s.kg*s.reps,0),0)),min=Math.max(1,Math.round(((w.end||w.at)-w.at)/6e4));
   return `<div class="wsum"><b>${escH(w.name)}</b><span>${d.getMonth()+1}월 ${d.getDate()}일, ${min}분, 총 ${vol.toLocaleString()}kg</span><span>${w.items.map(i=>`${escH(LIBN(i.ex))} ${i.sets.map(s=>s.kg+'×'+s.reps).join(' ')}`).join('<br>')}</span>${w.pr&&w.pr.length?`<span class="pr">새 최고 기록: ${w.pr.map(k=>escH(LIBN(k))).join(', ')}</span>`:''}</div>`}
-function renderWoLog(){const W=CU().wlog||[],L=calSel?W.filter(x=>x.at>=calSel&&x.at<calSel+DAY):W.slice(0,5);
+function renderWoLog(){const A=[...(CU().wlog||[]),...(CU().cardio||[]).map(c=>({...c,cd:1}))].sort((a,b)=>b.at-a.at),L=calSel?A.filter(x=>x.at>=calSel&&x.at<calSel+DAY):A.slice(0,6);
   $('woTitle').textContent=calSel?'그날 운동 일지':'운동 일지';
-  $('woList').innerHTML=L.length?L.map(woLine).join(''):`<p class="note" style="margin:0">${calSel?'이 날은 루틴 기록이 없어요.':'루틴으로 운동하면 세트마다 무게와 횟수가 여기 쌓입니다.'}</p>`}
+  $('woList').innerHTML=L.length?L.map(x=>x.cd?cdLine(x):woLine(x)).join(''):`<p class="note" style="margin:0">${calSel?'이 날은 운동 기록이 없어요.':'루틴으로 운동하거나 유산소를 기록하면 여기 쌓입니다.'}</p>`;
+  $('woList').querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{if(!confirm('이 유산소 기록을 지울까요?'))return;const u=CU();u.cardio=(u.cardio||[]).filter(c=>c.id!==b.dataset.cdel);saveUsers();renderLog()})}
 $('woGo').onclick=()=>setTab('rt');
 // next day of the routine used last time, for the home card
 function rtPlan(){const u=CU(),p=u.plan;if(!p||!rtGet(p.rid))return null;const r=rtGet(p.rid),W=(u.wlog||[]).filter(x=>x.rid===p.rid);
@@ -2343,7 +2423,7 @@ function renderLog(){const h=CU().hist||[],y=Math.floor(calM/12),mo=calM%12,firs
   $('cTitle2').textContent=`${y}년 ${mo+1}월`;
   let c=[...'월화수목금토일'].map(n=>`<span class="dh">${n}</span>`).join('')+'<span></span>'.repeat(pad);
   for(let i=1;i<=days;i++){const t=new Date(y,mo,i).getTime(),L=h.filter(x=>x.at>=t&&x.at<t+DAY),g=L.length?L.reduce((a,x)=>a+goodOf(x),0)/L.length:0;
-    c+=`<button type="button" data-d="${t}" class="${L.length?(g>=.7?'ok':g>=.4?'mid':'bad'):''}${t===today?' today':''}${t===calSel?' sel':''}${(CU().wlog||[]).some(w=>w.at>=t&&w.at<t+DAY)?' wo':''}">${i}</button>`}
+    c+=`<button type="button" data-d="${t}" class="${L.length?(g>=.7?'ok':g>=.4?'mid':'bad'):''}${t===today?' today':''}${t===calSel?' sel':''}${(CU().wlog||[]).some(w=>w.at>=t&&w.at<t+DAY)?' wo':''}${(CU().cardio||[]).some(w=>w.at>=t&&w.at<t+DAY)?' cd':''}">${i}</button>`}
   $('cal').innerHTML=c;$('cal').querySelectorAll('button').forEach(b=>b.onclick=()=>{calSel=+b.dataset.d===calSel?null:+b.dataset.d;renderLog()});
   renderWoLog();
   const L=calSel?h.filter(x=>x.at>=calSel&&x.at<calSel+DAY):h.slice(0,10);
@@ -2356,10 +2436,10 @@ $('cPrev').onclick=()=>{calM--;calSel=null;renderLog()};$('cNext').onclick=()=>{
 function renderMe(){const u=CU();$('mUserN').textContent=u.name+` (사용자 ${USERS.list.length}명)`;
   $('pAva').textContent=(u.name||'나').trim().slice(0,1);$('pName').textContent=u.name;$('pGoal').textContent=goalLabel();
   const W=u.wlog||[],H=u.hist||[];$('pS1').textContent=H.length;$('pS2').textContent=W.length;
-  {const wk=new Set([...W,...H].map(x=>{const d=new Date(x.at);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}));let n=0,t=weekStart();if(!wk.has(t))t-=7*DAY;while(wk.has(t)){n++;t-=7*DAY}$('pS3').textContent=n}
+  {const wk=new Set([...W,...H,...(u.cardio||[])].map(x=>{const d=new Date(x.at);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}));let n=0,t=weekStart();if(!wk.has(t))t-=7*DAY;while(wk.has(t)){n++;t-=7*DAY}$('pS3').textContent=n}
   {const n=new Date(),m0=new Date(n.getFullYear(),n.getMonth(),1).getTime(),p0=new Date(n.getFullYear(),n.getMonth()-1,1).getTime(),vol=a=>a.reduce((t,w)=>t+w.items.reduce((x,i)=>x+i.sets.reduce((y,s)=>y+(+s.kg||0)*(+s.reps||0),0),0),0);
    const cm=W.filter(w=>w.at>=m0),pm=W.filter(w=>w.at>=p0&&w.at<Math.min(m0,p0+(n-m0))),v=Math.round(vol(cm)),pv=Math.round(vol(pm)),dv=v-pv,f=x=>x.toLocaleString('ko-KR');
-   $('pMonth').hidden=!cm.length&&!W.some(w=>w.at>=p0&&w.at<m0);$('pMonth').innerHTML=`<b>${n.getMonth()+1}월</b> 총 <b class="num">${f(v)}kg</b> 들어 올렸어요, 운동 ${cm.length}번${pm.length?`<span class="${dv>=0?'up':'dn'}">지난달 이맘때보다 ${dv>=0?'+':''}${f(dv)}kg</span>`:''}`}
+   const cdm=(u.cardio||[]).filter(c=>c.at>=m0).reduce((a,c)=>a+c.min,0);$('pMonth').hidden=!cm.length&&!cdm&&!W.some(w=>w.at>=p0&&w.at<m0);$('pMonth').innerHTML=!cm.length&&cdm?`<b>${n.getMonth()+1}월</b> 유산소 <b class="num">${f(cdm)}분</b> 했어요`:`<b>${n.getMonth()+1}월</b> 총 <b class="num">${f(v)}kg</b> 들어 올렸어요, 운동 ${cm.length}번${cdm?`, 유산소 ${f(cdm)}분`:''}${pm.length?`<span class="${dv>=0?'up':'dn'}">지난달 이맘때보다 ${dv>=0?'+':''}${f(dv)}kg</span>`:''}`}
   {const best={};W.forEach(w=>w.items.forEach(i=>i.sets.forEach(s=>{const v=e1rm(s.kg,s.reps);if(v>((best[i.ex]||{}).v||0))best[i.ex]={v,s,at:w.at}})));
    const L=Object.entries(best).sort((a,b)=>b[1].v-a[1].v).slice(0,5);$('pPrW').hidden=!L.length;
    $('pPr').innerHTML=L.map(([k,b])=>`<div class="rdi">${exPic(k)}<div><b>${escH(LIBN(k))}</b><span>${b.s.kg}kg × ${b.s.reps}회, ${new Date(b.at).getMonth()+1}월 ${new Date(b.at).getDate()}일</span></div><em class="num">${Math.round(b.v)}kg</em></div>`).join('')}
