@@ -246,6 +246,7 @@ input,textarea,select,.rules,.srcs{-webkit-user-select:text;user-select:text}
 .anl,.anr{margin:0;padding-left:20px;font-size:14px}.anl li,.anr li{margin:4px 0}.anr{list-style:none;padding-left:0}.anbig .sc small{font-size:14px}.anbig .sc{white-space:nowrap}.anr .pill{margin:0 6px}
 .ansets{display:grid;gap:6px}.ansets button{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:14px "IBM Plex Sans KR",sans-serif}.ansets button[aria-pressed=true]{border-color:var(--red)}
 .wana{display:block;width:100%;text-align:left;border:0;background:none;color:var(--red);font:600 13px "IBM Plex Sans KR",sans-serif;padding:2px 0 6px 34px;cursor:pointer}
+.focusb{margin:12px 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px}.focusb>b{display:block;margin-bottom:8px}.focusb .schips{flex-wrap:wrap}.fev summary{font-size:13px;color:var(--mute);cursor:pointer;margin-top:6px}
 .btn:disabled{opacity:.4;box-shadow:none;cursor:default}.mbox{max-height:90vh;overflow-y:auto}.mq{margin:14px 0 6px;font-size:15px}.mq small{font-weight:400;color:var(--mute)}.cdin{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-top:6px}.cdin input{font:16px "IBM Plex Sans KR",sans-serif;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
 .hcd{display:block;margin:10px auto 0}.cdl .cdh{display:flex;justify-content:space-between;align-items:center}.cdl .x{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer}.cal button.cd{position:relative}.cal button.cd::before{content:'';position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:3px;border-radius:50%;background:var(--blue)}.cal button.cd.wo::after{margin-left:-6px}
 .bpsteps{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.5}#bpCv{display:block;max-width:100%;max-height:46vh;margin:10px auto;border-radius:12px}.bptab{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;font-size:15px;margin:6px 0}.bptab span{color:var(--mute);font-size:13px;align-self:center}.bptab b.num{text-align:right}
@@ -498,6 +499,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
   <h2 id="anTitle">분석</h2>
   <p class="camhint" id="camhint" style="margin:0 0 12px"></p>
   <div class="shots" id="shots"></div>
+  <div class="focusb" id="focusAn" hidden></div>
   <label class="vsel" id="vselW" hidden>찍은 방향<select id="viewSel"><option value="auto">자동으로 알아보기</option><option value="side">옆에서</option><option value="front">앞에서</option><option value="back">뒤에서</option></select></label>
   <div class="btns">
     <label class="btn pri">영상 불러오기<input type="file" id="pick" accept="video/*"></label>
@@ -510,6 +512,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
 <section class="band wrap prep" data-tab="how" hidden>
   <div>
     <h2 id="howTitle">하는 방법</h2>
+    <div class="focusb" id="focusHow" hidden></div>
     <ol class="steps" id="howSteps"></ol>
     <p class="gnow"></p>
   </div>
@@ -1041,7 +1044,10 @@ const EX={
     if(rise>8)r.issues.push(['hipFirst','엉덩이가 어깨보다 먼저 올라옵니다. 바가 무릎을 지날 때까지 등 각도를 유지해 보세요.']);
     if(top.hip<165)r.issues.push(['lockD','맨 위에서 엉덩이를 끝까지 밀어 똑바로 서 주세요.',[Math.round(top.hip)+'°','165° 이상']]);
     [r.grade,r.label]=byIssues(r);
-    const dExp=expLean(segs(),m.shin,m.thighA,0);
+    const dExp=expLean(segs(),m.shin,m.thighA,0),fo=focusOf('deadlift'),dd=m.trunk-dExp;
+    if(fo==='hip'&&dd<3)r.issues.push(['focusHipD',`엉덩이와 허벅지 뒤를 더 쓰려면 엉덩이를 조금 높게 시작해 보세요. 어깨는 바 위에 둔 채로요.`,[Math.round(m.trunk)+'°',Math.round(dExp+5)+'~'+Math.round(dExp+15)+'°']]);
+    if(fo==='quad'&&dd>-3)r.issues.push(['focusQuadD',`허벅지 앞까지 쓰려면 엉덩이를 조금 낮추고 무릎을 더 굽혀 시작해 보세요. 바는 발 중앙 위에 그대로.`,[Math.round(m.trunk)+'°',Math.round(dExp-10)+'~'+Math.round(dExp-5)+'°']]);
+    if(r.grade==='ok'&&r.issues.length){r.grade='mid';r.label='확인'}
     r.rows=[['바닥 등 기울기 / 체형상 예상',Math.round(m.trunk)+'° / '+Math.round(dExp)+'°'],['어깨와 바',m.shAhead>=0?'바보다 '+pct(m.shAhead)+' 앞':'바보다 뒤'],['바와 발 중앙 최대',pct(barMax)],['맨 위 엉덩이 각도',Math.round(top.hip)+'°'],['내림 / 올림',sec(r.down,r.up)]]},
   tips:[['정옆에서','바벨과 발 중앙이 겹쳐 보이는 정옆에서 찍어야 바 궤적과 어깨 위치를 잴 수 있습니다.'],['재지 못하는 것','등이 둥글게 말리는지는 관절 점으로 알 수 없어 재지 않습니다. 거울이나 코치의 눈으로 함께 보세요.'],['루마니안도 가능','루마니안 데드리프트도 같은 화면으로 볼 수 있습니다. 이때는 무릎이 덜 굽혀지는 것이 정상입니다.']]},
  ohp:{name:'오버헤드 프레스',prime:'shoulder',how:['바를 쇄골과 어깨 앞에 얹고 어깨너비보다 조금 넓게 잡습니다. 팔꿈치는 바보다 살짝 앞에 둡니다.','엉덩이와 배에 힘을 주고 무릎을 편 채 섭니다.','머리를 살짝 뒤로 빼며 바를 곧게 위로 밀고, 바가 이마를 지나면 머리를 바 아래로 넣습니다.','바가 머리 위, 발 중앙 위에 오면 팔꿈치를 끝까지 펴고, 천천히 쇄골까지 내립니다.'],sig:m=>m.wrUp,
@@ -1074,13 +1080,16 @@ const EX={
     ['상체 고정','당기는 동안 상체가 들리지 않음 (반동 없이)','당길 때 상체가 10° 넘게 들리면 알림',['nsca']],
     ['당김 끝','바가 가슴 아래나 배 위쪽 몸통에 닿음','바와 몸통 거리가 몸통 길이의 15% 넘으면 알림',['nsca']],
     ['허리 부담','숙인 자세의 바벨 로우는 다른 로우보다 허리 부담이 큼','배에 힘을 주고 허리를 고정하라는 안내',['fenwick']]],
-  judge(r,F,a,bi,b){const st=F[a].m,pk=F[bi].m,rise=st.trunk-pk.trunk;
-    r.grade=st.trunk>=60?'ok':st.trunk>=45?'mid':'bad';r.label={ok:'좋은 각도',mid:'조금 섬',bad:'너무 섬'}[r.grade];
-    if(r.grade!=='ok')r.issues.push(['upright',`상체가 ${Math.round(st.trunk)}°만 숙여졌습니다. 엉덩이를 뒤로 빼며 상체를 바닥과 가깝게 숙여 보세요.`]);
+  judge(r,F,a,bi,b){const st=F[a].m,pk=F[bi].m,rise=st.trunk-pk.trunk,fo=focusOf('row'),[okT,midT]=fo==='lat'?[70,55]:fo==='upper'?[40,30]:[60,45];
+    r.grade=st.trunk>=okT?'ok':st.trunk>=midT?'mid':'bad';r.label={ok:'좋은 각도',mid:'조금 섬',bad:'너무 섬'}[r.grade];
+    if(r.grade!=='ok')r.issues.push(['upright',`상체가 ${Math.round(st.trunk)}°만 숙여졌습니다. 엉덩이를 뒤로 빼며 상체를 ${fo==='lat'?'바닥과 거의 평행하게':'더'} 숙여 보세요.`,[Math.round(st.trunk)+'°',okT+'° 이상']]);
+    if(fo==='upper'&&st.trunk>70)r.issues.push(['focusUp',`등 위쪽을 더 쓰려면 상체를 조금 세워(45~65°) 바를 가슴 아래로 당겨 보세요.`,[Math.round(st.trunk)+'°','45~65°']]);
+    if(fo==='lat'&&pk.touch<.5&&pk.barTorso<=.15)r.issues.push(['focusLat','넓은 등을 더 쓰려면 바를 배꼽 쪽으로, 팔꿈치를 엉덩이 쪽으로 당겨 보세요.',[Math.round(pk.touch*100)+'%','55% 아래쪽']]);
+    if(fo==='upper'&&pk.touch>.6&&pk.barTorso<=.15)r.issues.push(['focusUpper','등 위쪽을 더 쓰려면 바를 가슴 아래로 당기고 팔꿈치를 옆으로 벌려 보세요.',[Math.round(pk.touch*100)+'%','25~50%']]);
     if(rise>10)r.issues.push(['jerk','당길 때 상체가 들리며 반동이 들어갔습니다. 상체 각도를 고정하고 팔과 등으로만 당겨 보세요.']);
     if(pk.barTorso>.15)r.issues.push(['romR','바를 몸통에 닿을 때까지 끝까지 당겨 보세요.']);
     if(r.issues.length&&r.grade==='ok'){r.grade='mid';r.label='확인'}
-    r.rows=[['시작 상체 각도',Math.round(st.trunk)+'°'],['당길 때 상체 들림',rise>0?Math.round(rise)+'°':'없음'],['바와 몸통 거리',pct(pk.barTorso)],['가장 굽힌 팔꿈치',Math.round(pk.elbow)+'°'],['내림 / 당김',sec(r.up,r.down)]]},
+    r.rows=[['시작 상체 각도',Math.round(st.trunk)+'°'],['당길 때 상체 들림',rise>0?Math.round(rise)+'°':'없음'],['바와 몸통 거리',pct(pk.barTorso)],['가장 굽힌 팔꿈치',Math.round(pk.elbow)+'°'],['바가 닿은 곳 (어깨 0%, 엉덩이 100%)',Math.round(pk.touch*100)+'%'],['내림 / 당김',sec(r.up,r.down)]]},
   tips:[['옆에서, 엉덩이 높이','몸 정옆에서 찍어야 상체 각도와 바가 몸통에 닿는지를 볼 수 있습니다.'],['상체 각도는 고정','당길 때 상체가 들리면 반동으로 드는 것입니다. 무게를 줄이고 각도를 유지해 보세요.'],['허리 보호','숙인 자세라 허리 부담이 큽니다. 배에 힘을 주고 허리를 곧게 유지하세요. 통증이 있으면 가슴 받침 로우로 바꿔 보세요.']]},
  frontsquat:{name:'프론트 스쿼트',prime:'quad',views:true,how:['바를 쇄골과 어깨 앞에 얹고, 팔꿈치를 앞으로 높이 들어 위팔이 바닥과 거의 평행하게 합니다.','발은 어깨너비, 발끝은 살짝 바깥으로 둡니다.','가슴과 팔꿈치를 세운 채 엉덩이와 무릎을 함께 굽혀 허벅지가 바닥과 평행해질 때까지 앉습니다.','발 전체로 바닥을 밀어 일어서며, 내내 팔꿈치가 떨어지지 않게 합니다.'],sig:m=>m.hipH,
   hint:'<b>옆에서</b> 허리 아래 높이로 찍으세요. 삼각대가 없으면 물병이나 가방에 기대어 바닥에 세워도 됩니다. 앞이나 뒤에서 찍으면 무릎 방향과 골반 수평을 봅니다.',
@@ -1110,6 +1119,8 @@ const EX={
     r.grade=m.trunk>=60?'ok':m.trunk>=45?'mid':'bad';r.label={ok:'충분히 숙임',mid:'조금 얕음',bad:'얕음'}[r.grade];
     if(r.grade!=='ok')r.issues.push(['shallowR',`상체가 ${Math.round(m.trunk)}°까지 숙여졌습니다. 엉덩이를 더 뒤로 빼며 허벅지 뒤가 당길 때까지 내려가 보세요.`,[Math.round(m.trunk)+'°','60° 안팎']]);
     if(kMin<135)r.issues.push(['kneeR',`무릎이 ${Math.round(kMin)}°까지 굽혀졌습니다. 앉지 말고 엉덩이를 뒤로 빼는 데 집중하세요.`,[Math.round(kMin)+'°','135° 이상']]);
+    {const fo=focusOf('rdl');if(fo==='ham'&&kMin>=135&&kMin<155)r.issues.push(['focusHamR',`허벅지 뒤를 더 쓰려면 무릎을 조금 더 펴고 숙여 보세요. 지금 ${Math.round(kMin)}°까지 굽혀졌어요.`,[Math.round(kMin)+'°','155° 이상']]);
+     if(fo==='glute'&&kMin>160)r.issues.push(['focusGlR',`엉덩이를 더 쓰려면 무릎을 조금 더 굽히고 엉덩이를 뒤로 크게 빼 보세요.`,[Math.round(kMin)+'°','135~155°']])}
     if(barMax>.12)r.issues.push(['barAway','바가 몸에서 멀어졌습니다. 허벅지와 정강이를 스치듯 내려 보세요.',[pct(barMax),'12% 이하']]);
     if(topHip<165)r.issues.push(['lockD','맨 위에서 엉덩이를 끝까지 밀어 똑바로 서 주세요.',[Math.round(topHip)+'°','165° 이상']]);
     if(r.issues.length&&r.grade==='ok'){r.grade='mid';r.label='확인'}
@@ -1254,7 +1265,24 @@ function hideMsg(){const q=quality();if(q.det==null||(q.det>=.85&&(q.crop+q.fill
    <ul><li>랙이나 스미스 머신 안이면 정옆에서 <b>앞쪽으로 30°쯤</b> 돌아가, 기둥 사이 빈칸에 엉덩이, 무릎, 발목이 다 들어오게 찍어 주세요.</li><li>기둥이 몸에 겹치면 폰을 반 걸음 옆으로 옮기고, 허리 아래 높이에 두세요.</li><li>세이프티 바는 가능하면 무릎보다 낮게 두면 다리가 덜 가려져요.</li><li>바벨 원판이 몸을 가리면 원판이 몸 앞이나 뒤로 비켜나게 30°쯤 돌려 찍어요.</li></ul>
    ${heavy?'<p class="note" style="margin:6px 0 0">정밀 인식으로 분석한 결과입니다.</p>':`<button class="btn" type="button" data-heavy="1">정밀 인식으로 다시 분석</button><p class="note" style="margin:6px 0 0">더 큰 인식 모델로 다시 봐요. 두세 배 느리고, 처음 한 번 ${HEAVY_MB}MB를 받아요(와이파이 권장). 이후엔 폰에 저장돼요.</p>`}</div>`}
 const camMsg=()=>S.cam?`<p class="note" style="margin:8px 0 0">📐 폰이 ${S.cam==='high'?'몸보다 꽤 높은 곳에서 내려다보며':'바닥 가까이에서 올려다보며'} 찍힌 것 같습니다. 횟수와 좌우 균형은 그대로 믿어도 되지만, 앉은 깊이와 몸통 각도는 실제와 몇 도 다를 수 있습니다. 다음엔 폰을 허리 아래 높이에 두면 더 정확합니다.</p>`:'';
-const SHORT={overH:'허리 말고 엉덩이로',pathH:'엉덩이를 곧게 내리세요',depth:'조금 더 앉으세요',depthNear:'한 뼘만 더',trunkShin:'가슴을 세우세요',heel:'뒤꿈치 붙이세요',hipFirstS:'가슴과 엉덩이 같이',valgus:'무릎을 바깥으로',shift:'양발에 고르게',depthB:'조금 더 내려가세요',kneeToe:'앞발을 조금 앞으로',trunkB:'몸통을 세우세요',romB:'가슴까지 내리세요',lockB:'끝까지 펴세요',touchHigh:'조금 더 아래에 닿게',touchLow:'조금 더 위에 닿게',forearm:'전완을 수직으로',hipLift:'엉덩이 붙이세요',barAway:'바를 몸에 붙이세요',shBehind:'어깨를 바 위로',hipFirst:'등 각도 유지',lockD:'끝까지 서세요',lockO:'팔을 끝까지',barFwd:'바를 머리 위로',leanBack:'허리 젖히지 마세요',kneeDip:'무릎 고정',romO:'쇄골까지 내리세요',upright:'더 숙이세요',leanG:'엉덩이 목표: 더 숙이기',jerk:'반동 없이',romR:'끝까지 당기세요'};
+// what the lifter wants a hinge or a row to train: the same lift done at a different trunk or knee angle shifts the work
+const FOCUS={
+  deadlift:{q:'데드리프트로 더 쓰고 싶은 곳',ev:'근거 B: 엉덩이를 높게 시작할수록 엉덩이와 허리를 펴는 힘이, 낮게 시작할수록 무릎을 펴는 힘이 더 든다는 역학 연구(Escamilla 2000, Swinton 2011). 개인차가 커서 판정이 아니라 안내로 봐요.',
+    o:[['mix','고르게','기본 기준으로 봐요'],['hip','엉덩이, 허벅지 뒤','엉덩이를 조금 높게 시작해 더 숙여요. 체형상 예상보다 5~15° 더'],['quad','허벅지 앞까지','엉덩이를 조금 낮추고 무릎을 더 굽혀 시작해요']]},
+  rdl:{q:'루마니안으로 더 쓰고 싶은 곳',ev:'근거 B: 허벅지 뒤 근육은 무릎과 엉덩이 두 관절을 지나서, 무릎을 펼수록 더 늘어나며 일해요(해부학). 엉덩이 쪽 비교 연구는 적어 C에 가까워요.',
+    o:[['mix','고르게','무릎 135° 이상이면 돼요'],['ham','허벅지 뒤','무릎을 거의 편 채(155° 이상) 숙여요'],['glute','엉덩이','무릎을 조금 더 굽히고(135~155°) 엉덩이를 뒤로 크게 빼요']]},
+  row:{q:'로우로 더 쓰고 싶은 곳',ev:'근거 C: 팔꿈치를 엉덩이 쪽으로 당기면 넓은 등(광배), 옆으로 벌려 가슴 아래로 당기면 등 위쪽과 어깨 뒤를 더 쓴다는 기능 해부학 설명. 상체 각도별 비교 실험은 적어요.',
+    o:[['mix','고르게','상체 60° 이상이면 돼요'],['lat','넓은 등 (광배)','상체를 더 숙이고(70° 이상) 바를 배꼽 쪽으로 당겨요'],['upper','등 위쪽, 어깨 뒤','상체를 45~65°로 두고 바를 가슴 아래로, 팔꿈치는 옆으로 벌려요']]}};
+function focusOf(k){const f=(CU().focus||{})[k];if(f)return f;const sel=(goalNow().sel||[]);
+  if(k==='deadlift'){if((sel.includes('glute')||sel.includes('ham'))&&!sel.includes('quad'))return 'hip';if(sel.includes('quad')&&!sel.includes('glute')&&!sel.includes('ham'))return 'quad'}
+  if(k==='rdl'){if(sel.includes('ham')&&!sel.includes('glute'))return 'ham';if(sel.includes('glute')&&!sel.includes('ham'))return 'glute'}
+  return 'mix'}
+function renderFocus(){const F=FOCUS[EXK];['focusHow','focusAn'].forEach(id=>{const box=$(id);if(!box)return;if(!F||store.get('easy')==='1'){box.hidden=true;box.innerHTML='';return}
+  const cur=focusOf(EXK),o=F.o.find(x=>x[0]===cur)||F.o[0],auto=!(CU().focus||{})[EXK]&&cur!=='mix';
+  box.hidden=false;box.innerHTML=`<b>${F.q}</b><div class="schips">${F.o.map(([k,n])=>`<button type="button" data-fo="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')}</div><p class="note" style="margin:6px 0 0">${o[2]}${auto?' (내 목표 부위로 골랐어요)':''}</p><details class="fev"><summary>왜 그런가요?</summary><p class="note">${F.ev}</p></details>`;
+  box.querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{const u=CU();u.focus=u.focus||{};u.focus[EXK]=b.dataset.fo;saveUsers();renderFocus();try{renderGoalHow()}catch(e){}
+    if(S.frames.length&&S.src!=='demo'&&S.src!=='live'){const t=S.t;analyse();S.t=t;renderAll();updHist();queueSend()}})})}
+const SHORT={focusHipD:'엉덩이를 조금 높게 시작',focusQuadD:'엉덩이를 조금 낮게 시작',focusHamR:'무릎을 더 펴고 숙이기',focusGlR:'무릎을 조금 더 굽히기',focusLat:'바를 배꼽 쪽으로',focusUpper:'바를 가슴 아래로',focusUp:'상체를 조금 세우기',overH:'허리 말고 엉덩이로',pathH:'엉덩이를 곧게 내리세요',depth:'조금 더 앉으세요',depthNear:'한 뼘만 더',trunkShin:'가슴을 세우세요',heel:'뒤꿈치 붙이세요',hipFirstS:'가슴과 엉덩이 같이',valgus:'무릎을 바깥으로',shift:'양발에 고르게',depthB:'조금 더 내려가세요',kneeToe:'앞발을 조금 앞으로',trunkB:'몸통을 세우세요',romB:'가슴까지 내리세요',lockB:'끝까지 펴세요',touchHigh:'조금 더 아래에 닿게',touchLow:'조금 더 위에 닿게',forearm:'전완을 수직으로',hipLift:'엉덩이 붙이세요',barAway:'바를 몸에 붙이세요',shBehind:'어깨를 바 위로',hipFirst:'등 각도 유지',lockD:'끝까지 서세요',lockO:'팔을 끝까지',barFwd:'바를 머리 위로',leanBack:'허리 젖히지 마세요',kneeDip:'무릎 고정',romO:'쇄골까지 내리세요',upright:'더 숙이세요',leanG:'엉덩이 목표: 더 숙이기',jerk:'반동 없이',romR:'끝까지 당기세요'};
 const FIRST={overH:'맨 위에서 더 올리려 하지 말고 어깨, 엉덩이, 무릎이 일직선인 곳에서 멈추세요. 그 이상은 허리가 대신 젖혀지는 것입니다.',pathH:'내려가는 길을 먼저 고치세요. 어깨를 벤치에 고정한 채 엉덩이가 바닥 쪽으로 곧게 오르내리면 엉덩이에 힘이 계속 실립니다.',depth:'깊이를 먼저 챙기세요. 무게보다 허벅지가 평행까지 내려가는 것이 우선입니다.',depthNear:'거의 다 왔습니다. 한 뼘만 더 앉는 연습을 해 보세요.',trunkShin:'상체와 정강이를 평행하게 맞추는 연습을 해 보세요. 고블릿 스쿼트가 감을 잡는 데 도움이 됩니다.',heel:'발 전체로 바닥을 누르는 감각부터 챙기세요. 발목이 뻣뻣하다면 발목 가동성 운동을 함께 해 보세요.',hipFirstS:'일어설 때 가슴과 엉덩이가 같이 올라오게 연습해 보세요. 무게를 조금 줄이면 쉬워집니다.',valgus:'무릎 방향부터 잡아 보세요. 무릎이 발끝 방향을 따라가게 밀어내는 연습이 좋습니다.',shift:'좌우 균형부터 맞춰 보세요. 거울 앞에서 가볍게 반복하며 양발 무게를 느껴 보세요.',depthB:'깊이부터 챙기세요. 앞무릎이 90°쯤 굽혀질 때까지 내려가는 것이 기준입니다.',kneeToe:'앞발 위치를 반 발짝 앞으로 옮겨 보세요.',trunkB:'몸통 각도를 정해 두고 매번 같게 해 보세요.',romB:'가동 범위부터 챙기세요. 무게를 조금 줄이고 가슴까지 내리는 연습이 좋습니다.',lockB:'매 반복 팔을 끝까지 펴는 습관을 들여 보세요.',touchHigh:'바가 닿는 위치를 가슴 가운데에서 조금 아래로 옮겨 보세요.',touchLow:'바가 닿는 위치를 가슴 가운데로 올려 보세요.',forearm:'그립 너비를 조절해 바닥에서 전완이 수직이 되게 맞춰 보세요.',hipLift:'엉덩이를 벤치에 붙이는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.',barAway:'바를 몸에 붙이는 것부터 챙기세요. 겨드랑이에 힘을 주고 바를 몸 쪽으로 당긴다는 느낌이 도움이 됩니다.',shBehind:'시작 자세에서 어깨가 바 바로 위나 조금 앞에 오게 자리를 다시 잡아 보세요.',hipFirst:'바닥에서 출발할 때 등 각도를 유지한 채 다리로 바닥을 밀어 보세요.',lockD:'맨 위에서 엉덩이를 끝까지 미는 마무리를 챙겨 보세요.',lockO:'머리 위에서 팔꿈치를 끝까지 펴는 마무리를 챙겨 보세요.',barFwd:'바가 얼굴을 지나면 머리를 바 아래로 넣어 바가 발 중앙 위에 오게 해 보세요.',leanBack:'몸통 힘부터 챙기세요. 엉덩이와 배에 힘을 주면 허리가 덜 젖혀집니다.',kneeDip:'스트릭트 프레스라면 무릎을 고정하고 팔과 어깨로만 밀어 보세요.',romO:'매 반복 바를 쇄골 높이까지 내려 보세요.',upright:'상체를 더 숙이는 것부터 챙기세요. 엉덩이를 뒤로 빼면 숙이기가 쉬워집니다.',jerk:'무게를 줄이고 상체 각도를 고정한 채 당겨 보세요.',romR:'바를 몸통까지 끝까지 당기는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.'};
 const WHY={overH:'엉덩이를 끝까지 편 뒤 더 올라가는 높이는 대부분 허리를 젖혀서 만든 것입니다. 엉덩이 근육 일은 늘지 않고 허리 부담만 늘어납니다.',pathH:'엉덩이가 뒤로 빠지면 무릎을 많이 굽혀 허벅지 앞으로 밀게 되고, 앞으로 밀리면 등이 벤치에서 미끄러집니다. 둘 다 엉덩이에 실리는 힘이 줄어듭니다.',depth:'깊이가 얕으면 엉덩이와 허벅지 근육이 일하는 구간이 짧아집니다. 깊게 앉은 훈련에서 엉덩이 근육이 더 커졌다는 연구가 있습니다 (Kubo 2019).',
  depthNear:'평행 근처까지 왔다면 거의 다 왔습니다. 마지막 한 뼘이 엉덩이 근육이 가장 늘어나는 구간입니다.',
@@ -1733,7 +1761,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.19';
+const APP_VER='2.20';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -1764,7 +1792,7 @@ function summary(){
   const g=segs();
   return{v:1,app:APP_VER,id:anonId,sid,ex:EXK,view:S.view,mode:S.src==='video'?'video':'live',n:S.reps.length,
     reps:S.reps.map((r,i)=>({g:r.grade,dn:r1(r.down),up:r1(r.up),k:r.k,i:r.issues.map(x=>x[0]),f:fbRep(i),v:repVis(r)})),q:quality(),fb:curHist?curHist.fb.all:null,ed:S.frames.filter(f=>f.edited).length,
-    kg:curHist&&curHist.kg>0?Math.round(curHist.kg*2)/2:null,goal:{f:Math.round((goalNow().f||0)*10)/10,m:goalNow().mode,p:(goalNow().sel||[]).filter(r=>REG[r])},
+    kg:curHist&&curHist.kg>0?Math.round(curHist.kg*2)/2:null,goal:{f:Math.round((goalNow().f||0)*10)/10,m:goalNow().mode,fo:FOCUS[EXK]?focusOf(EXK):undefined,p:(goalNow().sel||[]).filter(r=>REG[r])},
     who:bodyOk&&consentV==='2'?who():null,
     body:bodyOk&&g.src!=='std'?{src:g.src,thigh_trunk:r1(g.thigh/g.trunk*100)/100,thigh_shank:r1(g.thigh/g.shank*100)/100,uarm_farm:r1(g.uarm/g.farm*100)/100,arm_trunk:r1((g.uarm+g.farm)/g.trunk*100)/100}:null};
 }
@@ -1823,6 +1851,8 @@ $('fbNote').addEventListener('change',e=>{if(!curHist)return;curHist.fb.note=e.t
 function renderGoalHow(){const ex=EX[EXK],g=goalNow(),L=[...ex.how],G=GOAL_HOW[EXK];
   if(G){if(g.f>.15)L.push(...G.glute);else if(g.f<-.15)L.push(...G.quad)}
   if(g.mode==='joint'&&JOINT_HOW[EXK])L.push(JOINT_HOW[EXK]);
+  if(FOCUS[EXK]){const fo=focusOf(EXK);if(fo!=='mix')L.push('내 초점: '+FOCUS[EXK].o.find(x=>x[0]===fo)[2]+'.')}
+  renderFocus();
   $('howSteps').innerHTML=L.map((t,i)=>`<li${i>=ex.how.length?' class="gstep"':''}>${t}</li>`).join('')}
 function renderGoal(){const g=goalNow(),sel=g.sel||[];
   document.querySelectorAll('#gfig .gsel,#gChips button').forEach(e=>e.setAttribute('aria-pressed',sel.includes(e.dataset.r)));
