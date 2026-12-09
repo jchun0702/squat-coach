@@ -1336,13 +1336,68 @@ function trackMsg(){if(!S.tracks||S.tracks.length<2)return '';
   return `<div class="hidebox"><b>화면에 ${S.tracks.length}명이 찍혀서, 가장 많이 움직인 사람을 분석했어요</b><p class="note" style="margin:4px 0 8px">빨간 뼈대가 다른 사람에게 붙어 있으면 눌러 주세요.</p><button class="btn" type="button" data-trk="1">다른 사람 분석하기 (${S.trackI+1}/${S.tracks.length})</button></div>`}
 document.addEventListener('click',e=>{if(!(e.target&&e.target.dataset&&e.target.dataset.trk)||!S.tracks)return;
   S.trackI=(S.trackI+1)%S.tracks.length;useTrack(S.frames,S.tracks[S.trackI]);S.nFill=fillGaps(S.frames);const t=S.t;analyse();S.t=t;renderAll();updHist();queueSend();
-  $('hideAn').innerHTML=hideMsg()+trackMsg();$('status').textContent=`${S.trackI+1}번째 사람으로 다시 분석했습니다. ${S.reps.length}회.`});
+  $('hideAn').innerHTML=hideMsg()+trackMsg()+plateMsg();$('status').textContent=`${S.trackI+1}번째 사람으로 다시 분석했습니다. ${S.reps.length}회.`});
 function useTrack(F,tr){F.forEach((f,i)=>{if(f.C){f.lm=tr.it[i]||null;f.fill=undefined}})}
 // short gaps (a post or the bar hid the body for a moment): draw a straight line between the frames on each side, marked as filled and less sure
 function fillGaps(F,maxGap=.5){let n=0,a=-1;for(let i=0;i<F.length;i++){if(!F[i].lm)continue;
     if(a>=0&&i-a>1&&F[i].t-F[a].t<=maxGap){const A=F[a].lm,B=F[i].lm;for(let j=a+1;j<i;j++){const u=(F[j].t-F[a].t)/(F[i].t-F[a].t),o={};
         for(const k in A){const p=A[k],q=B[k];if(!q)continue;o[k]={x:p.x+(q.x-p.x)*u,y:p.y+(q.y-p.y)*u,v:Math.min(p.v??1,q.v??1)*.7}}F[j].lm=o;F[j].fill=1;n++}}
     a=i}return n}
+// Joints a plate or the bar hides, filled from what is known:
+// 1) the plate center the user marked and the app followed is where the bar is (back squat: on the shoulders, pulls and presses: in the hands)
+// 2) a hidden knee sits where the thigh and shin lengths from the visible hip and ankle meet, bent toward the toes
+const BARJ={squat:'sh',frontsquat:'sh',deadlift:'wr',rdl:'wr',row:'wr',ohp:'wr',curl:'wr',bench:'wr',hipthrust:'hip'};
+function repairLm(F){const s=S.side,A=S.aspect,face=S.face||1,T=p=>({x:p.x*A,y:p.y});let nK=0,nB=0;
+  const q90=a=>{a.sort((x,y)=>x-y);return a[Math.floor(a.length*.9)]};
+  // the model often reports a joint behind a plate as "seen", so once the plate is followed, anything inside its disk counts as hidden.
+  // plate size: a standard plate is 45cm across, scaled by this person's trunk on screen
+  S.barR=0;if(F.some(f=>f.bar)){const tr=F.filter(f=>(f.lm[s+'sh'].v??1)>=.5&&(f.lm[s+'hip'].v??1)>=.5&&!f.lm[s+'sh'].est).map(f=>dist(T(f.lm[s+'sh']),T(f.lm[s+'hip'])));
+    if(tr.length)S.barR=q90(tr)/segs().trunk*22.5}
+  const inPlate=(f,p)=>S.barR&&f.bar&&p&&Math.hypot((p.x-f.bar.x)*A,p.y-f.bar.y)<S.barR*.95;
+  const v=(p,f)=>!p?0:(f&&!p.est&&inPlate(f,p))?0:(p.v??1);
+  const bj=BARJ[EXK];if(bj)F.forEach(f=>{const p=f.lm[s+bj];if(f.bar&&(v(p,f)<.6||p.est)){f.lm[s+bj]={x:f.bar.x,y:f.bar.y,v:.5,est:1};nB++}});
+  // thigh and shin in screen units: from frames where hip, knee and ankle are all clearly seen, else from the trunk and body proportions
+  const clear=F.filter(f=>['hip','kn','an'].every(k=>v(f.lm[s+k],f)>=.6&&!f.lm[s+k].est));
+  // thigh to shin ratio from the clear frames, total length from the straightest leg seen (a small overestimate would bend a straight leg a lot)
+  let Lt=0,Ls=0;if(clear.length>=5){const md=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]},rt=md(clear.map(f=>dist(T(f.lm[s+'hip']),T(f.lm[s+'kn']))/(dist(T(f.lm[s+'kn']),T(f.lm[s+'an']))||1e-6)));
+    const dHA=clear.map(f=>dist(T(f.lm[s+'hip']),T(f.lm[s+'an']))).sort((x,y)=>x-y),tot=Math.max(dHA[Math.floor(dHA.length*.95)],md(clear.map(f=>dist(T(f.lm[s+'hip']),T(f.lm[s+'kn']))+dist(T(f.lm[s+'kn']),T(f.lm[s+'an']))))*.95);
+    Lt=tot*rt/(1+rt);Ls=tot/(1+rt)}
+  else{const tr=F.filter(f=>v(f.lm[s+'sh'])>=.6&&v(f.lm[s+'hip'])>=.6&&!f.lm[s+'sh'].est).map(f=>dist(T(f.lm[s+'sh']),T(f.lm[s+'hip'])));
+    if(tr.length<5){S.nRep={k:0,b:nB};return}const g=segs(),t=q90(tr);Lt=t*g.thigh/g.trunk;Ls=t*g.shank/g.trunk}
+  F.forEach(f=>{const kn=f.lm[s+'kn'],hp=f.lm[s+'hip'],an=f.lm[s+'an'];if(!(v(kn,f)<.5||(kn&&kn.est))||v(hp,f)<.5||v(an,f)<.5)return;
+    const H=T(hp),N=T(an),d=dist(H,N);if(d<1e-6)return;let P;
+    // the model's own guess for a hidden knee is often good: keep it when both bones have about the right length
+    if(kn&&!kn.est){const a1=dist(H,T(kn))/Lt,a2=dist(T(kn),N)/Ls;if(Math.abs(a1-1)<.2&&Math.abs(a2-1)<.2)return}
+    if(d>=Lt+Ls)P={x:H.x+(N.x-H.x)*Lt/(Lt+Ls),y:H.y+(N.y-H.y)*Lt/(Lt+Ls)};
+    else{const a=(Lt*Lt-Ls*Ls+d*d)/(2*d),h=Math.sqrt(Math.max(0,Lt*Lt-a*a)),mx=H.x+(N.x-H.x)*a/d,my=H.y+(N.y-H.y)*a/d,ux=-(N.y-H.y)/d,uy=(N.x-H.x)/d;
+      const P1={x:mx+h*ux,y:my+h*uy},P2={x:mx-h*ux,y:my-h*uy};P=(P1.x-mx)*face>=(P2.x-mx)*face?P1:P2}  // the knee bends toward the toes
+    f.lm[s+'kn']={x:P.x/A,y:P.y,v:.5,est:1};nK++});
+  S.nRep={k:nK,b:nB}}
+// ---------- plate tracking: tap the plate center once, follow it through the video ----------
+let plateWait=false;
+const gcv=document.createElement('canvas'),gcx=gcv.getContext('2d',{willReadFrequently:true});
+function grayFrame(){const c=grab(),W=320,H=Math.round(c.height*W/c.width);gcv.width=W;gcv.height=H;gcx.drawImage(c,0,0,W,H);const d=gcx.getImageData(0,0,W,H).data,g=new Float32Array(W*H);
+  for(let i=0;i<W*H;i++)g[i]=d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;return{g,W,H}}
+function tmpl(F,x,y,h){const n=(2*h+1)**2,t=new Float32Array(n);let k=0,m=0;for(let j=-h;j<=h;j++)for(let i=-h;i<=h;i++){const v=F.g[(y+j)*F.W+x+i]||0;t[k++]=v;m+=v}m/=n;let s=0;for(let i=0;i<n;i++){t[i]-=m;s+=t[i]*t[i]}return{t,h,norm:Math.sqrt(s)||1}}
+function ncc(F,T,x,y){const h=T.h;if(x-h<0||y-h<0||x+h>=F.W||y+h>=F.H)return -1;let s=0,sq=0,cr=0,k=0;
+  for(let j=-h;j<=h;j++){const o=(y+j)*F.W+x;for(let i=-h;i<=h;i++){const v=F.g[o+i];s+=v;sq+=v*v;cr+=v*T.t[k++]}}const n=k,va=sq-s*s/n;return va>1e-3?cr/(Math.sqrt(va)*T.norm):-1}
+function findT(F,T,x0,y0,r){let bx=x0,by=y0,bs=-2;for(let y=y0-r;y<=y0+r;y+=2)for(let x=x0-r;x<=x0+r;x+=2){const c=ncc(F,T,x,y);if(c>bs){bs=c;bx=x;by=y}}
+  const cx=bx,cy=by;for(let y=cy-1;y<=cy+1;y++)for(let x=cx-1;x<=cx+1;x++){const c=ncc(F,T,x,y);if(c>bs){bs=c;bx=x;by=y}}return{x:bx,y:by,s:bs}}
+async function trackPlate(nx,ny){const FS=S.frames;if(!FS.length||!vidSrc())return;S.playing=false;vid.pause();
+  let i0=FS.indexOf(frameAt(S.t));if(i0<0)i0=0;ov('원판 따라가기','원판을 영상 끝까지 따라가는 중입니다',0);
+  await seek(FS[i0].t);let G=grayFrame();const h=Math.max(8,Math.round(G.W*.05));const x0=Math.round(nx*G.W),y0=Math.round(ny*G.H);
+  const T0=tmpl(G,clamp(x0,h,G.W-h-1),clamp(y0,h,G.H-h-1),h);FS.forEach(f=>f.bar=null);FS[i0].bar={x:nx,y:ny};let done=1;
+  for(const dir of [1,-1]){let px=x0,py=y0,lost=0;for(let i=i0+dir;i>=0&&i<FS.length;i+=dir){await seek(FS[i].t);const Gi=grayFrame();
+      const r=Math.round(G.W*(lost?.12:.07)),b=findT(Gi,T0,px,py,r);
+      if(b.s>.45){px=b.x;py=b.y;lost=0;FS[i].bar={x:b.x/Gi.W,y:b.y/Gi.H,s:Math.round(b.s*100)/100}}else lost++;
+      done++;ov('원판 따라가기',`원판을 따라가는 중 ${Math.round(done/FS.length*100)}%`,done/FS.length*100)}}
+  const n=FS.filter(f=>f.bar).length;ovHide();const t=S.t;analyse();S.t=t;renderAll();updHist();queueSend();
+  $('status').textContent=`원판을 ${FS.length}장면 중 ${n}장면에서 찾았습니다. 노란 선이 바가 지나간 길이에요.${S.nRep&&S.nRep.b?' 원판에 가려진 관절 '+S.nRep.b+'곳을 바 위치로 채웠습니다.':''}`;
+  $('hideAn').innerHTML=hideMsg()+trackMsg()+plateMsg()}
+function plateMsg(){if(S.src!=='video'||!BARJ[EXK]||S.view!=='side')return '';const has=S.frames.some(f=>f.bar);
+  return `<div class="hidebox"><b>원판이 몸을 가리나요?</b><p class="note" style="margin:4px 0 8px">정옆 촬영 그대로, 원판 가운데를 한 번 누르면 앱이 영상 내내 원판을 따라가요. 바가 지나간 길을 그리고, 원판에 가려진 ${BARJ[EXK]==='sh'?'어깨':BARJ[EXK]==='hip'?'엉덩이':'손목'}를 바 위치로 채워요. 가려진 무릎은 내 허벅지와 정강이 길이로 계산해요.</p><button class="btn" type="button" data-plate="1">${has?'원판 다시 찍기':'원판 가운데 찍기'}</button></div>`}
+document.addEventListener('click',e=>{if(!(e.target&&e.target.dataset&&e.target.dataset.plate))return;plateWait=true;ovHide();S.playing=false;vid.pause();$('play').textContent='재생';
+  if(editOn)$('editBtn').click();$('status').textContent='영상에서 원판 가운데(바 끝)를 눌러 주세요. 원판이 잘 보이는 장면으로 옮겨서 눌러도 돼요.';cv.scrollIntoView({block:'center',behavior:'smooth'})});
 function fixTrack(F){let prev=null;const G={leg:['hip','kn','an','he','ft'],arm:['sh','el','wr']};
   for(const f of F){const l=f.lm;if(!prev||f.edited){prev=l;continue}
     for(const g in G){let same=0,sw=0;G[g].forEach(k=>{const a=l['l'+k],b=l['r'+k],pa=prev['l'+k],pb=prev['r'+k];if(!a||!b||!pa||!pb)return;
@@ -1359,6 +1414,7 @@ function analyse(){
   if(EXK==='bss')S.side=F.reduce((a,f)=>a+f.lm.lan.y-f.lm.ran.y,0)>=0?'l':'r';
   else S.side=(vis('lhip')+vis('lkn')+vis('lan')+vis('lel')+vis('lwr'))>=(vis('rhip')+vis('rkn')+vis('ran')+vis('rel')+vis('rwr'))?'l':'r';
   S.face=med(F.map(f=>f.lm[S.side+'ft'].x-f.lm[S.side+'he'].x))>=0?1:-1;
+  if(S.src!=='demo'&&S.src!=='live')repairLm(F);
   F.forEach(f=>f.m=metrics(f.lm,S.aspect,S.side));
   {const tx=F.map(f=>f.m.thX).sort((x,y)=>x-y)[Math.floor(F.length*.9)];  // from the side the thigh swings forward; from the front or back the knee stays under the hip
    const wide=med(F.map(f=>f.m.widthRatio))>.55&&med(F.map(f=>f.m.hipR))>.2&&tx<.35;let v='side';
@@ -1663,7 +1719,7 @@ async function loadVideo(file){
 
     $('status').textContent=found<F.length*.5?'사람을 잘 찾지 못한 구간이 많습니다. 몸 전체가 보이게 다시 찍어 보세요.':`${EX[EXK].name}로 분석했습니다.${(EX[EXK].views||EX[EXK].frontal)?' '+VIEWN[S.view]+' 찍은 영상으로 판단했습니다.':''} 운동을 바꾸면 같은 영상을 다시 분석합니다.`;
     S.t=0;vid.currentTime=0;S.playing=true;vid.playbackRate=S.rate;vid.play().catch(()=>{S.playing=false;S.t=Math.max(0,S.dur-.05);$('play').textContent='재생';draw()});
-    renderAll();afterAnalysis();$('status').textContent+=' ('+diag+')';$('hideAn').innerHTML=hideMsg()+trackMsg();
+    renderAll();afterAnalysis();$('status').textContent+=' ('+diag+')';$('hideAn').innerHTML=hideMsg()+trackMsg()+plateMsg();
     if(found<F.length*.5)ov('분석 끝',lmKind==='heavy'?'정밀 인식으로도 사람을 잘 찾지 못했습니다. 아래 안내대로 각도를 바꿔 다시 찍어 보세요':'사람을 잘 찾지 못했습니다. 기구에 가렸다면 아래 \'정밀 인식으로 다시 분석\'을 눌러 보세요',null,false),setTimeout(ovHide,5000);
     else{ov('분석 끝',S.reps.length?`${S.reps.length}회를 찾았습니다. 잠시 뒤 결과로 넘어갑니다`:'반복을 찾지 못했습니다. 동작 전체가 보이게 찍어 주세요',100,!!S.reps.length);setTimeout(()=>{const go=!$('ovBtn').hidden;ovHide();if(go&&curTab==='an')setTab('res')},3000)}
   }catch(e){
@@ -1677,7 +1733,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.18';
+const APP_VER='2.19';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -1703,7 +1759,7 @@ function repVis(r){const sd=S.side||'l',J=['sh','hip','kn','an','el','wr'].map(j
   if(!F.length)return null;let a=0,n=0;F.forEach(f=>J.forEach(k=>{if(f.lm[k]){a+=f.lm[k].v??1;n++}}));return n?r2(a/n):null}
 function quality(){const A=S.frames.length,F=S.frames.filter(f=>f.lm&&!f.fill),sd=S.side||'l',J=['sh','hip','kn','an','el','wr'].map(j=>sd+j);
   let a=0,n=0;F.forEach(f=>J.forEach(k=>{if(f.lm[k]){a+=f.lm[k].v??1;n++}}));
-  return{det:A?r2(F.length/A):null,vis:n?r2(a/n):null,cam:S.cam||null,camQ:r2(S.camQ),drop:S.dropped||0,dur:r1(S.dur),fps:S.dur>0?r1(F.length/S.dur):null,crop:S.nCrop||0,fill:S.nFill||0,heavy:S.lmKind==='heavy'?1:0}}
+  return{det:A?r2(F.length/A):null,vis:n?r2(a/n):null,cam:S.cam||null,camQ:r2(S.camQ),drop:S.dropped||0,dur:r1(S.dur),fps:S.dur>0?r1(F.length/S.dur):null,crop:S.nCrop||0,fill:S.nFill||0,heavy:S.lmKind==='heavy'?1:0,estK:(S.nRep||{}).k||0,estB:(S.nRep||{}).b||0,bar:S.frames.filter(f=>f.bar).length}}
 function summary(){
   const g=segs();
   return{v:1,app:APP_VER,id:anonId,sid,ex:EXK,view:S.view,mode:S.src==='video'?'video':'live',n:S.reps.length,
@@ -1962,7 +2018,8 @@ function guideShow(){const L=gList();if(gIdx==null||gIdx>=L.length){guideEnd();i
 function guideEnd(){gIdx=null;$('jGuide').hidden=true;$('jStart').hidden=false;$('jChips').hidden=false}
 $('jStart').onclick=()=>{gIdx=0;guideShow()};$('jgSkip').onclick=()=>{gIdx++;guideShow()};$('jgBack').onclick=()=>{gIdx=Math.max(0,gIdx-1);guideShow()};$('jgEnd').onclick=()=>{guideEnd();jSel=null;renderJChips();draw()};
 $('jSwap').onclick=()=>{const f=frameAt(S.t);if(!f||!f.lm)return;['sh','el','wr','hip','kn','an','he','ft'].forEach(k=>{const a=f.lm['l'+k];f.lm['l'+k]=f.lm['r'+k];f.lm['r'+k]=a});f.m=null;f.edited=true;f.swapFixed=true;const t=S.t;analyse();S.t=t;renderAll();updHist();$('status').textContent='이 장면의 왼쪽과 오른쪽 점을 서로 바꿨습니다.'};
-cv.addEventListener('pointerdown',e=>{if(!editOn||!S.geo)return;const f=frameAt(S.t);if(!f||!f.lm)return;const[x,y]=cvXY(e),{ox,oy,bw,bh}=S.geo;let best=null,bd=36;
+cv.addEventListener('pointerdown',e=>{if(plateWait&&S.geo){plateWait=false;const[x,y]=cvXY(e),{ox,oy,bw,bh}=S.geo;e.preventDefault();trackPlate(clamp((x-ox)/bw,0,1),clamp((y-oy)/bh,0,1));return}
+  if(!editOn||!S.geo)return;const f=frameAt(S.t);if(!f||!f.lm)return;const[x,y]=cvXY(e),{ox,oy,bw,bh}=S.geo;let best=null,bd=36;
   if(gIdx!=null&&jSel){const p=f.lm[jSel];p.x=clamp((x-ox)/bw,0,1);p.y=clamp((y-oy)/bh,0,1);p.v=1;f.m=null;f.edited=true;drag={f,k:jSel,guided:true};try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();draw();return}
   jList().forEach(([k])=>{const p=f.lm[k];if(!p)return;const d=Math.hypot(ox+p.x*bw-x,oy+p.y*bh-y)-(k===jSel?14:0);if(d<bd){bd=d;best=k}});
   if(!best&&jSel){best=jSel;const p=f.lm[best];p.x=clamp((x-ox)/bw,0,1);p.y=clamp((y-oy)/bh,0,1);p.v=1;f.m=null}
@@ -2026,7 +2083,9 @@ function draw(){
       if(ex.guide){const kn=lm[s+'kn'];ctx.setLineDash([6,6]);ctx.strokeStyle=m.thighA<=2?'#3fcf80':'rgba(255,255,255,.45)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(kn)-bw*.22,Y(kn));ctx.lineTo(X(kn)+bw*.05,Y(kn));ctx.stroke();ctx.setLineDash([])}
     }else if(ex.frontal){arc(lm.lsh,lm.lhip,lm.lwr,m.abdL,'#ff4d55',X,Y,bw);arc(lm.rsh,lm.rhip,lm.rwr,m.abdR,'#5b8dff',X,Y,bw)}
     else drawFrontal(lm,m,X,Y);
-    if(!editOn)['sh','el','wr','hip','kn','an'].forEach(k=>{const p=lm[s+k];ctx.fillStyle='#ff4d55';ctx.beginPath();ctx.arc(X(p),Y(p),5,0,7);ctx.fill()});
+    if(S.frames.some(g=>g.bar)){const L=S.frames.filter(g=>g.bar&&g.t<=S.t&&g.t>=S.t-4);ctx.strokeStyle='#ffd23f';ctx.lineWidth=3;ctx.beginPath();L.forEach((g,i)=>{const x=ox+g.bar.x*bw,y=oy+g.bar.y*bh;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+      if(f.bar){ctx.strokeStyle='#ffd23f';ctx.lineWidth=3;ctx.beginPath();ctx.arc(ox+f.bar.x*bw,oy+f.bar.y*bh,9,0,7);ctx.stroke()}}
+    if(!editOn)['sh','el','wr','hip','kn','an'].forEach(k=>{const p=lm[s+k];ctx.beginPath();ctx.arc(X(p),Y(p),p.est?6:5,0,7);if(p.est){ctx.strokeStyle='#ff4d55';ctx.lineWidth=2.5;ctx.fillStyle='#ffffff';ctx.fill();ctx.stroke()}else{ctx.fillStyle='#ff4d55';ctx.fill()}});
     else{ctx.save();ctx.font='600 12px "IBM Plex Sans KR",sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';
       jList().forEach(([k,n,main])=>{const p=lm[k];if(!p)return;const sel=k===jSel,dim=jSel&&!sel,r=sel?14:9;
         ctx.globalAlpha=dim?.45:1;ctx.fillStyle=main?'#ff4d55':'#4d8dff';ctx.beginPath();ctx.arc(X(p),Y(p),r,0,7);ctx.fill();ctx.lineWidth=sel?4:2;ctx.strokeStyle='#fff';ctx.stroke();
