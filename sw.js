@@ -1,5 +1,5 @@
 // Caches the app, the pose model and the wasm runtime so it opens offline after the first visit.
-const CACHE='squat-coach-v46';
+const CACHE='squat-coach-v47';
 const FILES=['./','./index.html','./guide.html','./info.html','./manifest.json','./icon-192.png','./icon-512.png','./vision_bundle.mjs','./pose_model.wasm','./vision_wasm_internal.js','./vision_wasm_internal.wasm','./vision_wasm_nosimd_internal.js','./vision_wasm_nosimd_internal.wasm'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='squat-coach-heavy').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -15,3 +15,5 @@ self.addEventListener('fetch',e=>{
   if(page){e.respondWith(fetch(e.request).then(save).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(h=>h||caches.match('./'))));return}
   e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(save)));
 });
+// tapping the rest notice opens the app again
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{const c=L.find(x=>'focus' in x);return c?c.focus():clients.openWindow('./')}))});

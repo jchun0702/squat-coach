@@ -239,6 +239,13 @@ input,textarea,select,.rules,.srcs{-webkit-user-select:text;user-select:text}
 .card{background:var(--panel);border-radius:18px;padding:16px;margin-bottom:12px}
 .card .chd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.card .chd b{font-size:17px}.card .chd span{font-size:13px;color:var(--mute)}
 .hidebox{margin:10px 0 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:14px}.hidebox ul{margin:6px 0 8px;padding-left:18px}.hidebox li{margin:3px 0}
+.woback{flex:0 0 auto;border:0;border-radius:99px;padding:8px 12px;margin-right:8px;background:var(--red);color:#fff;font:600 15px "IBM Plex Sans KR",sans-serif;cursor:pointer}.woback[hidden]{display:none}
+.woput{margin:0 0 14px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--red) 10%,var(--bg));border:1.5px solid var(--red)}.woput b{display:block;font-size:16px}.woput p{margin:4px 0 10px;font-size:14px;color:var(--mute)}.woput[hidden]{display:none}.woput .btns{display:flex;gap:8px;flex-wrap:wrap}
+.hrow2.tap{cursor:pointer}.hgo{margin-left:auto;font-style:normal;color:var(--mute)}
+.anbig{display:flex;gap:14px;align-items:center;margin:12px 0}.anbig .sc{width:64px;height:64px;font-size:24px}.anbig b{display:block}.anbig span{font-size:14px;color:var(--mute)}
+.anl,.anr{margin:0;padding-left:20px;font-size:14px}.anl li,.anr li{margin:4px 0}.anr{list-style:none;padding-left:0}.anbig .sc small{font-size:14px}.anbig .sc{white-space:nowrap}.anr .pill{margin:0 6px}
+.ansets{display:grid;gap:6px}.ansets button{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:14px "IBM Plex Sans KR",sans-serif}.ansets button[aria-pressed=true]{border-color:var(--red)}
+.wana{display:block;width:100%;text-align:left;border:0;background:none;color:var(--red);font:600 13px "IBM Plex Sans KR",sans-serif;padding:2px 0 6px 34px;cursor:pointer}
 .btn:disabled{opacity:.4;box-shadow:none;cursor:default}.mbox{max-height:90vh;overflow-y:auto}.mq{margin:14px 0 6px;font-size:15px}.mq small{font-weight:400;color:var(--mute)}.cdin{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-top:6px}.cdin input{font:16px "IBM Plex Sans KR",sans-serif;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
 .hcd{display:block;margin:10px auto 0}.cdl .cdh{display:flex;justify-content:space-between;align-items:center}.cdl .x{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer}.cal button.cd{position:relative}.cal button.cd::before{content:'';position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:3px;border-radius:50%;background:var(--blue)}.cal button.cd.wo::after{margin-left:-6px}
 .bpsteps{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.5}#bpCv{display:block;max-width:100%;max-height:46vh;margin:10px auto;border-radius:12px}.bptab{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;font-size:15px;margin:6px 0}.bptab span{color:var(--mute);font-size:13px;align-self:center}.bptab b.num{text-align:right}
@@ -386,7 +393,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
 </head><body>
 
 <header class="appbar">
-  <div class="hrow"><h1 id="appTitle">자세 코치</h1><button class="who" id="whoBtn" type="button"></button><button class="menuBtn" id="menuBtn" type="button" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>
+  <div class="hrow"><button class="woback" id="woBack" type="button" hidden aria-label="루틴으로 돌아가기">‹ 루틴</button><h1 id="appTitle">자세 코치</h1><button class="who" id="whoBtn" type="button"></button><button class="menuBtn" id="menuBtn" type="button" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>
   <nav class="steps4" id="flowNav" aria-label="분석 단계"><button type="button" data-go="pick"><i>1</i>운동</button><button type="button" data-go="how"><i>2</i>방법</button><button type="button" data-go="an"><i>3</i>분석</button><button type="button" data-go="res"><i>4</i>결과</button></nav>
 </header>
 <section class="band wrap" data-tab="rt" hidden>
@@ -565,6 +572,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
 </section>
 
 <section class="band wrap" data-tab="res" hidden>
+  <div id="woPut" class="woput" hidden></div>
   <h2 id="sumTitle">요약</h2>
   <div class="sum">
     <div><div id="sumMain"></div><ul id="sumList"></ul></div>
@@ -677,6 +685,10 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
   <label class="chk"><input type="checkbox" id="icStaff"> 직원 확인: 위 내용을 설명했고, 본인이 스스로 괜찮다고 했습니다. 만 14세 이상이며, 보호자 동의가 필요한 분은 보호자 확인도 받았습니다.</label>
   <div class="btns"><button class="btn pri big" type="button" id="icYes" disabled>괜찮아요, 보낼게요</button><button class="btn big" type="button" id="icNo">안 보낼래요</button></div>
 </div></div>
+<div class="consent" id="anm" hidden role="dialog" aria-labelledby="anmT"><div class="cbox mbox">
+  <div class="pkhd"><h3 id="anmT">분석 기록</h3><button class="btn" type="button" id="anmClose">닫기</button></div>
+  <div id="anmB"></div>
+</div></div>
 <div class="consent" id="cdm" hidden role="dialog" aria-labelledby="cdT"><div class="cbox mbox">
   <div class="pkhd"><h3 id="cdT">유산소 기록</h3><button class="btn" type="button" id="cdClose">닫기</button></div>
   <p class="note" style="margin:4px 0 0">루틴이나 자세 분석 없이 유산소만 남겨요.</p>
@@ -759,7 +771,7 @@ function setTab(k){if(FLOW.includes(k))lastFlow=k;if(k==='an'&&typeof needSafe==
   const t=FLOW.includes(k)?'flow':k==='goal'?'me':['rt','rd','re','rw'].includes(k)?'home':k;document.querySelectorAll('#tabbar button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   $('flowNav').hidden=!FLOW.includes(k);document.body.dataset.view=k;
   $('appTitle').textContent=FLOW.includes(k)?EX[EXK].name:TT[k];
-  if(k==='home')renderHome();if(k==='log')renderLog();if(k==='me')renderMe();if(k==='rt')renderRt();if(k==='rd')renderRd();if(k==='rw')renderRw();if(k==='re')renderRe();curTab=k;woTick();
+  if(k==='home')renderHome();if(k==='log')renderLog();if(k==='me')renderMe();if(k==='rt')renderRt();if(k==='rd')renderRd();if(k==='rw')renderRw();if(k==='re')renderRe();curTab=k;woLink(k);woTick();
   document.querySelectorAll('.steps4 button').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));curTab=k;
   scrollTo(0,0);requestAnimationFrame(()=>{try{drawChart();draw()}catch(e){}})}
 let curTab='home';document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>setTab(b.dataset.t==='flow'?lastFlow:b.dataset.t));
@@ -1238,8 +1250,8 @@ const CAMK=['depth','depthNear','depthB','trunkShin','hipFirstS','trunkB','romH'
 // many frames where the body was hidden (rack posts, Smith bar): angle tips and a second look with the heavy model
 function hideMsg(){const q=quality();if(q.det==null||(q.det>=.85&&(q.crop+q.fill)<S.frames.length*.15))return '';
   const heavy=S.lmKind==='heavy';
-  return `<div class="hidebox"><b>몸이 가려진 장면이 많았어요</b> <span class="note">(사람을 찾은 장면 ${Math.round(q.det*100)}%${q.crop?', 가까이 다시 본 장면 '+q.crop:''}${q.fill?', 앞뒤로 이어 붙인 장면 '+q.fill:''})</span>
-   <ul><li>랙이나 스미스 머신 안이면 정옆에서 <b>앞쪽으로 30°쯤</b> 돌아가, 기둥 사이 빈칸에 엉덩이, 무릎, 발목이 다 들어오게 찍어 주세요.</li><li>기둥이 몸에 겹치면 폰을 반 걸음 옆으로 옮기고, 허리 아래 높이에 두세요.</li><li>세이프티 바는 가능하면 무릎보다 낮게 두면 다리가 덜 가려져요.</li></ul>
+  return `<div class="hidebox"><b>몸이 기구나 원판에 가려진 장면이 많았어요</b> <span class="note">(사람을 찾은 장면 ${Math.round(q.det*100)}%${q.crop?', 가까이 다시 본 장면 '+q.crop:''}${q.fill?', 앞뒤로 이어 붙인 장면 '+q.fill:''})</span>
+   <ul><li>랙이나 스미스 머신 안이면 정옆에서 <b>앞쪽으로 30°쯤</b> 돌아가, 기둥 사이 빈칸에 엉덩이, 무릎, 발목이 다 들어오게 찍어 주세요.</li><li>기둥이 몸에 겹치면 폰을 반 걸음 옆으로 옮기고, 허리 아래 높이에 두세요.</li><li>세이프티 바는 가능하면 무릎보다 낮게 두면 다리가 덜 가려져요.</li><li>바벨 원판이 몸을 가리면 원판이 몸 앞이나 뒤로 비켜나게 30°쯤 돌려 찍어요.</li></ul>
    ${heavy?'<p class="note" style="margin:6px 0 0">정밀 인식으로 분석한 결과입니다.</p>':`<button class="btn" type="button" data-heavy="1">정밀 인식으로 다시 분석</button><p class="note" style="margin:6px 0 0">더 큰 인식 모델로 다시 봐요. 두세 배 느리고, 처음 한 번 ${HEAVY_MB}MB를 받아요(와이파이 권장). 이후엔 폰에 저장돼요.</p>`}</div>`}
 const camMsg=()=>S.cam?`<p class="note" style="margin:8px 0 0">📐 폰이 ${S.cam==='high'?'몸보다 꽤 높은 곳에서 내려다보며':'바닥 가까이에서 올려다보며'} 찍힌 것 같습니다. 횟수와 좌우 균형은 그대로 믿어도 되지만, 앉은 깊이와 몸통 각도는 실제와 몇 도 다를 수 있습니다. 다음엔 폰을 허리 아래 높이에 두면 더 정확합니다.</p>`:'';
 const SHORT={overH:'허리 말고 엉덩이로',pathH:'엉덩이를 곧게 내리세요',depth:'조금 더 앉으세요',depthNear:'한 뼘만 더',trunkShin:'가슴을 세우세요',heel:'뒤꿈치 붙이세요',hipFirstS:'가슴과 엉덩이 같이',valgus:'무릎을 바깥으로',shift:'양발에 고르게',depthB:'조금 더 내려가세요',kneeToe:'앞발을 조금 앞으로',trunkB:'몸통을 세우세요',romB:'가슴까지 내리세요',lockB:'끝까지 펴세요',touchHigh:'조금 더 아래에 닿게',touchLow:'조금 더 위에 닿게',forearm:'전완을 수직으로',hipLift:'엉덩이 붙이세요',barAway:'바를 몸에 붙이세요',shBehind:'어깨를 바 위로',hipFirst:'등 각도 유지',lockD:'끝까지 서세요',lockO:'팔을 끝까지',barFwd:'바를 머리 위로',leanBack:'허리 젖히지 마세요',kneeDip:'무릎 고정',romO:'쇄골까지 내리세요',upright:'더 숙이세요',leanG:'엉덩이 목표: 더 숙이기',jerk:'반동 없이',romR:'끝까지 당기세요'};
@@ -1303,6 +1315,29 @@ Object.assign(FIRST,{notUp:'일어설 때 무릎과 엉덩이를 끝까지 펴�
 // The pose engine sometimes swaps left and right from one frame to the next (a rack post or the back leg on a bench makes it worse).
 // Walk through the frames and swap a limb back when that keeps it closer to where it was; a joint the engine barely sees
 // that suddenly jumps is held where it was. Frames the person fixed by hand are left alone.
+function pickNear(C,box){if(!C.length)return null;
+  if(!box)return C.reduce((a,c)=>c.b.h>a.b.h?c:a).p;
+  let best=null,bd=1e9;for(const c of C){const d=Math.hypot(c.b.cx-box.cx,c.b.cy-box.cy)/Math.max(box.h,.05)+Math.abs(c.b.h-box.h)/Math.max(box.h,.05);if(d<bd){bd=d;best=c}}
+  return bd<.9?best.p:null}
+// After the whole video: link the people across frames into tracks and keep the one who is exercising:
+// seen in many frames, moving up and down the most for their size. Others stay as choices ('다른 사람 분석하기').
+function pickTrack(F){if(!F.some(f=>f.C&&f.C.length>1))return null;
+  const T=[];F.forEach((f,i)=>{const C=f.C||(f.lm?[f.lm]:[]),used=new Set();
+    C.forEach(l=>{const b=lmBox(l);if(!b)return;let bt=null,bd=1e9;
+      for(const tr of T){if(used.has(tr)||f.t-tr.lt>1.2)continue;const d=Math.hypot(b.cx-tr.lb.cx,b.cy-tr.lb.cy)/Math.max(tr.lb.h,.05)+Math.abs(b.h-tr.lb.h)/Math.max(tr.lb.h,.05);if(d<bd){bd=d;bt=tr}}
+      if(!bt||bd>.9){bt={it:{},lb:b,lt:f.t};T.push(bt)}used.add(bt);bt.it[i]=l;bt.lb=b;bt.lt=f.t})});
+  const sd=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)};
+  T.forEach(tr=>{const L=Object.values(tr.it),hs=L.map(l=>lmBox(l).h).sort((a,b)=>a-b),h=hs[hs.length>>1]||.1;
+    const hip=L.map(l=>(l.lhip.y+l.rhip.y)/2),sh=L.map(l=>(l.lsh.y+l.rsh.y)/2),wr=L.map(l=>(l.lwr.y+l.rwr.y)/2);
+    tr.n=L.length;tr.score=L.length<6?0:(L.length/F.length)*(.05+(sd(hip)+sd(sh)+.5*sd(wr))/h)*Math.sqrt(h)});
+  const K=T.filter(t=>t.score>0).sort((a,b)=>b.score-a.score);if(K.length<2)return null;
+  useTrack(F,K[0]);return K}
+function trackMsg(){if(!S.tracks||S.tracks.length<2)return '';
+  return `<div class="hidebox"><b>화면에 ${S.tracks.length}명이 찍혀서, 가장 많이 움직인 사람을 분석했어요</b><p class="note" style="margin:4px 0 8px">빨간 뼈대가 다른 사람에게 붙어 있으면 눌러 주세요.</p><button class="btn" type="button" data-trk="1">다른 사람 분석하기 (${S.trackI+1}/${S.tracks.length})</button></div>`}
+document.addEventListener('click',e=>{if(!(e.target&&e.target.dataset&&e.target.dataset.trk)||!S.tracks)return;
+  S.trackI=(S.trackI+1)%S.tracks.length;useTrack(S.frames,S.tracks[S.trackI]);S.nFill=fillGaps(S.frames);const t=S.t;analyse();S.t=t;renderAll();updHist();queueSend();
+  $('hideAn').innerHTML=hideMsg()+trackMsg();$('status').textContent=`${S.trackI+1}번째 사람으로 다시 분석했습니다. ${S.reps.length}회.`});
+function useTrack(F,tr){F.forEach((f,i)=>{if(f.C){f.lm=tr.it[i]||null;f.fill=undefined}})}
 // short gaps (a post or the bar hid the body for a moment): draw a straight line between the frames on each side, marked as filled and less sure
 function fillGaps(F,maxGap=.5){let n=0,a=-1;for(let i=0;i<F.length;i++){if(!F[i].lm)continue;
     if(a>=0&&i-a>1&&F[i].t-F[a].t<=maxGap){const A=F[a].lm,B=F[i].lm;for(let j=a+1;j<i;j++){const u=(F[j].t-F[a].t)/(F[i].t-F[a].t),o={};
@@ -1489,8 +1524,9 @@ const HEAVY_MB=30,heavyOn=()=>store.get('heavy')==='1';
 async function modelBuf(kind,base){if(MBUF[kind])return MBUF[kind];
   const url=base+(kind==='heavy'?'pose_heavy.task':'pose_model.wasm'),r=await fetch(url);if(!r.ok)throw new Error('정밀 인식 모델을 받지 못했습니다. 인터넷 연결을 확인해 주세요');
   const n=+r.headers.get('content-length')||0;if(!n||!r.body||kind!=='heavy')return MBUF[kind]=new Uint8Array(await r.arrayBuffer());
-  const rd=r.body.getReader(),out=new Uint8Array(n);let got=0;for(;;){const {done,value}=await rd.read();if(done)break;out.set(value,got);got+=value.length;ov('2/3 단계',`정밀 인식 모델을 받는 중 ${Math.round(got/n*100)}% (처음 한 번만, ${HEAVY_MB}MB)`,3+got/n*5)}
-  return MBUF[kind]=got===n?out:out.slice(0,got)}
+  // the server may send it compressed, so the bytes read can be more than content-length: collect chunks, never write into a fixed-size buffer
+  const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const pc=Math.min(99,Math.round(got/n*100));ov('2/3 단계',`정밀 인식 모델을 받는 중 ${pc}% (처음 한 번만, ${HEAVY_MB}MB)`,3+pc/20)}
+  const out=new Uint8Array(got);let o=0;for(const c of parts){out.set(c,o);o+=c.length}return MBUF[kind]=out}
 async function getLandmarker(kind='full'){
   if(landmarker&&lmKind===kind)return landmarker;
   if(landmarker){try{landmarker.close()}catch(e){}landmarker=null}if(cropLm){try{cropLm.close()}catch(e){}cropLm=null}
@@ -1499,7 +1535,7 @@ async function getLandmarker(kind='full'){
   const v=await import(base+'vision_bundle.mjs');
   const files=await v.FilesetResolver.forVisionTasks(base.replace(/\/$/,''));
   const model=await modelBuf(kind,base);lmKind=kind;LMV={v,files,model};
-  const opts=d=>({baseOptions:{modelAssetBuffer:model,delegate:d},runningMode:'VIDEO',numPoses:1});
+  const opts=d=>({baseOptions:{modelAssetBuffer:model,delegate:d},runningMode:'VIDEO',numPoses:3});
   // iPhone and iPad: the GPU path can return no people at all, so start on CPU there.
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   try{if(ios)throw 0;landmarker=await v.PoseLandmarker.createFromOptions(files,opts('GPU'));engine='GPU'}
@@ -1576,7 +1612,9 @@ async function loadVideo(file){
       const img=grab();ts=Math.max(ts+1,base+Math.round(t*1000));
       const bl=isBlank(img);if(bl)blanks++;
       LTS=ts;let res;try{res=lm.detectForVideo(img,ts)}catch(e){if(!lmMake)throw e;landmarker=lm=await lmMake();lmMake=null;engine='CPU';res=lm.detectForVideo(img,LTS=ts+=1)}
-      let l=res.landmarks&&res.landmarks[0],cr=0;
+      // several people in the frame: follow the one near where our person just was (first frame: the biggest)
+      const cands=(res.landmarks||[]).map(p=>({p,b:lmBox(toLm(p))})).filter(c=>c.b);
+      let l=pickNear(cands,lastBox&&t-lastBoxT<1.5?lastBox:null),cr=0;
       // nobody in the whole frame, or a small far-away person: look again closer, from the full-size frame
       const b=l?lmBox(toLm(l)):null,small=b&&b.h<.4&&!rot;
       if(!bl&&(!l||small)){const CL=await getCropLm().catch(()=>null);if(CL){const src=rot?img:vid,W=rot?img.width:vid.videoWidth,H=rot?img.height:vid.videoHeight;
@@ -1584,7 +1622,8 @@ async function loadVideo(file){
         if(small)tryB(b);else if(lastBox&&t-lastBoxT<1.5)tryB(lastBox);else if(t-lastTile>=.5){lastTile=t;for(const bb of tiles(W,H)){if(tryB(bb))break}}
         if(c){const cb=lmBox(toLm(c));if(cb&&(!b||cb.h>.5*b.h)){l=c;cr=1;nCrop++}}}}
       if(l){found++;const bb=lmBox(toLm(l));if(bb){lastBox=bb;lastBoxT=t}}
-      F.push({t,lm:toLm(l),crop:cr||undefined});
+      const C=cands.map(c=>toLm(c.p));if(cr)C.push(toLm(l));
+      F.push({t,lm:toLm(l),crop:cr||undefined,C:C.length?C:undefined});
       $('bar').style.width=(t/dur*100)+'%';$('status').textContent=`분석 중 ${pct(t)}%`;
       ov('3/3 단계',`분석 중 ${pct(t)}%  사람 인식 ${found}/${F.length}`+(bl?'  (화면이 비어 있음)':''),10+t/dur*90);
       S.frames=F;S.t=t;draw();  // show this frame and its skeleton right away; drawing uses its own canvas, so the frames the engine reads stay the same
@@ -1617,13 +1656,14 @@ async function loadVideo(file){
       if(!redo)break;
     }
     $('ovl').classList.remove('slim');
+    S.tracks=pickTrack(F);S.trackI=0;
     const nFill=fillGaps(F);S.nCrop=nCrop;S.nFill=nFill;S.lmKind=lmKind;
     diag=`읽은 방식 ${mode==='seek'?'장면 이동':'재생'}${rot?', '+rot+'도 돌림':''}, 엔진 ${engine}${lmKind==='heavy'?' 정밀':''}, 사람 인식 ${found}/${F.length} 프레임${nCrop?' (가까이 다시 본 장면 '+nCrop+')':''}${nFill?', 이어 붙인 장면 '+nFill:''}, 빈 화면 ${blanks}`;
     S.frames=F;analyse();
 
     $('status').textContent=found<F.length*.5?'사람을 잘 찾지 못한 구간이 많습니다. 몸 전체가 보이게 다시 찍어 보세요.':`${EX[EXK].name}로 분석했습니다.${(EX[EXK].views||EX[EXK].frontal)?' '+VIEWN[S.view]+' 찍은 영상으로 판단했습니다.':''} 운동을 바꾸면 같은 영상을 다시 분석합니다.`;
     S.t=0;vid.currentTime=0;S.playing=true;vid.playbackRate=S.rate;vid.play().catch(()=>{S.playing=false;S.t=Math.max(0,S.dur-.05);$('play').textContent='재생';draw()});
-    renderAll();afterAnalysis();$('status').textContent+=' ('+diag+')';$('hideAn').innerHTML=hideMsg();
+    renderAll();afterAnalysis();$('status').textContent+=' ('+diag+')';$('hideAn').innerHTML=hideMsg()+trackMsg();
     if(found<F.length*.5)ov('분석 끝',lmKind==='heavy'?'정밀 인식으로도 사람을 잘 찾지 못했습니다. 아래 안내대로 각도를 바꿔 다시 찍어 보세요':'사람을 잘 찾지 못했습니다. 기구에 가렸다면 아래 \'정밀 인식으로 다시 분석\'을 눌러 보세요',null,false),setTimeout(ovHide,5000);
     else{ov('분석 끝',S.reps.length?`${S.reps.length}회를 찾았습니다. 잠시 뒤 결과로 넘어갑니다`:'반복을 찾지 못했습니다. 동작 전체가 보이게 찍어 주세요',100,!!S.reps.length);setTimeout(()=>{const go=!$('ovBtn').hidden;ovHide();if(go&&curTab==='an')setTab('res')},3000)}
   }catch(e){
@@ -1637,7 +1677,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.17';
+const APP_VER='2.18';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -1691,12 +1731,12 @@ function queueSend(){
 }
 function afterAnalysis(){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   if(S.reps.length&&(S.src==='video'||S.src==='review'||(INST&&S.src==='live'))){const u=CU();u.hist=u.hist||[];curHist={id:sid,at:Date.now(),ex:EXK,src:S.src,n:0,g:[],fb:{all:null,reps:[],note:''}};u.hist.unshift(curHist);if(u.hist.length>100)u.hist.length=100;updHist()}else curHist=null;
-  renderReps();if(!curHist)renderDay();queueSend()}
+  renderReps();if(!curHist)renderDay();renderWoPut();queueSend()}
 function updHist(){if(!curHist)return;curHist.n=S.reps.length;curHist.g=S.reps.map(r=>r.grade);curHist.ex=EXK;curHist.goal=goalLabel();
   {const k={},A=x=>{const v=S.reps.map(r=>r.k&&r.k[x]).filter(v=>typeof v==='number');return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:null};['trunk','knee','thighA'].forEach(x=>k[x]=A(x));curHist.k=k}
   {const iss={};S.reps.forEach(r=>r.issues.forEach(([k])=>iss[k]=(iss[k]||0)+1));curHist.iss=iss;
    const v=S.reps.map(r=>r.rows[0]&&parseFloat(r.rows[0][1])).filter(x=>isFinite(x));curHist.mv=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;curHist.mvL=S.reps[0]&&S.reps[0].rows[0]?S.reps[0].rows[0][0]:''}
-  setTimeout(()=>{try{renderTrend();renderDay()}catch(e){}},0);curHist.edits=S.frames.filter(f=>f.edited).length;saveUsers()}
+  setTimeout(()=>{try{renderTrend();renderDay()}catch(e){}},0);curHist.edits=S.frames.filter(f=>f.edited).length;curHist.reps=S.reps.map(r=>({g:r.grade,i:r.issues.map(x=>x[0])}));saveUsers();renderWoPut()}
 // compare today's sets of the same exercise: each analysis (or each set inside one video) is one set
 function renderDay(){const box=$('dayBox');if(!curHist){box.hidden=true;return}
   const t0=d0(curHist.at),L=(CU().hist||[]).filter(x=>x.ex===curHist.ex&&x.at>=t0&&x.at<t0+DAY&&x.n).sort((a,b)=>a.at-b.at);
@@ -1836,7 +1876,7 @@ function liveStep(now){
   lastDet=now;const t=(now-liveT0)/1000;
   LTS=Math.max(LTS+1,Math.round(now));let res;try{res=landmarker.detectForVideo(grab(),LTS)}catch(e){return}
   S.aspect=vid.videoWidth/vid.videoHeight;
-  let l0=res.landmarks&&res.landmarks[0];
+  let l0=pickNear((res.landmarks||[]).map(p=>({p,b:lmBox(toLm(p))})).filter(c=>c.b),liveBox&&t-liveBoxT<1.5?liveBox:null);
   // lost the person behind a post: look again around where they just were
   if(!l0&&!rot&&cropLm&&liveBox&&t-liveBoxT<1.5&&vid.videoWidth){const c=cropDetect(cropLm,vid,vid.videoWidth,vid.videoHeight,liveBox);if(c)l0=c}
   if(l0){const bb=lmBox(toLm(l0));if(bb){liveBox=bb;liveBoxT=t}}
@@ -2060,7 +2100,7 @@ function renderReps(){
       `<div class="tally"><b>고칠 점 한눈에</b>${E.map(([q,n])=>`<div class="tl"><span>${SHORT[q]||q}</span><i><u style="width:${n/R.length*100}%"></u></i><em>${n}/${R.length}회</em></div>`).join('')}</div>`;
     $('seeWorst').onclick=()=>{seekTo(w.tb);S.playing=false;vid.pause();$('play').textContent='재생';$('stage').scrollIntoView({block:'center',behavior:'smooth'})}}
   else $('sumMain').innerHTML=`<div class="focus ok"><small>이번 세트</small><strong>${R.length}회 모두 안정적입니다</strong><p>무게나 횟수를 조금씩 늘려도 좋겠습니다.</p></div>`;
-  if(S.src==='video')$('sumMain').insertAdjacentHTML('beforeend',hideMsg());
+  if(S.src==='video')$('sumMain').insertAdjacentHTML('beforeend',hideMsg()+trackMsg());
   if(R.length&&S.src!=='demo')$('sumMain').insertAdjacentHTML('beforeend',camMsg()+(S.dropped?`<p class="note" style="margin:8px 0 0">걸어 들어오기, 바 잡기처럼 반복이 아닌 움직임 ${S.dropped}개는 세지 않았습니다. 영상은 자르지 않고 그대로 넣어도 됩니다.</p>`:''));
   const L=[];
   if(R.length){
@@ -2380,6 +2420,7 @@ $('cdSave').onclick=()=>{const m=Math.round(+$('cdMin').value),km=+$('cdKm').val
   const u=CU();u.cardio=u.cardio||[];u.cardio.push({id:'c'+Date.now().toString(36),at,t:cdS.t,min:m,km:$('cdKmW').hidden?0:Math.round(km*10)/10,f:cdS.f});
   u.cardio.sort((a,b)=>b.at-a.at);if(u.cardio.length>500)u.cardio.length=500;saveUsers();$('cdm').hidden=true;
   try{renderLog()}catch(e){}try{renderMe()}catch(e){}if(typeof toast==='function')toast('유산소를 기록했어요');};
+$('anmClose').onclick=()=>{$('anm').hidden=true};
 $('cdClose').onclick=()=>{$('cdm').hidden=true};$('hCd').onclick=cdOpen;$('woCd').onclick=cdOpen;
 function cdLine(c){const d=new Date(c.at);return `<div class="wsum cdl"><b class="cdh">유산소: ${escH(cdN(c.t))}<button type="button" class="x" data-cdel="${c.id}">지우기</button></b><span>${d.getMonth()+1}월 ${d.getDate()}일, ${c.min}분${c.km?', '+c.km+'km':''}, ${(CDF.find(x=>x[0]===c.f)||CDF[1])[1]}</span></div>`}
 // ---------- body proportions from one standing photo ----------
@@ -2483,7 +2524,7 @@ function renderRw(){const w=CU().wo;if(!w){setTab('rt');return}
     return `<div class="wex"><div class="wh">${exPic(it.ex)}<b>${escH(LIBN(it.ex))}</b><span>${canAna(it.ex)?`<button type="button" data-ana="${ii}">자세 분석</button>`:''}<button type="button" class="x" data-mv="${ii},-1" aria-label="위로" ${ii?'':'disabled'}>↑</button><button type="button" class="x" data-mv="${ii},1" aria-label="아래로" ${ii<w.items.length-1?'':'disabled'}>↓</button><button type="button" class="x" data-rmx="${ii}" aria-label="이 운동 빼기">✕</button></span></div>
     <p class="wn">목표 ${it.sets.length}세트 × ${it.goal}회${L?', 지난번 '+L.map(s=>s.kg+'kg×'+s.reps).join(' '):''}</p>
     <div class="srow hd"><span>세트</span><span>지난번</span><span>kg</span><span>회</span><span></span></div>
-    ${it.sets.map((s,si)=>`<div class="srow${s.done?' done':''}"><span class="num">${si+1}</span><span class="prev">${L&&L[si]?L[si].kg+'×'+L[si].reps:'-'}</span><input type="number" inputmode="decimal" min="0" max="500" step="0.5" value="${s.kg}" data-kg="${ii},${si}" aria-label="${si+1}세트 무게"><input type="number" inputmode="numeric" min="0" max="100" value="${s.reps}" data-rp="${ii},${si}" aria-label="${si+1}세트 횟수"><button type="button" data-ok="${ii},${si}" aria-label="${si+1}세트 완료" aria-pressed="${s.done}">✓</button></div>`).join('')}
+    ${it.sets.map((s,si)=>`<div class="srow${s.done?' done':''}"><span class="num">${si+1}</span><span class="prev">${L&&L[si]?L[si].kg+'×'+L[si].reps:'-'}</span><input type="number" inputmode="decimal" min="0" max="500" step="0.5" value="${s.kg}" data-kg="${ii},${si}" aria-label="${si+1}세트 무게"><input type="number" inputmode="numeric" min="0" max="100" value="${s.reps}" data-rp="${ii},${si}" aria-label="${si+1}세트 횟수"><button type="button" data-ok="${ii},${si}" aria-label="${si+1}세트 완료" aria-pressed="${s.done}">✓</button></div>${s.ana&&histById(s.ana)?`<button type="button" class="wana" data-hv="${s.ana}">📷 ${si+1}세트 자세 분석: ${anaLine(histById(s.ana))} 〉</button>`:''}`).join('')}
     <div class="setops"><button type="button" class="wadd" data-rmset="${ii}"${it.sets.length<2?' disabled':''}>− 세트 빼기</button><button type="button" class="wadd" data-addset="${ii}">+ 세트 추가</button></div></div>`}).join('');
   $('rwRest').innerHTML=[60,90,120,180].map(v=>`<button type="button" data-rs="${v}" aria-pressed="${w.rest===v}">${fmtT(v)}</button>`).join('');
   $('rwRest').querySelectorAll('button').forEach(b=>b.onclick=()=>{w.rest=+b.dataset.rs;saveUsers();restStart(w.rest);renderRw()});
@@ -2492,12 +2533,27 @@ function renderRw(){const w=CU().wo;if(!w){setTab('rt');return}
     for(let j=b+1;j<w.items[a].sets.length;j++)if(!w.items[a].sets[j].done&&w.items[a].sets[j].kg==='')w.items[a].sets[j].kg=w.items[a].sets[b].kg;saveUsers()});
   W.querySelectorAll('[data-rp]').forEach(e=>e.onchange=()=>{const[a,b]=ix(e.dataset.rp),v=parseInt(e.value);w.items[a].sets[b].reps=v>=0&&v<=100?v:'';saveUsers()});
   W.querySelectorAll('[data-ok]').forEach(e=>e.onclick=()=>{const[a,b]=ix(e.dataset.ok),s=w.items[a].sets[b];s.done=!s.done;saveUsers();
-    if(s.done&&!w.back){try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}restStart(w.rest)}const y=scrollY;renderRw();scrollTo(0,y)});
+    if(s.done&&!w.back){try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}askNotif();restStart(w.rest)}const y=scrollY;renderRw();scrollTo(0,y)});
   W.querySelectorAll('[data-rmset]').forEach(e=>e.onclick=()=>{const it=w.items[+e.dataset.rmset];if(it.sets.length<2)return;let j=it.sets.map(s=>s.done).lastIndexOf(false);if(j<0)j=it.sets.length-1;it.sets.splice(j,1);saveUsers();const y=scrollY;renderRw();scrollTo(0,y)});
   W.querySelectorAll('[data-addset]').forEach(e=>e.onclick=()=>{const it=w.items[+e.dataset.addset],l=it.sets[it.sets.length-1];it.sets.push({kg:l?l.kg:'',reps:l?l.reps:it.goal,done:false});saveUsers();const y=scrollY;renderRw();scrollTo(0,y)});
   W.querySelectorAll('[data-mv]').forEach(e=>e.onclick=()=>{const[a,d]=ix(e.dataset.mv),b=a+d;if(b<0||b>=w.items.length)return;[w.items[a],w.items[b]]=[w.items[b],w.items[a]];saveUsers();renderRw()});
   W.querySelectorAll('[data-rmx]').forEach(e=>e.onclick=()=>{if(!confirm(LIBN(w.items[+e.dataset.rmx].ex)+'을(를) 오늘 운동에서 뺄까요?'))return;w.items.splice(+e.dataset.rmx,1);saveUsers();renderRw()});
-  W.querySelectorAll('[data-ana]').forEach(e=>e.onclick=()=>{setExercise(w.items[+e.dataset.ana].ex);setTab('how')})}
+  W.querySelectorAll('[data-ana]').forEach(e=>e.onclick=()=>{woAna=+e.dataset.ana;setExercise(w.items[woAna].ex);setTab('an')});
+  W.querySelectorAll('[data-hv]').forEach(e=>e.onclick=()=>openAna(e.dataset.hv))}
+// ---------- analysis opened from a routine: a way back, and the counted reps go into the next set ----------
+let woAna=null;  // index of the routine exercise the analysis was opened from
+function woItem(){const w=CU().wo;if(!w||woAna==null)return null;let it=w.items[woAna];if(!it||it.ex!==EXK)it=w.items.find(i=>i.ex===EXK);return it||null}
+function woLink(k){const w=CU().wo;if(!w||(!FLOW.includes(k)&&k!=='rw'))woAna=null;
+  const on=woAna!=null&&!!w&&FLOW.includes(k);$('woBack').hidden=!on;if(on)$('woBack').textContent='‹ '+(w.name.length>8?'루틴':w.name);
+  renderWoPut()}
+$('woBack').onclick=()=>setTab('rw');
+function renderWoPut(){const box=$('woPut'),it=woItem();
+  if(!it||!curHist||!S.reps.length||curHist.wo){box.hidden=true;return}
+  const si=it.sets.findIndex(s=>!s.done),n=S.reps.length;
+  box.hidden=false;box.innerHTML=`<b>루틴에 이 세트 기록하기</b><p>${escH(LIBN(it.ex))} ${si<0?it.sets.length+1:si+1}세트를 ${n}회로 체크하고 쉬는 시간을 시작해요.</p><div class="btns"><button class="btn pri" type="button" id="woPutOk">${n}회 기록하고 루틴으로</button><button class="btn" type="button" id="woPutNo">루틴으로만 돌아가기</button></div>`;
+  $('woPutOk').onclick=()=>{const w=CU().wo;let s=it.sets.find(x=>!x.done);if(!s){const l=it.sets[it.sets.length-1];s={kg:l?l.kg:'',reps:n,done:false};it.sets.push(s)}
+    s.reps=n;s.done=true;s.ana=curHist.id;curHist.wo=w.at;curHist.kg=+s.kg||curHist.kg;saveUsers();askNotif();if(!w.back)restStart(w.rest);setTab('rw')};
+  $('woPutNo').onclick=()=>setTab('rw')}
 $('rwAddBtn').onclick=()=>openPicker(k=>{const w=CU().wo;if(!w)return;const L=lastOf(k);w.items.push({ex:k,goal:10,sets:[0,1,2].map(j=>({kg:L&&L[j]?L[j].kg:'',reps:10,done:false}))});saveUsers();renderRw();setTimeout(()=>scrollTo(0,document.body.scrollHeight),50)});
 $('rwQuit').onclick=()=>{if(!confirm('오늘 운동을 기록하지 않고 그만둘까요?'))return;CU().wo=null;saveUsers();restStop();setTab('rt')};
 $('rwDone').onclick=()=>{const u=CU(),w=u.wo;if(!w)return;
@@ -2507,7 +2563,7 @@ $('rwDone').onclick=()=>{const u=CU(),w=u.wo;if(!w)return;
     u.wlog=u.wlog||[];u.wlog.unshift({id:'w'+Date.now().toString(36),at:w.at,end:w.back?w.at:Date.now(),dur:w.back?0:woEl(w),back:w.back?1:0,rid:w.rid,day:w.day,name:w.name,items,pr});u.wlog.sort((a,b)=>b.at-a.at);if(u.wlog.length>300)u.wlog.length=300}
   const wat=w.at;u.wo=null;saveUsers();restStop();calSel=d0(wat);calM=(()=>{const d=new Date(wat);return d.getFullYear()*12+d.getMonth()})();setTab('log')};
 function woLine(w){const d=new Date(w.at),vol=Math.round(w.items.reduce((a,i)=>a+i.sets.reduce((b,s)=>b+s.kg*s.reps,0),0)),min=Math.max(1,Math.round((w.dur||((w.end||w.at)-w.at))/6e4));
-  return `<div class="wsum"><b>${escH(w.name)}</b><span>${d.getMonth()+1}월 ${d.getDate()}일, ${w.back?'나중에 기록':min+'분'}, 총 ${vol.toLocaleString()}kg</span><span>${w.items.map(i=>`${escH(LIBN(i.ex))} ${i.sets.map(s=>s.kg+'×'+s.reps).join(' ')}`).join('<br>')}</span>${w.pr&&w.pr.length?`<span class="pr">새 최고 기록: ${w.pr.map(k=>escH(LIBN(k))).join(', ')}</span>`:''}</div>`}
+  return `<div class="wsum"><b>${escH(w.name)}</b><span>${d.getMonth()+1}월 ${d.getDate()}일, ${w.back?'나중에 기록':min+'분'}, 총 ${vol.toLocaleString()}kg</span><span>${w.items.map(i=>`${escH(LIBN(i.ex))} ${i.sets.map(s=>s.kg+'×'+s.reps).join(' ')}`).join('<br>')}</span>${(()=>{const n=w.items.reduce((a,i)=>a+i.sets.filter(s=>s.ana).length,0);return n?`<span class="pr">📷 자세 분석 ${n}세트 (아래 분석 기록에서 다시 보기)</span>`:''})()}${w.pr&&w.pr.length?`<span class="pr">새 최고 기록: ${w.pr.map(k=>escH(LIBN(k))).join(', ')}</span>`:''}</div>`}
 function renderWoLog(){const A=[...(CU().wlog||[]),...(CU().cardio||[]).map(c=>({...c,cd:1}))].sort((a,b)=>b.at-a.at),L=calSel?A.filter(x=>x.at>=calSel&&x.at<calSel+DAY):A.slice(0,6);
   $('woTitle').textContent=calSel?'그날 운동 일지':'운동 일지';
   $('woList').innerHTML=L.length?L.map(x=>x.cd?cdLine(x):woLine(x)).join(''):`<p class="note" style="margin:0">${calSel?'이 날은 운동 기록이 없어요.':'루틴으로 운동하거나 유산소를 기록하면 여기 쌓입니다.'}</p>`;
@@ -2566,8 +2622,21 @@ const bkTxt=t=>{const d=new Date(t);return `${d.getMonth()+1}월 ${d.getDate()}�
 function woState(){const w=CU().wo,el=$('rwState');if(!el||!w)return;if(w.back){el.className='wostate pz';el.innerHTML=`<b>📅 ${bkTxt(w.back)} 운동을 기록하는 중이에요</b>`;return}el.className='wostate'+(w.pz?' pz':'');
   el.innerHTML=w.pz?`<i class="dot"></i><b>잠시 멈춤</b><button type="button" id="rwRes">이어서 하기</button>`:`<i class="dot"></i><b>운동 중</b><button type="button" id="rwPz">잠시 멈춤</button>`;
   if($('rwRes'))$('rwRes').onclick=woResume;if($('rwPz'))$('rwPz').onclick=()=>woPause(false)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)woPause(true)});
-window.addEventListener('pagehide',()=>woPause(true));
+// leaving the app during a rest or the stopwatch is part of the workout: keep everything running and show the rest outside the app.
+// leaving with nothing running still pauses the workout clock.
+const timerOn=()=>!!((restEnd&&restLeft==null&&restEnd>1)||swT0);
+function onLeave(){if(timerOn()){restNote();return}woPause(true)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)onLeave();else restNoteClose()});
+window.addEventListener('pagehide',onLeave);
+// a notice on the lock screen and notification list: the browser cannot count down outside the app, so it says when the rest ends
+async function notif(title,body){try{if(!('Notification' in window)||Notification.permission!=='granted'||!navigator.serviceWorker)return;const r=await navigator.serviceWorker.ready;await r.showNotification(title,{body,tag:'rest',renotify:true,icon:'icon-192.png',badge:'icon-192.png',vibrate:[200,100,200]})}catch(e){}}
+function restNote(){const w=CU().wo;if(swT0){notif('스톱워치가 계속 돌아가요',`${w?w.name+', ':''}앱으로 돌아오면 이어서 볼 수 있어요`);return}
+  const d=new Date(restEnd),hm=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+  notif(`쉬는 시간 ${fmtT(Math.ceil((restEnd-Date.now())/1000))} 남음`,`${hm}에 끝나요${w?'. 다음: '+nextSetTxt(w):''}`)}
+async function restNoteClose(){try{const r=await navigator.serviceWorker.ready;(await r.getNotifications({tag:'rest'})).forEach(n=>n.close())}catch(e){}}
+function nextSetTxt(w){for(const it of w.items){const i=it.sets.findIndex(s=>!s.done);if(i>=0)return `${LIBN(it.ex)} ${i+1}세트`}return '마무리'}
+// ask once, from a tap (✓ on a set), so the rest can show outside the app
+function askNotif(){try{if('Notification' in window&&Notification.permission==='default'&&store.get('notifAsk')!=='1'){store.set('notifAsk','1');Notification.requestPermission().catch(()=>{})}}catch(e){}}
 // ---------- rest timer and the "운동 중" bar ----------
 let restEnd=0,restLeft=null,swT0=0,swAcc=0;  // countdown end, seconds left while paused, stopwatch start and paused total
 function restStart(sec){swT0=0;swAcc=0;restLeft=null;restEnd=Date.now()+sec*1000;$('restL').textContent='쉬는 시간';$('restPlus').hidden=false;$('restPause').textContent='멈춤';$('rest').hidden=false;woTick()}
@@ -2580,8 +2649,8 @@ $('restPause').onclick=()=>{if(swOn()){if(swT0){swAcc+=Date.now()-swT0;swT0=0;$(
 function woTick(){const w=CU().wo;
   if(swOn())$('restT').textContent=fmtT(swSec());
   else if(restLeft!=null)$('restT').textContent=fmtT(Math.ceil(restLeft));
-  else if(restEnd){const left=(restEnd-Date.now())/1000;if(left<=0){restStop();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{say('쉬는 시간 끝')}catch(e){}}else $('restT').textContent=fmtT(Math.ceil(left))}
-  const showBar=!!w&&curTab!=='rw'&&curTab!=='goal'&&$('rest').hidden;$('wobar').hidden=!showBar;
+  else if(restEnd){const left=(restEnd-Date.now())/1000;if(left<=0){restStop();if(document.hidden)notif('쉬는 시간 끝','다음 세트를 시작하세요');try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{say('쉬는 시간 끝')}catch(e){}}else $('restT').textContent=fmtT(Math.ceil(left))}
+  const showBar=!!w&&curTab!=='rw'&&curTab!=='goal'&&$('rest').hidden&&!(woAna!=null&&FLOW.includes(curTab));$('wobar').hidden=!showBar;
   if(showBar)$('wobar').textContent=w.back?`${bkTxt(w.back)} 기록 중: ${w.name} 〉 돌아가기`:w.pz?`잠시 멈춘 운동: ${w.name} 〉 이어서 하기`:`운동 중: ${w.name}, ${fmtT(woEl(w)/1000)} 〉 돌아가기`;
   if(w&&curTab==='rw'){const done=w.items.reduce((a,i)=>a+i.sets.filter(s=>s.done).length,0),all=w.items.reduce((a,i)=>a+i.sets.length,0);$('rwSub').textContent=w.back?`${bkTxt(w.back)} 기록, 세트 ${done}/${all}`:`${fmtT(woEl(w)/1000)} 운동${w.pz?' (멈춤)':''}, 세트 ${done}/${all}`}}
 $('wobar').onclick=()=>{setTab('rw');woResume()};
@@ -2611,13 +2680,13 @@ function rackSVG(){  // seen from above: four posts, lifter between, phone 45 de
    <rect class="sp-ph" x="36" y="122" width="12" height="7" rx="1.5" transform="rotate(-40 42 125)"/>
    <text class="sp-t" x="150" y="16" text-anchor="middle">위에서 본 모습</text><text class="sp-t" x="150" y="128" text-anchor="middle">앞</text>
    <text class="sp-t" x="14" y="150">옆에서 앞쪽으로 30°쯤, 2~3m</text></svg><p>랙이나 스미스 안에서는 비스듬히 앞쪽, 기둥 사이로</p>`}
-let shotK='floor';
+let shotK='floor';const BARX=['squat','frontsquat','deadlift','rdl','row','ohp','hipthrust','curl'];
 const SHOTS=[['floor','바닥에 세우기','물병이나 가방에 기대어 바닥에 세워요.'],['bench','벤치 위','벤치나 원판 위에 눕혀 세워요.'],['friend','친구가 들기','친구가 쪼그려 앉아 허리 아래에서 들어요.'],['rack','랙 안에서','정옆에서 앞쪽으로 30°쯤 돌아가, 기둥 사이 빈칸에 엉덩이, 무릎, 발목이 다 들어오게 찍어요. 기둥이 몸에 겹치면 폰을 반 걸음 옆으로 옮겨요. 45°보다 많이 돌리면 각도가 실제와 달라져요.']];
 function renderShots(){const ex=EX[EXK],dir=/<b>([^<]+)<\/b>/.exec(ex.hint||''),d=dir?dir[1]:'옆에서',S3=SHOTS.find(x=>x[0]===shotK)||SHOTS[0];
   $('shots').innerHTML=`<div class="shead"><b>폰 두는 법</b><span>${d}, 2~3m, 허리보다 낮게</span></div>
    <div class="schips">${SHOTS.map(([k,n])=>`<button type="button" data-sk="${k}" aria-pressed="${k===S3[0]}">${n}</button>`).join('')}</div>
    <figure class="sbig">${S3[0]==='rack'?rackSVG():shotSVG(S3[0]).replace(/<p>.*<\/p>$/,'')}<figcaption>${S3[2]}</figcaption></figure>
-   <p class="note" style="margin:8px 0 0">머리부터 발끝까지 화면에 다 들어오게 찍어 주세요.</p>`;
+   <p class="note" style="margin:8px 0 0">머리부터 발끝까지 화면에 다 들어오게 찍어 주세요.</p>${BARX.includes(EXK)?`<p class="note" style="margin:6px 0 0"><b>원판 주의:</b> 정옆에서 찍으면 폰 쪽 원판이 ${['deadlift','rdl','row'].includes(EXK)?'무릎과 정강이':'어깨와 머리'}를 가려요. 앞쪽으로 30°쯤 돌려 원판이 몸 앞이나 뒤로 비켜나게 찍어 주세요.</p>`:''}`;
   $('shots').querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{shotK=b.dataset.sk;renderShots()})}
 // ---------- feedback to the operator ----------
 let fbK='idea';const fbDev=()=>/iPhone|iPad/.test(navigator.userAgent)?'iOS':/Android/.test(navigator.userAgent)?'Android':'기타';
@@ -2642,7 +2711,27 @@ setTimeout(fbFlush,3000);addEventListener('online',fbFlush);
 // ---------- home, log, me ----------
 const DAY=864e5,d0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()},goodOf=x=>{const g=x.g||[];return g.length?g.filter(v=>v==='ok').length/g.length:0};
 const histItem=x=>{const d=new Date(x.at),ok=(x.g||[]).filter(g=>g==='ok').length,pc=Math.round(goodOf(x)*100);
-  return `<div class="hrow2"><div class="sc ${pc>=70?'ok':pc>=40?'mid':'bad'}">${pc}</div><div><b>${EXN(x.ex)}</b><span>${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}, ${x.n}회 중 좋음 ${ok}회</span></div></div>`};
+  return `<div class="hrow2 tap" role="button" tabindex="0" data-hv="${x.id}"><div class="sc ${pc>=70?'ok':pc>=40?'mid':'bad'}">${pc}</div><div><b>${EXN(x.ex)}</b><span>${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}, ${x.n}회 중 좋음 ${ok}회${x.wo?', 루틴 중':''}</span></div><em class="hgo">〉</em></div>`};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.hrow2[data-hv]');if(t)openAna(t.dataset.hv)});
+// ---------- one analysis, looked at again later (no video is kept: numbers and verdicts only) ----------
+const histById=id=>(CU().hist||[]).find(x=>x.id===id);
+const anaLine=x=>`${x.n}회, 좋음 ${Math.round(goodOf(x)*100)}%`;
+const hmOf=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function openAna(id){const x=histById(id);if(!x)return;const d=new Date(x.at),pc=Math.round(goodOf(x)*100),G={ok:'좋음',mid:'확인',bad:'고칠 점'};
+  const w=x.wo?(CU().wlog||[]).find(v=>v.at===x.wo)||(CU().wo&&CU().wo.at===x.wo?CU().wo:null):null;
+  const reps=(x.reps||(x.g||[]).map(g=>({g,i:[]}))).map((r,i)=>`<li><b>${i+1}회</b><span class="pill ${r.g}">${G[r.g]||r.g}</span>${r.i&&r.i.length?' '+r.i.map(k=>SHORT[k]||k).join(', '):''}</li>`).join('');
+  const iss=Object.entries(x.iss||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li>${SHORT[k]||k} <b>${v}회</b></li>`).join('');
+  const t0=d0(x.at),same=(CU().hist||[]).filter(y=>y.ex===x.ex&&y.at>=t0&&y.at<t0+DAY&&y.n).sort((a,b)=>a.at-b.at);
+  $('anmT').textContent=EXN(x.ex);
+  $('anmB').innerHTML=`<p class="note" style="margin:0">${d.getMonth()+1}월 ${d.getDate()}일 ${hmOf(x.at)}${w?`, ${escH(w.name)} 중`:''}${x.kg?`, ${x.kg}kg`:''}${x.src==='live'?', 실시간':', 영상'}</p>
+   <div class="anbig"><div class="sc ${pc>=70?'ok':pc>=40?'mid':'bad'}">${pc}<small>%</small></div><div><b>${x.n}회 중 좋음 ${(x.g||[]).filter(g=>g==='ok').length}회</b>${x.mv!=null&&x.mvL?`<span>${x.mvL} 평균 ${x.mv}°</span>`:''}</div></div>
+   ${iss?`<h4 class="mq">많이 나온 고칠 점</h4><ul class="anl">${iss}</ul>`:''}
+   <h4 class="mq">반복마다</h4><ol class="anr">${reps}</ol>
+   ${same.length>1?`<h4 class="mq">그날 ${EXN(x.ex)} 세트들</h4><div class="ansets">${same.map((y,i)=>`<button type="button" data-hv2="${y.id}" aria-pressed="${y.id===x.id}"><b>${i+1}세트</b><span>${hmOf(y.at)}, ${anaLine(y)}</span></button>`).join('')}</div>`:''}
+   <p class="note" style="margin:12px 0 0">영상은 폰에 남기지 않아서, 숫자와 판정만 다시 볼 수 있어요.</p>`;
+  $('anmB').querySelectorAll('[data-hv2]').forEach(b=>b.onclick=()=>openAna(b.dataset.hv2));
+  $('anm').hidden=false}
+
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
 function renderHome(){const h=CU().hist||[],ws=weekStart(),wk=h.filter(x=>x.at>=ws),now=new Date();
   $('hDate').textContent=`${now.getMonth()+1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일`;
