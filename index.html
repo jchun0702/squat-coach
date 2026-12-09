@@ -238,6 +238,7 @@ input,textarea,select,.rules,.srcs{-webkit-user-select:text;user-select:text}
 @media(max-width:600px){[data-tab] .btns>.btn,[data-tab] .btns>label.btn{flex:1 1 calc(50% - 4px)}}
 .card{background:var(--panel);border-radius:18px;padding:16px;margin-bottom:12px}
 .card .chd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.card .chd b{font-size:17px}.card .chd span{font-size:13px;color:var(--mute)}
+.hidebox{margin:10px 0 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:14px}.hidebox ul{margin:6px 0 8px;padding-left:18px}.hidebox li{margin:3px 0}
 .btn:disabled{opacity:.4;box-shadow:none;cursor:default}.mbox{max-height:90vh;overflow-y:auto}.mq{margin:14px 0 6px;font-size:15px}.mq small{font-weight:400;color:var(--mute)}.cdin{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-top:6px}.cdin input{font:16px "IBM Plex Sans KR",sans-serif;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
 .hcd{display:block;margin:10px auto 0}.cdl .cdh{display:flex;justify-content:space-between;align-items:center}.cdl .x{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer}.cal button.cd{position:relative}.cal button.cd::before{content:'';position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:3px;border-radius:50%;background:var(--blue)}.cal button.cd.wo::after{margin-left:-6px}
 .bpsteps{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.5}#bpCv{display:block;max-width:100%;max-height:46vh;margin:10px auto;border-radius:12px}.bptab{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;font-size:15px;margin:6px 0}.bptab span{color:var(--mute);font-size:13px;align-self:center}.bptab b.num{text-align:right}
@@ -556,7 +557,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
       </div>
       <div class="depth"><b id="mLabel"></b><div class="meter"><i id="mI"></i><em id="mMark"></em></div></div>
       <div class="cue"><b>지금 반복의 한마디</b><p id="cueNow"></p></div>
-      <p class="status" id="status"></p>
+      <p class="status" id="status"></p><div id="hideAn"></div>
     </div>
   </div>
   <h2 style="margin-top:28px" id="chartTitle"></h2>
@@ -615,7 +616,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
   <div class="btns" style="margin-top:8px"><button class="btn" id="uNew" type="button">사용자 추가</button><button class="btn" id="uRename" type="button">이름 바꾸기</button><button class="btn" id="uBody" type="button">내 몸 비율 입력</button></div>
 </section>
 <section class="msec" id="modeSec">
-  <h3>쉬운 모드와 기관 모드</h3>
+  <h3>모드</h3>
   <label class="mtog"><input type="checkbox" id="easyTog"><span><b>쉬운 모드</b><br><span class="note">맨몸 운동 3가지만, 큰 글씨, 고칠 점은 하나만 쉬운 말로, 음성 안내. 각도 숫자와 무게는 숨겨요.</span></span></label>
   <label class="mtog"><input type="checkbox" id="instTog"><span><b>기관 모드</b><br><span class="note">병원이나 센터에서 여러 사람이 한 폰을 쓸 때. 영상 녹화를 끄고, 이름 대신 번호를 쓰고, 기록은 세션을 끝내면 지워져요.</span></span></label>
   <div id="idW" hidden class="idw">
@@ -624,6 +625,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
     <div class="btns" style="margin-top:8px"><button class="btn" type="button" id="icChange">이 참가자 동의 다시 묻기</button></div>
   </div>
   <div class="btns" style="margin-top:8px"><a class="btn" href="care.html">직원용 안내와 체크 카드</a></div>
+  <label class="mtog" style="margin-top:12px"><input type="checkbox" id="heavyTog"><span><b>정밀 인식 (영상 분석)</b><br><span class="note">랙이나 스미스 머신 기둥에 몸이 가려질 때 더 잘 잡는 큰 모델로 영상을 분석해요. 두세 배 느리고, 처음 한 번 30MB를 받아요. 실시간 분석은 그대로 빠른 모델을 써요.</span></span></label>
 </section>
 <section class="msec">
   <h3>내 기준</h3>
@@ -1233,6 +1235,12 @@ function htGeo(T,B){if(!T||!B)return null;const s=S.side,A=S.aspect||1,P=(l,k)=>
   return{over:deg(a1+a2),drop:(hb.y-hp.y)/tor,dx:(hb.x-hp.x)*dir/tor}}
 // judgments that lean on angles in the picture and drift most when the phone is held high or set on the floor
 const CAMK=['depth','depthNear','depthB','trunkShin','hipFirstS','trunkB','romH','lockH','hipFirst','lockD','upright','kneeToe'];
+// many frames where the body was hidden (rack posts, Smith bar): angle tips and a second look with the heavy model
+function hideMsg(){const q=quality();if(q.det==null||(q.det>=.85&&(q.crop+q.fill)<S.frames.length*.15))return '';
+  const heavy=S.lmKind==='heavy';
+  return `<div class="hidebox"><b>몸이 가려진 장면이 많았어요</b> <span class="note">(사람을 찾은 장면 ${Math.round(q.det*100)}%${q.crop?', 가까이 다시 본 장면 '+q.crop:''}${q.fill?', 앞뒤로 이어 붙인 장면 '+q.fill:''})</span>
+   <ul><li>랙이나 스미스 머신 안이면 정옆에서 <b>앞쪽으로 30°쯤</b> 돌아가, 기둥 사이 빈칸에 엉덩이, 무릎, 발목이 다 들어오게 찍어 주세요.</li><li>기둥이 몸에 겹치면 폰을 반 걸음 옆으로 옮기고, 허리 아래 높이에 두세요.</li><li>세이프티 바는 가능하면 무릎보다 낮게 두면 다리가 덜 가려져요.</li></ul>
+   ${heavy?'<p class="note" style="margin:6px 0 0">정밀 인식으로 분석한 결과입니다.</p>':`<button class="btn" type="button" data-heavy="1">정밀 인식으로 다시 분석</button><p class="note" style="margin:6px 0 0">더 큰 인식 모델로 다시 봐요. 두세 배 느리고, 처음 한 번 ${HEAVY_MB}MB를 받아요(와이파이 권장). 이후엔 폰에 저장돼요.</p>`}</div>`}
 const camMsg=()=>S.cam?`<p class="note" style="margin:8px 0 0">📐 폰이 ${S.cam==='high'?'몸보다 꽤 높은 곳에서 내려다보며':'바닥 가까이에서 올려다보며'} 찍힌 것 같습니다. 횟수와 좌우 균형은 그대로 믿어도 되지만, 앉은 깊이와 몸통 각도는 실제와 몇 도 다를 수 있습니다. 다음엔 폰을 허리 아래 높이에 두면 더 정확합니다.</p>`:'';
 const SHORT={overH:'허리 말고 엉덩이로',pathH:'엉덩이를 곧게 내리세요',depth:'조금 더 앉으세요',depthNear:'한 뼘만 더',trunkShin:'가슴을 세우세요',heel:'뒤꿈치 붙이세요',hipFirstS:'가슴과 엉덩이 같이',valgus:'무릎을 바깥으로',shift:'양발에 고르게',depthB:'조금 더 내려가세요',kneeToe:'앞발을 조금 앞으로',trunkB:'몸통을 세우세요',romB:'가슴까지 내리세요',lockB:'끝까지 펴세요',touchHigh:'조금 더 아래에 닿게',touchLow:'조금 더 위에 닿게',forearm:'전완을 수직으로',hipLift:'엉덩이 붙이세요',barAway:'바를 몸에 붙이세요',shBehind:'어깨를 바 위로',hipFirst:'등 각도 유지',lockD:'끝까지 서세요',lockO:'팔을 끝까지',barFwd:'바를 머리 위로',leanBack:'허리 젖히지 마세요',kneeDip:'무릎 고정',romO:'쇄골까지 내리세요',upright:'더 숙이세요',leanG:'엉덩이 목표: 더 숙이기',jerk:'반동 없이',romR:'끝까지 당기세요'};
 const FIRST={overH:'맨 위에서 더 올리려 하지 말고 어깨, 엉덩이, 무릎이 일직선인 곳에서 멈추세요. 그 이상은 허리가 대신 젖혀지는 것입니다.',pathH:'내려가는 길을 먼저 고치세요. 어깨를 벤치에 고정한 채 엉덩이가 바닥 쪽으로 곧게 오르내리면 엉덩이에 힘이 계속 실립니다.',depth:'깊이를 먼저 챙기세요. 무게보다 허벅지가 평행까지 내려가는 것이 우선입니다.',depthNear:'거의 다 왔습니다. 한 뼘만 더 앉는 연습을 해 보세요.',trunkShin:'상체와 정강이를 평행하게 맞추는 연습을 해 보세요. 고블릿 스쿼트가 감을 잡는 데 도움이 됩니다.',heel:'발 전체로 바닥을 누르는 감각부터 챙기세요. 발목이 뻣뻣하다면 발목 가동성 운동을 함께 해 보세요.',hipFirstS:'일어설 때 가슴과 엉덩이가 같이 올라오게 연습해 보세요. 무게를 조금 줄이면 쉬워집니다.',valgus:'무릎 방향부터 잡아 보세요. 무릎이 발끝 방향을 따라가게 밀어내는 연습이 좋습니다.',shift:'좌우 균형부터 맞춰 보세요. 거울 앞에서 가볍게 반복하며 양발 무게를 느껴 보세요.',depthB:'깊이부터 챙기세요. 앞무릎이 90°쯤 굽혀질 때까지 내려가는 것이 기준입니다.',kneeToe:'앞발 위치를 반 발짝 앞으로 옮겨 보세요.',trunkB:'몸통 각도를 정해 두고 매번 같게 해 보세요.',romB:'가동 범위부터 챙기세요. 무게를 조금 줄이고 가슴까지 내리는 연습이 좋습니다.',lockB:'매 반복 팔을 끝까지 펴는 습관을 들여 보세요.',touchHigh:'바가 닿는 위치를 가슴 가운데에서 조금 아래로 옮겨 보세요.',touchLow:'바가 닿는 위치를 가슴 가운데로 올려 보세요.',forearm:'그립 너비를 조절해 바닥에서 전완이 수직이 되게 맞춰 보세요.',hipLift:'엉덩이를 벤치에 붙이는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.',barAway:'바를 몸에 붙이는 것부터 챙기세요. 겨드랑이에 힘을 주고 바를 몸 쪽으로 당긴다는 느낌이 도움이 됩니다.',shBehind:'시작 자세에서 어깨가 바 바로 위나 조금 앞에 오게 자리를 다시 잡아 보세요.',hipFirst:'바닥에서 출발할 때 등 각도를 유지한 채 다리로 바닥을 밀어 보세요.',lockD:'맨 위에서 엉덩이를 끝까지 미는 마무리를 챙겨 보세요.',lockO:'머리 위에서 팔꿈치를 끝까지 펴는 마무리를 챙겨 보세요.',barFwd:'바가 얼굴을 지나면 머리를 바 아래로 넣어 바가 발 중앙 위에 오게 해 보세요.',leanBack:'몸통 힘부터 챙기세요. 엉덩이와 배에 힘을 주면 허리가 덜 젖혀집니다.',kneeDip:'스트릭트 프레스라면 무릎을 고정하고 팔과 어깨로만 밀어 보세요.',romO:'매 반복 바를 쇄골 높이까지 내려 보세요.',upright:'상체를 더 숙이는 것부터 챙기세요. 엉덩이를 뒤로 빼면 숙이기가 쉬워집니다.',jerk:'무게를 줄이고 상체 각도를 고정한 채 당겨 보세요.',romR:'바를 몸통까지 끝까지 당기는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.'};
@@ -1295,6 +1303,11 @@ Object.assign(FIRST,{notUp:'일어설 때 무릎과 엉덩이를 끝까지 펴�
 // The pose engine sometimes swaps left and right from one frame to the next (a rack post or the back leg on a bench makes it worse).
 // Walk through the frames and swap a limb back when that keeps it closer to where it was; a joint the engine barely sees
 // that suddenly jumps is held where it was. Frames the person fixed by hand are left alone.
+// short gaps (a post or the bar hid the body for a moment): draw a straight line between the frames on each side, marked as filled and less sure
+function fillGaps(F,maxGap=.5){let n=0,a=-1;for(let i=0;i<F.length;i++){if(!F[i].lm)continue;
+    if(a>=0&&i-a>1&&F[i].t-F[a].t<=maxGap){const A=F[a].lm,B=F[i].lm;for(let j=a+1;j<i;j++){const u=(F[j].t-F[a].t)/(F[i].t-F[a].t),o={};
+        for(const k in A){const p=A[k],q=B[k];if(!q)continue;o[k]={x:p.x+(q.x-p.x)*u,y:p.y+(q.y-p.y)*u,v:Math.min(p.v??1,q.v??1)*.7}}F[j].lm=o;F[j].fill=1;n++}}
+    a=i}return n}
 function fixTrack(F){let prev=null;const G={leg:['hip','kn','an','he','ft'],arm:['sh','el','wr']};
   for(const f of F){const l=f.lm;if(!prev||f.edited){prev=l;continue}
     for(const g in G){let same=0,sw=0;G[g].forEach(k=>{const a=l['l'+k],b=l['r'+k],pa=prev['l'+k],pb=prev['r'+k];if(!a||!b||!pa||!pb)return;
@@ -1470,13 +1483,22 @@ function makeDemo(){
 }
 
 // ---------- video files, all on device ----------
-async function getLandmarker(){
-  if(landmarker)return landmarker;
+// two pose models: the regular one (5.7MB, fast, used for live) and a heavy one (30MB, slower, better when rack posts or a Smith bar hide the body)
+let lmKind='full',LMV=null,cropLm=null;const MBUF={};
+const HEAVY_MB=30,heavyOn=()=>store.get('heavy')==='1';
+async function modelBuf(kind,base){if(MBUF[kind])return MBUF[kind];
+  const url=base+(kind==='heavy'?'pose_heavy.task':'pose_model.wasm'),r=await fetch(url);if(!r.ok)throw new Error('정밀 인식 모델을 받지 못했습니다. 인터넷 연결을 확인해 주세요');
+  const n=+r.headers.get('content-length')||0;if(!n||!r.body||kind!=='heavy')return MBUF[kind]=new Uint8Array(await r.arrayBuffer());
+  const rd=r.body.getReader(),out=new Uint8Array(n);let got=0;for(;;){const {done,value}=await rd.read();if(done)break;out.set(value,got);got+=value.length;ov('2/3 단계',`정밀 인식 모델을 받는 중 ${Math.round(got/n*100)}% (처음 한 번만, ${HEAVY_MB}MB)`,3+got/n*5)}
+  return MBUF[kind]=got===n?out:out.slice(0,got)}
+async function getLandmarker(kind='full'){
+  if(landmarker&&lmKind===kind)return landmarker;
+  if(landmarker){try{landmarker.close()}catch(e){}landmarker=null}if(cropLm){try{cropLm.close()}catch(e){}cropLm=null}
   $('status').textContent='자세 인식 모델을 불러오는 중입니다. 처음 한 번만 몇 초 걸립니다.';
   const base=new URL('.',location.href).href;
   const v=await import(base+'vision_bundle.mjs');
   const files=await v.FilesetResolver.forVisionTasks(base.replace(/\/$/,''));
-  const model=new Uint8Array(await (await fetch(base+'pose_model.wasm')).arrayBuffer());
+  const model=await modelBuf(kind,base);lmKind=kind;LMV={v,files,model};
   const opts=d=>({baseOptions:{modelAssetBuffer:model,delegate:d},runningMode:'VIDEO',numPoses:1});
   // iPhone and iPad: the GPU path can return no people at all, so start on CPU there.
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1486,6 +1508,21 @@ async function getLandmarker(){
   return landmarker;
 }
 let lmMake=null;
+// When the whole frame finds nobody (rack posts, a Smith bar, or a small far-away person), look again at a square around
+// where the person was a moment ago, cut from the full-size frame. A separate still-image engine keeps the video engine's clock clean.
+async function getCropLm(){if(cropLm)return cropLm;if(!LMV)return null;
+  cropLm=await LMV.v.PoseLandmarker.createFromOptions(LMV.files,{baseOptions:{modelAssetBuffer:LMV.model,delegate:'CPU'},runningMode:'IMAGE',numPoses:1});return cropLm}
+const ccv=document.createElement('canvas'),ccx=ccv.getContext('2d');
+function lmBox(l){const P=Object.values(l).filter(p=>(p.v??1)>.2);if(P.length<6)return null;const xs=P.map(p=>p.x),ys=P.map(p=>p.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);return {cx:(x0+x1)/2,cy:(y0+y1)/2,w:x1-x0,h:y1-y0}}
+// box in 0..1 frame units -> square crop in pixels, detect, map the points back to the frame
+function cropDetect(L,src,W,H,b,pad=1.45){const s=Math.min(Math.max(W,H),Math.max(b.w*W,b.h*H)*pad),x0=Math.max(0,Math.min(W-s,b.cx*W-s/2)),y0=Math.max(0,Math.min(H-s,b.cy*H-s/2)),sw=Math.min(s,W),sh=Math.min(s,H),k=Math.min(1,512/Math.max(sw,sh));
+  ccv.width=Math.round(sw*k);ccv.height=Math.round(sh*k);ccx.drawImage(src,x0,y0,sw,sh,0,0,ccv.width,ccv.height);
+  let r;try{r=L.detect(ccv)}catch(e){return null}const l=r.landmarks&&r.landmarks[0];if(!l)return null;
+  return l.map(p=>({x:(x0+p.x*sw)/W,y:(y0+p.y*sh)/H,visibility:p.visibility}))}
+// no idea where the person is: try a few overlapping squares across the frame
+function tiles(W,H){const L=Math.max(W,H),m=Math.min(W,H),out=[];const along=(c,n)=>W>=H?{cx:c,cy:.5,w:m/W/1.45,h:1/1.45}:{cx:.5,cy:c,w:1/1.45,h:m/H/1.45};
+  [.5,m/L/2,1-m/L/2].forEach(c=>out.push(along(c)));[[.3,.35],[.7,.35],[.3,.7],[.7,.7]].forEach(([x,y])=>out.push({cx:x,cy:y,w:.4/1.45*(H>W?1:H/W),h:.4/1.45*(W>H?1:W/H)}));return out}
 const toLm=p=>p?Object.fromEntries(Object.entries(IDX).map(([k,i])=>[k,{x:p[i].x,y:p[i].y,v:p[i].visibility??1}])):null;
 // Seek and wait until the frame is really decoded. Phones sometimes never fire 'seeked' (same time, or a slow decoder), so cap the wait.
 const seek=t=>new Promise(r=>{
@@ -1505,8 +1542,9 @@ let engine='GPU',diag='';
 function isBlank(c){try{const d=fcx.getImageData(0,0,c.width,c.height).data;let m=0,m2=0,n=0;for(let i=0;i<d.length;i+=4*61){const v=d[i]+d[i+1]+d[i+2];m+=v;m2+=v*v;n++}m/=n;return m2/n-m*m<40}catch(e){return false}}
 let playTok=0;
 function unlockVideo(){const tok=++playTok;try{const p=vid.play();if(p&&p.then)p.then(()=>{if(tok===playTok)vid.pause()}).catch(()=>{})}catch(e){}}
+let lastVideo=null,forceHeavy=false;
 async function loadVideo(file){
-  if(!file)return;keepAwake(true);
+  if(!file)return;keepAwake(true);$('hideAn').innerHTML='';
   if(stream)stopLive(true);
   S.playing=false;editOn=false;$('editBtn').setAttribute('aria-pressed','false');$('editHint').hidden=true;cv.style.touchAction='';
   try{
@@ -1517,24 +1555,36 @@ async function loadVideo(file){
     vid.src=URL.createObjectURL(file);vid.load();unlockVideo();
     await ready;vid.pause();
     draw();ov('2/3 단계',landmarker?'자세 인식 준비 완료':'자세 인식 엔진을 준비하는 중입니다. 처음 한 번만 10초쯤 걸려요',8);
-    let lm=await getLandmarker();
+    lastVideo=file;let lm=await getLandmarker(heavyOn()||forceHeavy?'heavy':'full');forceHeavy=false;
     const D0=vid.duration&&isFinite(vid.duration)?vid.duration:0;if(!D0)throw new Error('영상 길이를 읽지 못했습니다');
     const dur=Math.min(D0,300),step=dur>120?1/8:dur>30?1/10:1/15,F=[];
     S={...S,recVid:false,bodyMsg:null,src:'video',frames:[],reps:[],dur,aspect:vid.videoWidth/vid.videoHeight,t:0};
     $('tag').textContent='내 영상';
     rot=0;const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    let lastBox=null,lastBoxT=-9,lastTile=-9,nCrop=0;
     let ts=LTS+1,base=LTS+1,found=0,blanks=0,mode='seek',restarts=0,rotTried=false,triedSeek=false;  // seeking gives the same frames every run; playing is the fallback for phones that return empty frames
     const pct=t=>Math.round(t/dur*100);
     // Nobody found: try the current frame turned 90 degrees either way. A sideways phone video shows up as a lying person.
     const probeRot=async()=>{rotTried=true;const hit=r=>{ts+=50;LTS=ts;const res=lm.detectForVideo(grab(r),ts);return res.landmarks&&res.landmarks[0]?1:0};
-      const ts0=[.2,.45,.7].map(x=>x*dur);let best=0,bestN=0;for(const r of [0,90,270,180]){let n=0;for(const t of ts0){await seek(t);n+=hit(r)}if(n>bestN){bestN=n;best=r}}
+      const ts0=[.2,.45,.7].map(x=>x*dur);let best=0,bestN=0;const NN={};for(const r of [0,90,270,180]){let n=0;for(const t of ts0){await seek(t);n+=hit(r)}NN[r]=n;if(n>bestN){bestN=n;best=r}}
+      // a hidden body (rack posts) can make the upright frame score low too: only turn when the turned frame clearly wins
+      if(best&&bestN-NN[0]<2)best=0;
+      if(best){const CL=await getCropLm().catch(()=>null);if(CL){let up=0;for(const t of ts0){await seek(t);if(tiles(vid.videoWidth,vid.videoHeight).some(bb=>cropDetect(CL,vid,vid.videoWidth,vid.videoHeight,bb)))up++}
+        if(up>=bestN-1)best=0}}
       await seek(0);if(best&&bestN){rot=best;S.aspect=best===180?S.aspect:1/S.aspect;return true}return false};
     const one=async t=>{
       const img=grab();ts=Math.max(ts+1,base+Math.round(t*1000));
       const bl=isBlank(img);if(bl)blanks++;
       LTS=ts;let res;try{res=lm.detectForVideo(img,ts)}catch(e){if(!lmMake)throw e;landmarker=lm=await lmMake();lmMake=null;engine='CPU';res=lm.detectForVideo(img,LTS=ts+=1)}
-      const l=res.landmarks&&res.landmarks[0];if(l)found++;
-      F.push({t,lm:toLm(l)});
+      let l=res.landmarks&&res.landmarks[0],cr=0;
+      // nobody in the whole frame, or a small far-away person: look again closer, from the full-size frame
+      const b=l?lmBox(toLm(l)):null,small=b&&b.h<.4&&!rot;
+      if(!bl&&(!l||small)){const CL=await getCropLm().catch(()=>null);if(CL){const src=rot?img:vid,W=rot?img.width:vid.videoWidth,H=rot?img.height:vid.videoHeight;
+        let c=null;const tryB=bb=>c||(c=cropDetect(CL,src,W,H,bb));
+        if(small)tryB(b);else if(lastBox&&t-lastBoxT<1.5)tryB(lastBox);else if(t-lastTile>=.5){lastTile=t;for(const bb of tiles(W,H)){if(tryB(bb))break}}
+        if(c){const cb=lmBox(toLm(c));if(cb&&(!b||cb.h>.5*b.h)){l=c;cr=1;nCrop++}}}}
+      if(l){found++;const bb=lmBox(toLm(l));if(bb){lastBox=bb;lastBoxT=t}}
+      F.push({t,lm:toLm(l),crop:cr||undefined});
       $('bar').style.width=(t/dur*100)+'%';$('status').textContent=`분석 중 ${pct(t)}%`;
       ov('3/3 단계',`분석 중 ${pct(t)}%  사람 인식 ${found}/${F.length}`+(bl?'  (화면이 비어 있음)':''),10+t/dur*90);
       S.frames=F;S.t=t;draw();  // show this frame and its skeleton right away; drawing uses its own canvas, so the frames the engine reads stay the same
@@ -1567,13 +1617,14 @@ async function loadVideo(file){
       if(!redo)break;
     }
     $('ovl').classList.remove('slim');
-    diag=`읽은 방식 ${mode==='seek'?'장면 이동':'재생'}${rot?', '+rot+'도 돌림':''}, 엔진 ${engine}, 사람 인식 ${found}/${F.length} 프레임, 빈 화면 ${blanks}`;
+    const nFill=fillGaps(F);S.nCrop=nCrop;S.nFill=nFill;S.lmKind=lmKind;
+    diag=`읽은 방식 ${mode==='seek'?'장면 이동':'재생'}${rot?', '+rot+'도 돌림':''}, 엔진 ${engine}${lmKind==='heavy'?' 정밀':''}, 사람 인식 ${found}/${F.length} 프레임${nCrop?' (가까이 다시 본 장면 '+nCrop+')':''}${nFill?', 이어 붙인 장면 '+nFill:''}, 빈 화면 ${blanks}`;
     S.frames=F;analyse();
 
     $('status').textContent=found<F.length*.5?'사람을 잘 찾지 못한 구간이 많습니다. 몸 전체가 보이게 다시 찍어 보세요.':`${EX[EXK].name}로 분석했습니다.${(EX[EXK].views||EX[EXK].frontal)?' '+VIEWN[S.view]+' 찍은 영상으로 판단했습니다.':''} 운동을 바꾸면 같은 영상을 다시 분석합니다.`;
     S.t=0;vid.currentTime=0;S.playing=true;vid.playbackRate=S.rate;vid.play().catch(()=>{S.playing=false;S.t=Math.max(0,S.dur-.05);$('play').textContent='재생';draw()});
-    renderAll();afterAnalysis();$('status').textContent+=' ('+diag+')';
-    if(found<F.length*.5)ov('분석 끝','사람을 잘 찾지 못했습니다. 머리부터 발끝까지 보이게 다시 찍어 보세요',null,false),setTimeout(ovHide,5000);
+    renderAll();afterAnalysis();$('status').textContent+=' ('+diag+')';$('hideAn').innerHTML=hideMsg();
+    if(found<F.length*.5)ov('분석 끝',lmKind==='heavy'?'정밀 인식으로도 사람을 잘 찾지 못했습니다. 아래 안내대로 각도를 바꿔 다시 찍어 보세요':'사람을 잘 찾지 못했습니다. 기구에 가렸다면 아래 \'정밀 인식으로 다시 분석\'을 눌러 보세요',null,false),setTimeout(ovHide,5000);
     else{ov('분석 끝',S.reps.length?`${S.reps.length}회를 찾았습니다. 잠시 뒤 결과로 넘어갑니다`:'반복을 찾지 못했습니다. 동작 전체가 보이게 찍어 주세요',100,!!S.reps.length);setTimeout(()=>{const go=!$('ovBtn').hidden;ovHide();if(go&&curTab==='an')setTab('res')},3000)}
   }catch(e){
     $('ovl').classList.remove('slim');
@@ -1586,7 +1637,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.16';
+const APP_VER='2.17';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -1610,9 +1661,9 @@ const r1=v=>typeof v==='number'&&isFinite(v)?Math.round(v*10)/10:null;
 const r2=v=>typeof v==='number'&&isFinite(v)?Math.round(v*100)/100:null;
 function repVis(r){const sd=S.side||'l',J=['sh','hip','kn','an','el','wr'].map(j=>sd+j),F=S.frames.filter(f=>f.lm&&f.t>=r.t0&&f.t<=r.t1);
   if(!F.length)return null;let a=0,n=0;F.forEach(f=>J.forEach(k=>{if(f.lm[k]){a+=f.lm[k].v??1;n++}}));return n?r2(a/n):null}
-function quality(){const A=S.frames.length,F=S.frames.filter(f=>f.lm),sd=S.side||'l',J=['sh','hip','kn','an','el','wr'].map(j=>sd+j);
+function quality(){const A=S.frames.length,F=S.frames.filter(f=>f.lm&&!f.fill),sd=S.side||'l',J=['sh','hip','kn','an','el','wr'].map(j=>sd+j);
   let a=0,n=0;F.forEach(f=>J.forEach(k=>{if(f.lm[k]){a+=f.lm[k].v??1;n++}}));
-  return{det:A?r2(F.length/A):null,vis:n?r2(a/n):null,cam:S.cam||null,camQ:r2(S.camQ),drop:S.dropped||0,dur:r1(S.dur),fps:S.dur>0?r1(F.length/S.dur):null}}
+  return{det:A?r2(F.length/A):null,vis:n?r2(a/n):null,cam:S.cam||null,camQ:r2(S.camQ),drop:S.dropped||0,dur:r1(S.dur),fps:S.dur>0?r1(F.length/S.dur):null,crop:S.nCrop||0,fill:S.nFill||0,heavy:S.lmKind==='heavy'?1:0}}
 function summary(){
   const g=segs();
   return{v:1,app:APP_VER,id:anonId,sid,ex:EXK,view:S.view,mode:S.src==='video'?'video':'live',n:S.reps.length,
@@ -1729,7 +1780,7 @@ function say(text){if(!voiceOn||!('speechSynthesis' in window))return;try{speech
 async function startLive(){
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('이 브라우저에서는 카메라를 쓸 수 없습니다');
-    const lm=await getLandmarker();
+    const lm=await getLandmarker();getCropLm().catch(()=>{});liveBox=null;
     stopLive(true);
     // Reuse the camera kept from the last set, so the browser does not ask for permission again.
     if(camKeep&&camKeep.facing===facing&&camKeep.s.getVideoTracks().some(t=>t.readyState==='live')){stream=camKeep.s;stream.getTracks().forEach(t=>t.enabled=true)}
@@ -1773,7 +1824,7 @@ function stopLive(silent){
     const best=S.liveBest||[];if(best.length){const end=best[best.length-1].t1+.6;S.frames=S.frames.filter(f=>f.t<=end);S.dur=Math.min(S.dur,end)}
     S.t=S.dur;analyse();if(S.reps.length<best.length)S.reps=best;S.liveBest=null;useRec();renderAll();$('tag').textContent='방금 한 세트';$('status').textContent=`${S.reps.length}회를 기록했습니다. 아래 반복 카드를 누르면 그 순간의 자세를 볼 수 있습니다.`;afterAnalysis()}
 }
-let liveMiss=0,liveSm=null;
+let liveMiss=0,liveSm=null,liveBox=null,liveBoxT=-9;
 // steady the live points: small moves are averaged with the last frame, fast moves pass through,
 // and a sudden jump of a joint the engine barely sees is held back
 function smoothLm(l){if(!l)return null;if(!liveSm){liveSm=l;return l}const o={};
@@ -1785,7 +1836,11 @@ function liveStep(now){
   lastDet=now;const t=(now-liveT0)/1000;
   LTS=Math.max(LTS+1,Math.round(now));let res;try{res=landmarker.detectForVideo(grab(),LTS)}catch(e){return}
   S.aspect=vid.videoWidth/vid.videoHeight;
-  const l0=res.landmarks&&res.landmarks[0];liveMiss=l0?0:liveMiss+1;$('tag').textContent=l0?'실시간: 사람 인식됨':'실시간: 사람을 찾는 중';
+  let l0=res.landmarks&&res.landmarks[0];
+  // lost the person behind a post: look again around where they just were
+  if(!l0&&!rot&&cropLm&&liveBox&&t-liveBoxT<1.5&&vid.videoWidth){const c=cropDetect(cropLm,vid,vid.videoWidth,vid.videoHeight,liveBox);if(c)l0=c}
+  if(l0){const bb=lmBox(toLm(l0));if(bb){liveBox=bb;liveBoxT=t}}
+  liveMiss=l0?0:liveMiss+1;$('tag').textContent=l0?'실시간: 사람 인식됨':'실시간: 사람을 찾는 중';
   if(liveMiss===60&&lmMake){lmMake().then(x=>{landmarker=x;engine='CPU'});lmMake=null}
   if(liveMiss>4)liveSm=null;const f={t,lm:smoothLm(toLm(l0))};S.frames.push(f);
   S.t=t;S.dur=t;
@@ -1824,6 +1879,7 @@ function renderRec(){const R=recEx(goalNow().sel),box=$('exs');if(!box)return;
   [...box.querySelectorAll('.ex')].sort((a,b)=>{const ia=R.indexOf(a.dataset.k),ib=R.indexOf(b.dataset.k);return (ia<0?99:ia)-(ib<0?99:ib)}).forEach(b=>{box.appendChild(b);const r=R.includes(b.dataset.k);b.querySelector('small').innerHTML=(r?'<span class="rec">내 목표</span> ':'')+PART_OF(b.dataset.k)})}
 renderParts();renderRec();
 $('exs').querySelectorAll('.ex').forEach(b=>b.onclick=()=>{setExercise(b.dataset.k);setTab('how')});
+document.addEventListener('click',e=>{if(e.target&&e.target.dataset&&e.target.dataset.heavy&&lastVideo){forceHeavy=true;loadVideo(lastVideo)}});
 $('pick').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
 $('rec').onchange=e=>{const f=e.target.files[0];e.target.value='';loadVideo(f)};
 $('demoBtn').onclick=()=>{setEdit(false);curHist=null;makeDemo();ovHide();toStage();$('status').textContent='예시를 재생하고 있습니다.'};
@@ -2004,6 +2060,7 @@ function renderReps(){
       `<div class="tally"><b>고칠 점 한눈에</b>${E.map(([q,n])=>`<div class="tl"><span>${SHORT[q]||q}</span><i><u style="width:${n/R.length*100}%"></u></i><em>${n}/${R.length}회</em></div>`).join('')}</div>`;
     $('seeWorst').onclick=()=>{seekTo(w.tb);S.playing=false;vid.pause();$('play').textContent='재생';$('stage').scrollIntoView({block:'center',behavior:'smooth'})}}
   else $('sumMain').innerHTML=`<div class="focus ok"><small>이번 세트</small><strong>${R.length}회 모두 안정적입니다</strong><p>무게나 횟수를 조금씩 늘려도 좋겠습니다.</p></div>`;
+  if(S.src==='video')$('sumMain').insertAdjacentHTML('beforeend',hideMsg());
   if(R.length&&S.src!=='demo')$('sumMain').insertAdjacentHTML('beforeend',camMsg()+(S.dropped?`<p class="note" style="margin:8px 0 0">걸어 들어오기, 바 잡기처럼 반복이 아닌 움직임 ${S.dropped}개는 세지 않았습니다. 영상은 자르지 않고 그대로 넣어도 됩니다.</p>`:''));
   const L=[];
   if(R.length){
@@ -2277,6 +2334,7 @@ document.querySelectorAll('#exs .ex').forEach(b=>b.insertAdjacentHTML('afterbegi
 // ---------- easy mode, institution mode, safety screen ----------
 if(INST)document.documentElement.classList.add('inst');
 const EASY=store.get('easy')==='1';if(EASY){document.documentElement.classList.add('easy');voiceOn=true}
+$('heavyTog').checked=heavyOn();$('heavyTog').onchange=e=>store.set('heavy',e.target.checked?'1':'0');
 $('easyTog').checked=EASY;$('instTog').checked=INST;$('instBar').hidden=!INST;
 $('easyTog').onchange=e=>{store.set('easy',e.target.checked?'1':'0');location.reload()};
 $('instTog').onchange=e=>{if(e.target.checked){if(!confirm('기관 모드를 켤까요? 이 폰에 있던 내 기록은 그대로 두고, 따로 빈 세션으로 시작합니다.')){e.target.checked=false;return}store.set('inst','1')}
@@ -2552,9 +2610,9 @@ function rackSVG(){  // seen from above: four posts, lifter between, phone 45 de
    <path class="sp-cone" d="M42 128 L114 46 M42 128 L170 112"/>
    <rect class="sp-ph" x="36" y="122" width="12" height="7" rx="1.5" transform="rotate(-40 42 125)"/>
    <text class="sp-t" x="150" y="16" text-anchor="middle">위에서 본 모습</text><text class="sp-t" x="150" y="128" text-anchor="middle">앞</text>
-   <text class="sp-t" x="14" y="150">약 45°, 2~3m</text></svg><p>랙이나 스미스 안에서는 비스듬히 앞쪽, 기둥 사이로</p>`}
+   <text class="sp-t" x="14" y="150">옆에서 앞쪽으로 30°쯤, 2~3m</text></svg><p>랙이나 스미스 안에서는 비스듬히 앞쪽, 기둥 사이로</p>`}
 let shotK='floor';
-const SHOTS=[['floor','바닥에 세우기','물병이나 가방에 기대어 바닥에 세워요.'],['bench','벤치 위','벤치나 원판 위에 눕혀 세워요.'],['friend','친구가 들기','친구가 쪼그려 앉아 허리 아래에서 들어요.'],['rack','랙 안에서','기둥이 다리를 가리지 않게 앞쪽 45°에서, 기둥 사이로 찍어요.']];
+const SHOTS=[['floor','바닥에 세우기','물병이나 가방에 기대어 바닥에 세워요.'],['bench','벤치 위','벤치나 원판 위에 눕혀 세워요.'],['friend','친구가 들기','친구가 쪼그려 앉아 허리 아래에서 들어요.'],['rack','랙 안에서','정옆에서 앞쪽으로 30°쯤 돌아가, 기둥 사이 빈칸에 엉덩이, 무릎, 발목이 다 들어오게 찍어요. 기둥이 몸에 겹치면 폰을 반 걸음 옆으로 옮겨요. 45°보다 많이 돌리면 각도가 실제와 달라져요.']];
 function renderShots(){const ex=EX[EXK],dir=/<b>([^<]+)<\/b>/.exec(ex.hint||''),d=dir?dir[1]:'옆에서',S3=SHOTS.find(x=>x[0]===shotK)||SHOTS[0];
   $('shots').innerHTML=`<div class="shead"><b>폰 두는 법</b><span>${d}, 2~3m, 허리보다 낮게</span></div>
    <div class="schips">${SHOTS.map(([k,n])=>`<button type="button" data-sk="${k}" aria-pressed="${k===S3[0]}">${n}</button>`).join('')}</div>
