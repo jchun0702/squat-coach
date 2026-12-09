@@ -429,7 +429,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
 <section class="band wrap" data-tab="home" hidden>
   <div class="hero" style="padding-bottom:4px"><small id="hDate"></small><strong id="hHello">오늘의 운동</strong></div>
   <div class="card today" id="hRtCard"><div class="chd"><b id="hTodayT">오늘</b><span id="hTodayS"></span></div><div id="hRtBody"></div>
-    <div class="hacts"><button type="button" id="hCd">+ 유산소</button><button type="button" id="hRest">오늘은 쉬는 날</button><button type="button" id="hRt">루틴 보기</button></div></div>
+    <div class="hacts"><button type="button" id="hFree">+ 운동 기록</button><button type="button" id="hCd">+ 유산소</button><button type="button" id="hRest">오늘은 쉬는 날</button><button type="button" id="hRt">루틴 보기</button></div></div>
   <div class="card"><div class="chd"><b>이번 주</b><span id="hWeekN"></span></div><div class="week" id="hWeek"></div><div class="hday" id="hDay"></div></div>
   <div class="card"><div class="chd"><b>자세 분석</b><button class="lnk" type="button" id="hAll">전체 기록</button></div><p class="note" style="margin:0 0 10px">운동하는 모습을 찍으면 자세를 봐 드려요. 루틴의 운동 중 📷 표시가 있는 12개가 분석돼요.</p><button class="btn pri" type="button" id="hStart">📷 자세 분석 시작</button><div id="hRecent" style="margin-top:12px"></div></div>
   <div class="card"><div class="chd"><b>이번 주 쓴 부위</b><span>분석한 운동의 주동근</span></div><div class="mini" id="hMap"></div><p class="note" id="hMapNote"></p></div>
@@ -1782,7 +1782,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.22';
+const APP_VER='2.23';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -2662,6 +2662,8 @@ $('reCancel').onclick=()=>{RE=null;setTab('rt')};
 $('reDel').onclick=()=>{if(!confirm('이 루틴을 지울까요? 지난 운동 기록은 남습니다.'))return;const u=CU();u.routines=(u.routines||[]).filter(r=>r.id!==RE.id);saveUsers();RE=null;setTab('rt')};
 function alertNote(t){const p=document.createElement('p');p.className='note';p.style.color='var(--red)';p.textContent=t;$('reDays').prepend(p)}
 // ---------- workout in progress ----------
+// a workout started without a routine is named after the exercises actually done
+const freeName=it=>{const n=it.map(i=>LIBN(i.ex));return n.length?n.slice(0,2).join(', ')+(n.length>2?' 외 '+(n.length-2)+'개':''):'직접 기록'};
 function woStart(id,di){const u=CU();if(u.wo&&!confirm('진행 중인 운동이 있습니다. 그만두고 새로 시작할까요?'))return;
   if(id==null){u.wo={rid:null,day:0,name:'직접 기록',at:backDay!=null?backDay+12*3600e3:Date.now(),rest:90,items:[]};if(backDay!=null)u.wo.back=backDay;backDay=null;saveUsers();setTab('rw');setTimeout(()=>$('rwAddBtn').click(),300);return true}
   const r=rtGet(id),d=r.days[di];
@@ -2711,14 +2713,14 @@ $('rwDone').onclick=()=>{const u=CU(),w=u.wo;if(!w)return;
   const items=w.items.map(i=>({ex:i.ex,sets:i.sets.filter(s=>s.done&&s.reps>0).map(s=>({kg:+s.kg||0,reps:+s.reps}))})).filter(i=>i.sets.length);
   if(!items.length&&!confirm('완료(✓)한 세트가 없습니다. 기록 없이 끝낼까요?'))return;
   if(items.length){const pr=[];items.forEach(i=>{const best=Math.max(...i.sets.map(s=>e1rm(s.kg,s.reps))),old=Math.max(0,...(u.wlog||[]).flatMap(x=>x.items.filter(y=>y.ex===i.ex).flatMap(y=>y.sets.map(s=>e1rm(s.kg,s.reps)))));if(best>0&&old>0&&best>old+.01)pr.push(i.ex)});
-    u.wlog=u.wlog||[];u.wlog.unshift({id:'w'+Date.now().toString(36),at:w.at,end:w.back?w.at:Date.now(),dur:w.back?0:woEl(w),back:w.back?1:0,rid:w.rid,day:w.day,name:w.name,items,pr});u.wlog.sort((a,b)=>b.at-a.at);if(u.wlog.length>300)u.wlog.length=300}
+    u.wlog=u.wlog||[];u.wlog.unshift({id:'w'+Date.now().toString(36),at:w.at,end:w.back?w.at:Date.now(),dur:w.back?0:woEl(w),back:w.back?1:0,rid:w.rid,day:w.day,name:w.rid==null?freeName(items):w.name,items,pr});u.wlog.sort((a,b)=>b.at-a.at);if(u.wlog.length>300)u.wlog.length=300}
   const wat=w.at;u.wo=null;saveUsers();restStop();calSel=d0(wat);calM=(()=>{const d=new Date(wat);return d.getFullYear()*12+d.getMonth()})();setTab('log')};
 function woLine(w){const d=new Date(w.at),vol=Math.round(w.items.reduce((a,i)=>a+i.sets.reduce((b,s)=>b+s.kg*s.reps,0),0)),min=Math.max(1,Math.round((w.dur||((w.end||w.at)-w.at))/6e4));
   return `<div class="wsum"><b>${escH(w.name)}</b><span>${d.getMonth()+1}월 ${d.getDate()}일, ${w.back?'나중에 기록':min+'분'}, 총 ${vol.toLocaleString()}kg</span><span>${w.items.map(i=>`${escH(LIBN(i.ex))} ${i.sets.map(s=>s.kg+'×'+s.reps).join(' ')}`).join('<br>')}</span>${(()=>{const n=w.items.reduce((a,i)=>a+i.sets.filter(s=>s.ana).length,0);return n?`<span class="pr">📷 자세 분석 ${n}세트 (아래 분석 기록에서 다시 보기)</span>`:''})()}${w.pr&&w.pr.length?`<span class="pr">새 최고 기록: ${w.pr.map(k=>escH(LIBN(k))).join(', ')}</span>`:''}</div>`}
 function renderWoLog(){const A=[...(CU().wlog||[]),...(CU().cardio||[]).map(c=>({...c,cd:1}))].sort((a,b)=>b.at-a.at),L=calSel?A.filter(x=>x.at>=calSel&&x.at<calSel+DAY):A.slice(0,6);
   $('woTitle').textContent=calSel?'그날 운동 일지':'운동 일지';
   $('woList').innerHTML=L.length?L.map(x=>x.cd?cdLine(x):woLine(x)).join(''):`<p class="note" style="margin:0">${calSel?'이 날은 운동 기록이 없어요.':'루틴으로 운동하거나 유산소를 기록하면 여기 쌓입니다.'}</p>`;
-  if(calSel!=null&&calSel<d0(Date.now())){$('woList').insertAdjacentHTML('beforeend',backActs(calSel));bindBack($('woList'))}
+  if(calSel!=null&&calSel<=d0(Date.now())){$('woList').insertAdjacentHTML('beforeend',backActs(calSel));bindBack($('woList'))}
   $('woList').querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{if(!confirm('이 유산소 기록을 지울까요?'))return;const u=CU();u.cardio=(u.cardio||[]).filter(c=>c.id!==b.dataset.cdel);saveUsers();renderLog()})}
 $('woGo').onclick=()=>setTab('rt');
 // next day of the routine used last time, for the home card
@@ -2736,16 +2738,17 @@ function rtHomeBase(){const u=CU(),nx=rtNext();
   $('hRtGo').onclick=()=>woStart(b.id,0);$('hRtSee').onclick=()=>setTab('rt')}
 const isRest=t=>(CU().rest||[]).includes(t);
 let backDay=null;
-const backActs=t=>`<div class="hacts bkacts"><button type="button" data-bk="rt" data-t="${t}">+ 이날 루틴 기록</button><button type="button" data-bk="free" data-t="${t}">+ 운동 직접 기록</button><button type="button" data-bk="cd" data-t="${t}">+ 이날 유산소</button></div>`;
+const backActs=t=>t>=d0(Date.now())?`<div class="hacts bkacts"><button type="button" data-bk="free" data-t="${t}">+ 오늘 한 운동 기록</button><button type="button" data-bk="rt" data-t="${t}">+ 루틴으로 운동</button><button type="button" data-bk="cd" data-t="${t}">+ 유산소</button></div>`:`<div class="hacts bkacts"><button type="button" data-bk="rt" data-t="${t}">+ 이날 루틴 기록</button><button type="button" data-bk="free" data-t="${t}">+ 운동 직접 기록</button><button type="button" data-bk="cd" data-t="${t}">+ 이날 유산소</button></div>`;
 function bindBack(box){box.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const t=+b.dataset.t,k=b.dataset.bk;
   if(k==='cd'){cdOpen();const d=new Date(t);$('cdDate').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return}
+  if(CU().wo&&t>=d0(Date.now())){setTab('rw');if(k==='free')setTimeout(()=>$('rwAddBtn').click(),300);return}  // today with a workout open: add to it
   if(CU().wo&&!confirm('진행 중인 운동이 있습니다. 그만두고 지난 날 기록을 시작할까요?'))return;if(CU().wo){delete CU().wo;saveUsers()}
-  backDay=t;if(k==='free')woStart(null);else setTab('rt')})}
+  backDay=t<d0(Date.now())?t:null;if(k==='free')woStart(null);else setTab('rt')})}
 function dayRows(t){const u=CU(),W=(u.wlog||[]).filter(x=>x.at>=t&&x.at<t+DAY),C=(u.cardio||[]).filter(x=>x.at>=t&&x.at<t+DAY),A=(u.hist||[]).filter(x=>x.at>=t&&x.at<t+DAY);
   return {W,C,A,html:W.map(woLine).join('')+C.map(cdLine).join('')+(A.length?`<p class="note" style="margin:6px 0 0">📷 자세 분석 ${A.length}번: ${[...new Set(A.map(x=>(EX[x.ex]||{}).name).filter(Boolean))].join(', ')}</p>`:'')}}
 function bindCdel(box,after){box.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{if(!confirm('이 유산소 기록을 지울까요?'))return;const u=CU();u.cardio=(u.cardio||[]).filter(c=>c.id!==b.dataset.cdel);saveUsers();after()})}
 function renderRtHome(){const u=CU(),t=d0(Date.now()),rest=isRest(t),R=dayRows(t),nx=rtNext();
-  $('hRest').textContent=rest?'쉬는 날 취소':'오늘은 쉬는 날';$('hRest').setAttribute('aria-pressed',rest);$('hRest').hidden=!!u.wo;
+  $('hFree').hidden=!!u.wo;$('hRest').textContent=rest?'쉬는 날 취소':'오늘은 쉬는 날';$('hRest').setAttribute('aria-pressed',rest);$('hRest').hidden=!!u.wo;
   $('hTodayS').textContent=nx&&!u.wo?`${escH(nx.r.n)}`:'';
   if(u.wo){rtHomeBase();$('hTodayT').textContent='오늘';return}
   const done=R.W.length||R.C.length;
@@ -2755,6 +2758,7 @@ function renderRtHome(){const u=CU(),t=d0(Date.now()),rest=isRest(t),R=dayRows(t
     $('hRtBody').innerHTML=`<p class="restmsg"><b>오늘 운동 끝! 잘했어요</b></p>${R.html}${nxt}<div class="rbtns" style="margin-top:8px"><button type="button" id="hRtMore">하나 더 하기</button></div>`;
     bindCdel($('hRtBody'),renderHome);$('hRtMore').onclick=()=>nx?woStart(nx.r.id,nx.di):setTab('rt')}}
 $('hRt').onclick=()=>setTab(CU().wo?'rw':'rt');
+$('hFree').onclick=()=>{backDay=null;woStart(null)};
 $('hRest').onclick=()=>{const u=CU(),t=d0(Date.now());u.rest=(u.rest||[]).filter(x=>x>Date.now()-400*DAY);if(u.rest.includes(t))u.rest=u.rest.filter(x=>x!==t);else u.rest.push(t);saveUsers();renderHome()};
 let hSel=null;
 // ---------- workout clock: it only runs while the app is open; leaving the app pauses it ----------
@@ -2894,14 +2898,14 @@ function renderHome(){const h=CU().hist||[],ws=weekStart(),wk=h.filter(x=>x.at>=
      return `<button type="button" data-d="${t}" class="${cls}" aria-label="${n}요일"><i>${R.W.length?'✓':R.C.length?'유':rs?'쉼':''}</i><span>${t===td?'오늘':n}</span></button>`}).join('');
    $('hWeek').querySelectorAll('button').forEach(b=>b.onclick=()=>{hSel=+b.dataset.d;renderHome()});
    const R=dayRows(hSel),dd=new Date(hSel),lbl=hSel===td?'오늘':hSel===td-DAY?'어제':`${dd.getMonth()+1}월 ${dd.getDate()}일 ${'일월화수목금토'[dd.getDay()]}요일`;
-   $('hDay').innerHTML=`<h4>${lbl}</h4>${R.html||`<p class="note" style="margin:0">${isRest(hSel)?'쉬는 날이었어요.':hSel>td?'아직 오지 않은 날이에요.':'기록이 없어요.'}</p>`}${hSel<td?backActs(hSel):''}`;bindCdel($('hDay'),renderHome);bindBack($('hDay'))}
+   $('hDay').innerHTML=`<h4>${lbl}</h4>${R.html||`<p class="note" style="margin:0">${isRest(hSel)?'쉬는 날이었어요.':hSel>td?'아직 오지 않은 날이에요.':'기록이 없어요.'}</p>`}${hSel<=td?backActs(hSel):''}`;bindCdel($('hDay'),renderHome);bindBack($('hDay'))}
   const cnt={};wk.forEach(x=>{const p=(EX[x.ex]||{}).prime;if(p)cnt[p]=(cnt[p]||0)+x.n});const mx=Math.max(1,...Object.values(cnt));
   const m=$('gfig').cloneNode(true);m.removeAttribute('id');m.setAttribute('aria-hidden','true');m.querySelectorAll('[tabindex]').forEach(e=>{e.removeAttribute('tabindex');e.removeAttribute('role')});
   m.querySelectorAll('.gsel').forEach(e=>{const v=cnt[e.dataset.r]||0;e.setAttribute('class',v?'hm':'hm z');if(v)e.style.fillOpacity=.25+.75*v/mx});$('hMap').replaceChildren(m);
   $('hMapNote').textContent=Object.keys(cnt).length?Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([r,v])=>`${REG[r].n} ${v}회`).join(', '):'이번 주에 분석한 운동이 아직 없어요. 진할수록 많이 한 부위입니다.';
   $('hRecent').innerHTML=h.length?h.slice(0,4).map(histItem).join(''):'<p class="note" style="margin:0">아직 기록이 없어요. 분석을 하면 여기에 쌓입니다.</p>';
 
-  $('hGoalTxt').textContent=goalLabel();renderRtHome()}
+  $('hGoalTxt').textContent=goalLabel();renderRtHome();$('hRt').hidden=!CU().wo&&!!$('hRtSee')}  // the card already has 다른 루틴 보기
 $('hStart').onclick=()=>setTab(lastFlow==='res'&&S.reps.length?'res':'pick');$('hAll').onclick=()=>setTab('log');$('hGoal').onclick=()=>setTab('me');
 let calM=(()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()})(),calSel=null;
 function renderLog(){const h=CU().hist||[],y=Math.floor(calM/12),mo=calM%12,first=new Date(y,mo,1),days=new Date(y,mo+1,0).getDate(),pad=(first.getDay()+6)%7,today=d0(Date.now());
