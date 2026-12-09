@@ -368,7 +368,7 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
 .rdi em.num{font-size:17px;color:var(--ink)}
 .reN{display:flex;align-items:center;gap:8px;min-width:0}.reN .xpic{width:34px;height:34px}.reit{grid-template-columns:1fr 46px 46px auto}
 .wex .wh{justify-content:flex-start}.wex .wh .xpic{width:40px;height:40px}.wex .wh b{flex:1}.wex .wh span{display:flex;align-items:center}.wex .wh button.x:disabled{opacity:.25}
-.pkbox{max-height:86vh;display:flex;flex-direction:column}.pkhd{display:flex;justify-content:space-between;align-items:center}.pkhd h3{margin:0}
+.pkbox{height:86vh;height:86dvh;max-height:none;display:flex;flex-direction:column}.pkhd{display:flex;justify-content:space-between;align-items:center}.pkhd h3{margin:0}
 #pkQ{box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:500 16px "IBM Plex Sans KR",sans-serif;background:var(--bg);color:var(--ink);margin:10px 0 4px}
 #pkParts{flex-wrap:wrap;overflow:visible;flex:0 0 auto;gap:6px;margin:8px 0}#pkParts button{flex:0 0 auto}.pkgrid{flex:1 1 auto;min-height:0}.setops{display:grid;grid-template-columns:1fr 1fr;gap:8px}.setops .wadd:disabled{opacity:.35}
 .pkpic{position:relative;display:block}.pkplay{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:10px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
@@ -379,7 +379,7 @@ svg.xpic[data-k]{cursor:pointer}.rtc svg.xpic,.pk svg.xpic{cursor:inherit}
 .wkbar{display:flex;gap:5px;margin:0 0 10px}.wkbar i{flex:1;height:6px;border-radius:3px;background:var(--line)}.wkbar i.on{background:var(--red)}
 .planon{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:var(--panel);font-size:14px}
 .pmonth{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--panel);font-size:14px;line-height:1.5}.pmonth span{display:block;font-size:12px}.pmonth .up{color:var(--grn)}.pmonth .dn{color:var(--mute)}
-.pkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow-y:auto;padding-bottom:4px}
+.pkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start;overflow-y:auto;padding-bottom:4px}
 .pk{display:grid;justify-items:center;gap:3px;border:0;border-radius:14px;background:var(--panel);padding:8px 4px;color:var(--ink);cursor:pointer;font:inherit;text-align:center}
 .pk .xpic{width:64px;height:64px}.pk b{font-size:13px;line-height:1.25}.pk span{font-size:11px;color:var(--mute);display:grid}.pk em{font-style:normal;color:var(--red);font-weight:700}
 .restset .fbk{margin:0 0 6px}
@@ -1761,7 +1761,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.20';
+const APP_VER='2.21';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -2265,7 +2265,46 @@ const MX={latpull:['랫풀다운','back'],pullup:['풀업','back'],seatedrow:['�
  shpress:['머신 숄더 프레스','shoulder'],dbshpress:['덤벨 숄더 프레스','shoulder'],facepull:['페이스 풀','shoulder'],reardelt:['리어 델트 플라이','shoulder'],
  legpress:['레그 프레스','quad'],hack:['핵 스쿼트','quad'],legext:['레그 익스텐션','quad'],gobletsq:['고블릿 스쿼트','quad'],lunge:['덤벨 런지','quad'],
  legcurl:['레그 컬','ham'],hipabd:['힙 어브덕션 머신','glute'],kickback:['케이블 킥백','glute'],glutebr:['글루트 브리지','glute'],
- pushdown:['케이블 푸시다운','arm'],hammer:['해머 컬','arm'],cablecurl:['케이블 컬','arm'],calf:['카프 레이즈',null]};
+ pushdown:['케이블 푸시다운','arm'],hammer:['해머 컬','arm'],cablecurl:['케이블 컬','arm'],calf:['카프 레이즈',null],
+ tbarrow:['티바 로우','back'],
+ machrow:['머신 로우','back'],
+ assistpull:['어시스트 풀업 머신','back'],
+ straightarm:['스트레이트 암 풀다운','back'],
+ pullover:['머신 풀오버','back'],
+ shrug:['슈러그','back'],
+ backext:['백 익스텐션','glute'],
+ smithbench:['스미스 머신 벤치프레스','chest'],
+ inclinemach:['인클라인 머신 프레스','chest'],
+ cablefly:['케이블 크로스오버','chest'],
+ dbfly:['덤벨 플라이','chest'],
+ pushup:['푸시업','chest'],
+ assistdip:['어시스트 딥스 머신','chest'],
+ smithohp:['스미스 머신 숄더 프레스','shoulder'],
+ machlat:['머신 레터럴 레이즈','shoulder'],
+ cablelat:['케이블 레터럴 레이즈','shoulder'],
+ frontraise:['프론트 레이즈','shoulder'],
+ revpec:['리버스 펙덱','shoulder'],
+ smithsq:['스미스 머신 스쿼트','quad'],
+ pendulum:['펜듈럼 스쿼트','quad'],
+ vsquat:['브이 스쿼트 머신','quad'],
+ stepup:['스텝업','quad'],
+ smithbss:['스미스 머신 불가리안 스플릿 스쿼트','glute'],
+ seatlegcurl:['시티드 레그 컬','ham'],
+ lylegcurl:['라잉 레그 컬','ham'],
+ hipthrustm:['힙 쓰러스트 머신','glute'],
+ glutemach:['글루트 킥백 머신','glute'],
+ hipadd:['힙 어덕션 머신 (안쪽 허벅지)',null],
+ seatcalf:['시티드 카프 레이즈',null],
+ dbcurl:['덤벨 컬','arm'],
+ ezcurl:['EZ바 컬','arm'],
+ preacher:['프리처 컬','arm'],
+ machcurl:['머신 바이셉스 컬','arm'],
+ inclinecurl:['인클라인 덤벨 컬','arm'],
+ concurl:['컨센트레이션 컬','arm'],
+ ohtri:['오버헤드 트라이셉스 익스텐션','arm'],
+ machtri:['머신 트라이셉스 익스텐션','arm'],
+ ropepush:['로프 푸시다운','arm'],
+ dbkick:['덤벨 킥백 (팔)','arm']};
 const LIBN=k=>EX[k]?EX[k].name:MX[k]?MX[k][0]:k,LIBP=k=>EX[k]?EX[k].prime:MX[k]?MX[k][1]:null,canAna=k=>!!EX[k];
 const MODEN={novice:'운동 입문',hyp:'근육 크게',str:'무게 늘리기',joint:'관절 편하게'};
 // built-in routines: structure inspired by common programs (full body for beginners, 5x5 strength, push/pull/legs, upper/lower), written in our own words
@@ -2352,7 +2391,8 @@ const XPOSE={
 const XMAP={squat:'squat',frontsquat:'frontsquat',bss:'bss',deadlift:'deadlift',rdl:'rdl',hipthrust:'hipthrust',bench:'bench',ohp:'ohp',row:'row',curl:'curl',skull:'skull',lateral:'lateral',
  latpull:'latpull',pullup:'pullup',seatedrow:'seatedrow',dbrow:'dbrow',chestpress:'chestpress',dbbench:'dbbench',inclinedb:'incline',pecdeck:'pecdeck',dip:'dip',shpress:'dbsh',dbshpress:'dbsh',
  facepull:'facepull',reardelt:'reardelt',legpress:'legpress',hack:'squat',legext:'legext',gobletsq:'goblet',lunge:'lunge',legcurl:'legcurl',hipabd:'hipabd',kickback:'kickback',glutebr:'glutebr',
- pushdown:'pushdown',hammer:'hammer',cablecurl:'cablecurl',calf:'calf',bwsquat:'bwsq',sts:'sts',wallpush:'wallpush'};
+ pushdown:'pushdown',hammer:'hammer',cablecurl:'cablecurl',calf:'calf',bwsquat:'bwsq',sts:'sts',wallpush:'wallpush',
+ tbarrow:'row',machrow:'seatedrow',assistpull:'pullup',straightarm:'latpull',pullover:'latpull',shrug:'deadlift',backext:'rdl',smithbench:'bench',inclinemach:'incline',cablefly:'pecdeck',dbfly:'dbbench',pushup:'wallpush',assistdip:'dip',smithohp:'ohp',machlat:'lateral',cablelat:'lateral',frontraise:'lateral',revpec:'reardelt',smithsq:'squat',pendulum:'squat',vsquat:'squat',stepup:'lunge',smithbss:'bss',seatlegcurl:'legcurl',lylegcurl:'legcurl',hipthrustm:'hipthrust',glutemach:'kickback',hipadd:'hipabd',seatcalf:'calf',dbcurl:'curl',ezcurl:'curl',preacher:'curl',machcurl:'cablecurl',inclinecurl:'curl',concurl:'hammer',ohtri:'pushdown',machtri:'pushdown',ropepush:'pushdown',dbkick:'pushdown'};
 // second position of each move; the animation goes back and forth between XPOSE and this
 const XB={
  squat:{h:[31,8],sh:[30,14],el:[25,17],wr:[29,12],hip:[29,32],kn:[31,43]},
@@ -2401,7 +2441,7 @@ function xJ(k,t){const P=XPOSE[XMAP[k]]||XPOSE.squat,B=XB[XMAP[k]]||{},J={...P};
     return cab?el.replace(/x1="[^"]+" y1="[^"]+"/,`x1="${a('x1')+dx}" y1="${a('y1')+dy}"`):`<g transform="translate(${dx} ${dy})">${el}</g>`});
   return J}
 // the working muscle of each exercise, drawn as a red muscle shape on the right side of the right body part
-const XMUS={skull:'tri',pushdown:'tri',dip:'chest',curl:'bi',hammer:'bi',cablecurl:'bi',hipabd:'gmed',facepull:'rdelt',reardelt:'rdelt',lateral:'sdelt',calf:'calf'};
+const XMUS={machlat:'sdelt',cablelat:'sdelt',frontraise:'fdelt',revpec:'rdelt',seatcalf:'calf',dbcurl:'bi',ezcurl:'bi',preacher:'bi',machcurl:'bi',inclinecurl:'bi',concurl:'bi',ohtri:'tri',machtri:'tri',ropepush:'tri',dbkick:'tri',skull:'tri',pushdown:'tri',dip:'chest',curl:'bi',hammer:'bi',cablecurl:'bi',hipabd:'gmed',facepull:'rdelt',reardelt:'rdelt',lateral:'sdelt',calf:'calf'};
 const MUSN={bi:'팔 앞쪽 (이두)',tri:'팔 뒤쪽 (삼두)',fdelt:'어깨 앞쪽',sdelt:'어깨 옆쪽',rdelt:'어깨 뒤쪽',gmed:'엉덩이 옆쪽',calf:'종아리'};
 const xMus=k=>XMUS[k]||({quad:'quad',ham:'ham',glute:'glute',chest:'chest',back:'back',shoulder:'fdelt',arm:'bi'})[LIBP(k)]||null;
 function exPic(k,J){const P=J||XPOSE[XMAP[k]]||XPOSE.squat,m=xMus(k),r1=v=>Math.round(v*10)/10;
