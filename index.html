@@ -261,7 +261,7 @@ html.easy .count .num{font-size:96px}html.easy .cue p{font-size:24px;font-weight
 .hacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.hacts button{min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}.hacts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .week button{all:unset;display:grid;gap:4px;justify-items:center;font-size:12px;color:var(--mute);cursor:pointer}.week .cd i{background:var(--blue)}.week .rs i{background:var(--line);color:var(--mute);font-size:12px}.week .an i{box-shadow:inset 0 0 0 2px var(--red)}.week .sel span{color:var(--red);font-weight:700}.week .fut i{opacity:.6}
 .hday{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.hday h4{margin:0 0 6px;font-size:14px}.restmsg{font-size:16px;margin:0 0 6px}
-.wostate{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--panel)}.wostate b{flex:1;font-size:15px}.wostate .dot{width:10px;height:10px;border-radius:50%;background:var(--grn);animation:pulse 1.4s infinite}.wostate.pz .dot{background:var(--mute);animation:none}.wostate button{min-height:38px;padding:0 14px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font:700 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}@keyframes pulse{50%{opacity:.3}}
+svg.cal{width:18px;height:18px;flex:none;vertical-align:-3px;margin-right:4px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}.wostate{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--panel)}.wostate b{flex:1;font-size:15px}.wostate .dot{width:10px;height:10px;border-radius:50%;background:var(--grn);animation:pulse 1.4s infinite}.wostate.pz .dot{background:var(--mute);animation:none}.wostate button{min-height:38px;padding:0 14px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font:700 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}@keyframes pulse{50%{opacity:.3}}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.week div{display:grid;gap:4px;justify-items:center;font-size:12px;color:var(--mute)}
 .week i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bg);font-style:normal;font-weight:700;color:#fff}.week .on i{background:var(--red)}.week .today span{color:var(--ink);font-weight:700}.week .today i{box-shadow:0 0 0 2px var(--ink)}
 .mini svg{display:block;width:100%;max-width:300px;margin:0 auto}.mini .sil{fill:color-mix(in srgb,var(--ink) 7%,var(--bg));stroke:color-mix(in srgb,var(--ink) 20%,transparent);stroke-width:.6}.mini .mus,.mini .hm{fill:color-mix(in srgb,var(--ink) 13%,var(--bg));stroke:color-mix(in srgb,var(--ink) 22%,transparent);stroke-width:.5}
@@ -417,9 +417,9 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
   <div class="hero" style="padding-bottom:4px"><small id="rwSub"></small><strong id="rwTitle"></strong></div>
   <div class="wostate" id="rwState"></div>
   <div id="rwList"></div>
-  <button class="btn big" type="button" id="rwAddBtn">+ 운동 추가</button>
+  <button class="btn big" type="button" id="rwAddBtn" style="width:100%;margin:0 0 12px">+ 운동 추가</button>
   <div class="card restset"><div class="chd"><b>쉬는 시간</b><button type="button" class="lnk" id="rwSw">스톱워치</button></div><div class="fbk" id="rwRest" role="group" aria-label="쉬는 시간"></div><p class="note" style="margin:0">세트를 완료(✓)하면 저절로 시작합니다. 누르면 지금 바로 시작합니다.</p></div>
-  <div class="btns" style="margin-top:18px"><button class="btn pri" type="button" id="rwDone">운동 끝내기</button><button class="btn" type="button" id="rwQuit">기록하지 않고 그만두기</button></div>
+  <div class="btns" style="margin-top:0"><button class="btn pri" type="button" id="rwDone">운동 끝내기</button><button class="btn" type="button" id="rwQuit">기록하지 않고 그만두기</button></div>
 </section>
 <div class="rest" id="rest" hidden><span id="restL">쉬는 시간</span><b class="num" id="restT">1:30</b><button type="button" id="restPause">멈춤</button><button type="button" id="restPlus">+30초</button><button type="button" id="restSkip">끝</button></div>
 <button class="wobar" id="wobar" type="button" hidden></button>
@@ -1804,7 +1804,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.25.1';
+const APP_VER='2.25.2';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -2638,7 +2638,7 @@ let rdId=null;
 function rtCard(r,mine){const fit=!mine&&rtFit(r)>=2,ex=[...new Set(r.days.flatMap(d=>d.it.map(i=>i[0])))],n=r.days.reduce((a,d)=>a+d.it.length,0);
   return `<button type="button" class="rtc" data-open="${r.id}"><div class="rtc-p">${ex.slice(0,3).map(k=>exPic(k)).join('')}</div><div class="rtc-t"><b>${escH(r.n)}</b><span>${r.days.length>1?r.days.length+'일 나눔, ':''}운동 ${n}개${r.freq?', '+escH(r.freq):''}</span><div class="tags">${fit?'<span class="fit">내 목표 맞춤</span>':''}${(r.mode||[]).map(m=>`<span>${MODEN[m]}</span>`).join('')}</div></div></button>`}
 let rtF='all';
-function renderRt(){const u=CU(),mine=u.routines||[];$('rtBack').hidden=backDay==null;if(backDay!=null)$('rtBack').innerHTML=`📅 <b>${bkTxt(backDay)}</b>에 한 루틴을 골라 기록해요. 루틴을 열고 그날 한 운동의 '시작'을 누르세요. <button type="button" class="lnk" id="rtBackX">취소</button>`;if($('rtBackX'))$('rtBackX').onclick=()=>{backDay=null;renderRt()};
+function renderRt(){const u=CU(),mine=u.routines||[];$('rtBack').hidden=backDay==null;if(backDay!=null)$('rtBack').innerHTML=`<svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><b>${bkTxt(backDay)}</b>에 한 루틴을 골라 기록해요. 루틴을 열고 그날 한 운동의 '시작'을 누르세요. <button type="button" class="lnk" id="rtBackX">취소</button>`;if($('rtBackX'))$('rtBackX').onclick=()=>{backDay=null;renderRt()};
   $('rtCur').hidden=!u.wo;if(u.wo)$('rtCur').innerHTML=`<div class="chd"><b>진행 중인 운동</b></div><p style="margin:0 0 10px">${escH(u.wo.name)}</p><div class="rbtns"><button type="button" class="go" id="rtResume">이어서 하기</button></div>`;
   $('rtMine').innerHTML=mine.length?mine.map(r=>rtCard(r,true)).join(''):'<p class="note" style="margin:0">아직 없어요. 새로 만들거나 아래 루틴을 열어 복사해 고쳐 보세요.</p>';
   const F=[['all','전체'],['fit','내 목표 맞춤'],...Object.entries(MODEN)];
@@ -2652,7 +2652,7 @@ function renderRd(){const r=rtGet(rdId);if(!r){setTab('rt');return}const mine=(C
   $('rdBody').innerHTML=`<div class="hero" style="padding-bottom:6px"><small>${mine?'내 루틴':'기본 루틴'}</small><strong>${escH(r.n)}</strong></div>
    <div class="tags rdtags">${fit?'<span class="fit">내 목표 맞춤</span>':''}${(r.mode||[]).map(m=>`<span>${MODEN[m]}</span>`).join('')}${r.freq?`<span>${escH(r.freq)}</span>`:''}<span>쉬는 시간 ${fmtT(r.rest||90)}</span></div>
    ${r.d?`<p class="lede" style="margin:10px 0 14px">${escH(r.d)}</p>`:''}
-   ${backDay!=null?`<p class="planon">📅 ${bkTxt(backDay)} 기록: 아래에서 그날 한 운동의 '시작'을 누르세요.</p>`:(CU().plan||{}).rid===r.id?`<p class="planon">이번 주 루틴으로 정해 두었어요. 홈의 '오늘의 루틴'에서 다음 운동이 이어집니다.</p>`:`<button type="button" class="btn pri big" id="rdPlan" style="margin:0 0 6px">이번 주 이 루틴 해 보기</button><p class="note" style="margin:0 0 14px">첫 운동을 바로 시작하고, 홈의 '오늘의 루틴'에 다음 운동이 차례로 나와요.</p>`}
+   ${backDay!=null?`<p class="planon"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>${bkTxt(backDay)} 기록: 아래에서 그날 한 운동의 '시작'을 누르세요.</p>`:(CU().plan||{}).rid===r.id?`<p class="planon">이번 주 루틴으로 정해 두었어요. 홈의 '오늘의 루틴'에서 다음 운동이 이어집니다.</p>`:`<button type="button" class="btn pri big" id="rdPlan" style="margin:0 0 6px">이번 주 이 루틴 해 보기</button><p class="note" style="margin:0 0 14px">첫 운동을 바로 시작하고, 홈의 '오늘의 루틴'에 다음 운동이 차례로 나와요.</p>`}
    ${r.days.map((d,di)=>`<div class="card"><div class="chd"><b>${r.days.length>1?escH(d.n):'운동 목록'}</b><span>${d.it.length}개</span></div>
      ${d.it.map(([k,ns,nr])=>`<div class="rdi">${exPic(k)}<div><b>${escH(LIBN(k))}</b><span>${ns}세트 × ${nr}회${LIBP(k)?', '+REG[LIBP(k)].n:''}</span></div>${canAna(k)?'<em>📷 분석</em>':''}</div>`).join('')}
      <button type="button" class="btn pri big" data-start="${r.id}" data-day="${di}" style="margin-top:10px">${r.days.length>1?escH(d.n)+' ':''}시작</button></div>`).join('')}
@@ -2836,7 +2836,7 @@ function woResume(){const w=CU().wo;if(!w||!w.pz)return;w.run=Date.now();w.pz=0;
   if(autoPz&&autoPz.rest&&restLeft!=null){restEnd=Date.now()+restLeft*1000;restLeft=null;$('restPause').textContent='멈춤'}
   autoPz=null;saveUsers();woState();woTick()}
 const bkTxt=t=>{const d=new Date(t);return `${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`};
-function woState(){const w=CU().wo,el=$('rwState');if(!el||!w)return;if(w.back){el.className='wostate pz';el.innerHTML=`<b>📅 ${bkTxt(w.back)} 운동을 기록하는 중이에요</b>`;return}el.className='wostate'+(w.pz?' pz':'');
+function woState(){const w=CU().wo,el=$('rwState');if(!el||!w)return;if(w.back){el.className='wostate pz';el.innerHTML=`<svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><b>${bkTxt(w.back)} 운동을 기록하는 중이에요</b>`;return}el.className='wostate'+(w.pz?' pz':'');
   el.innerHTML=w.pz?`<i class="dot"></i><b>잠시 멈춤</b><button type="button" id="rwRes">이어서 하기</button>`:`<i class="dot"></i><b>운동 중</b><button type="button" id="rwPz">잠시 멈춤</button>`;
   if($('rwRes'))$('rwRes').onclick=woResume;if($('rwPz'))$('rwPz').onclick=()=>woPause(false)}
 // leaving the app during a rest or the stopwatch is part of the workout: keep everything running and show the rest outside the app.
