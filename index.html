@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <title>운동 자세 코치</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try{if(localStorage.getItem("th")==="c"||/[?&]theme=copper/.test(location.search))document.documentElement.classList.add("thc")}catch(e){}</script>
+<script>try{if(localStorage.getItem("th")==="c"||/[?&]theme=copper/.test(location.search)){document.documentElement.classList.add("thc");document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">')}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -23,40 +23,58 @@
    LAYOUT exercise tabs under the title; laptop: stage left 60%, gauges right; timeline full width; rep cards. phone: stacked */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#141414,#f1f1f1);--mute:light-dark(#5b5b5b,#a9a9a9);--line:light-dark(#e2e2e2,#2b2b2d);--panel:light-dark(#f5f5f4,#18181a);--red:light-dark(#d1242c,#ff4d55);--blue:light-dark(#1d58d0,#5b8dff);--yel:light-dark(#b98700,#f2c230);--grn:light-dark(#11864a,#3fcf80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-/* ---------- 구리 테마 (preview): black, one warm copper accent, heavy titles ---------- */
-html.thc{color-scheme:dark;--bg:#0c0b0a;--ink:#f4eee7;--mute:#9b9087;--line:#2a2521;--panel:#171411;--red:#c98a52;--grn:#c98a52;--blue:#8fa7c9;--yel:#d9b36b}
-html.thc body{background:var(--bg)}
-html.thc .btn.pri,html.thc .go{background:var(--red);color:#1a120b;box-shadow:none}
-html.thc .card,html.thc .wex{border:1px solid var(--line);border-radius:22px}
-html.thc h1#appTitle{font-size:30px;letter-spacing:-.02em}
-html.thc .hero strong{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;font-size:34px;line-height:1.15}
-html.thc .hero small{color:var(--red);font-weight:700;letter-spacing:.02em}
-html.thc .chd b{font-size:19px;letter-spacing:-.01em}
-html.thc .week button{gap:6px;padding:8px 0 10px;border-radius:18px}
-html.thc .week button.today{background:var(--panel);box-shadow:0 0 0 2px var(--ink),0 0 18px rgba(201,138,82,.25)}
-html.thc .week .dn{display:block;order:2;font:400 22px "Black Han Sans",sans-serif;color:var(--ink);line-height:1}
-html.thc .week button.fut .dn{color:var(--mute)}
-html.thc .week i{width:22px;height:22px;font-size:11px;background:transparent;border:2px solid var(--line);color:#1a120b;order:3}
-html.thc .week button.on i,html.thc .week button.cd i{background:var(--red);border-color:var(--red)}
-html.thc .week button.an i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}
-html.thc .week span{order:1;font-weight:700;letter-spacing:.04em}
+/* ---------- 새 디자인 (preview, html.thc): Noto Sans KR, calm neutrals from Cloud Dancer (Pantone 2026),
+   one accent near Aqua Splash (Pantone 2027) with coral as its opposite for problems. Values are approximations. ---------- */
+html.thc{--bg:light-dark(#efede8,#0d1012);--panel:light-dark(#ffffff,#161a1d);--ink:light-dark(#17191b,#eef0ee);--mute:light-dark(#6b6f72,#9aa3a6);--line:light-dark(#e3e0da,#252b2f);
+  --acc:light-dark(#0c7a75,#4fd1c5);--acc-ink:light-dark(#ffffff,#06201e);--acc-soft:light-dark(#d9f1ee,#123331);
+  --red:var(--acc);--grn:light-dark(#0c7a75,#4fd1c5);--yel:light-dark(#b7791f,#f0b44c);--bad:light-dark(#d9482f,#ff7a5c);--blue:light-dark(#2f5fb3,#7aa2ff)}
+html.thc body{background:var(--bg);font-family:"Noto Sans KR","IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+html.thc h1,html.thc h2,html.thc .num{font-family:"Noto Sans KR",sans-serif;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+html.thc h1#appTitle{font-size:26px}
+html.thc .hero{gap:2px}html.thc .hero small{font-size:13px;font-weight:600;color:var(--mute)}
+html.thc .hero strong{font-size:30px;font-weight:800;line-height:1.2;letter-spacing:-.035em}
+html.thc .card,html.thc .wex{background:var(--panel);border-radius:20px;padding:20px;box-shadow:0 1px 2px light-dark(rgba(20,20,20,.05),transparent);border:1px solid light-dark(transparent,var(--line))}
+html.thc .chd b{font-size:17px;font-weight:700;letter-spacing:-.02em}html.thc .chd span{font-size:13px}
+html.thc .note{font-size:14px}
+html.thc .btn{border-radius:14px;font-weight:700;letter-spacing:-.01em}
+html.thc .btn.pri,html.thc .go,html.thc .sgo{background:var(--acc)!important;color:var(--acc-ink)!important;box-shadow:none}
+html.thc .hacts button{background:transparent;border:1px solid var(--line);font-size:14px;font-weight:600;padding:9px 14px}
+html.thc .lnk{color:var(--acc)}
+html.thc .bad,html.thc .sc.bad{background:var(--bad)}html.thc .iss li.bad{border-left-color:var(--bad)}html.thc .cal button.bad{background:color-mix(in srgb,var(--bad) 30%,transparent)}
+html.thc .week button{gap:6px;padding:8px 0 10px;border-radius:16px}
+html.thc .week button.today{background:var(--acc-soft)}
+html.thc .week .dn{display:block;order:2;font-size:20px;font-weight:800;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+html.thc .week button.fut .dn{color:var(--mute);font-weight:600}
+html.thc .week i{width:20px;height:20px;font-size:11px;background:transparent;border:1.5px solid var(--line);color:var(--acc-ink);order:3}
+html.thc .week button.on i,html.thc .week button.cd i{background:var(--acc);border-color:var(--acc)}
+html.thc .week button.an i{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--acc)}
+html.thc .week span{order:1;font-size:12px;font-weight:600}
+html.thc .srow.hd span{letter-spacing:.06em;font-size:11px;font-weight:700;color:var(--mute)}
+html.thc .srow input{border-radius:12px;font-variant-numeric:tabular-nums;font-weight:700}
+html.thc .srow.done button{background:var(--acc);color:var(--acc-ink)}
+html.thc .srow.done input{background:var(--acc-soft);border-color:transparent}
+html.thc .tabbar{background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+html.thc .pk{background:var(--panel);border:1px solid var(--line)}
+html.thc .pkrec{background:var(--acc);color:var(--acc-ink)}
+html.thc .toast{background:var(--ink);color:var(--panel)}
+html.thc .wh button[data-ana]{background:var(--acc-soft);color:var(--acc)}html.thc .wostate b,html.thc .hacts button{color:var(--ink)}
 .week .dn{display:none}
 .wkgoal{display:none}
 html.thc .wkgoal{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:end}
-.wkgoal small{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mute)}
-.wkgoal .big{font:400 54px/1 "Black Han Sans",sans-serif;color:var(--red)}.wkgoal .big span{font-size:30px;color:var(--ink)}
+.wkgoal small{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.wkgoal .big{font-size:52px;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}.wkgoal .big span{font-size:26px;color:var(--mute);font-weight:700}
 .wkgoal .lbl{font-size:15px;color:var(--ink);margin-top:2px}
-.wkgoal .streak{justify-self:end;text-align:right;font-size:13px;color:var(--mute)}.wkgoal .streak b{display:block;font:400 26px/1.1 "Black Han Sans",sans-serif;color:var(--ink)}
-.wkgoal .seg{grid-column:1/-1;display:grid;grid-auto-flow:column;gap:6px;margin-top:10px}.wkgoal .seg i{height:6px;border-radius:3px;background:var(--line)}.wkgoal .seg i.on{background:var(--red)}
+.wkgoal .streak{justify-self:end;text-align:right;font-size:13px;color:var(--mute)}.wkgoal .streak b{display:block;font-size:24px;font-weight:800;line-height:1.1;color:var(--ink)}
+.wkgoal .seg{grid-column:1/-1;display:grid;grid-auto-flow:column;gap:6px;margin-top:10px}.wkgoal .seg i{height:6px;border-radius:3px;background:var(--line)}.wkgoal .seg i.on{background:var(--acc,var(--red))}
 html.thc .srow.hd span{text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700}
 html.thc .srow.done button{background:var(--red);color:#1a120b}
 html.thc .srow.done input{background:color-mix(in srgb,var(--red) 12%,var(--bg))}
 html.thc .tabbar{background:color-mix(in srgb,var(--bg) 88%,transparent);border-top-color:var(--line)}
 html.thc .tabbar button[aria-current=page],html.thc .tabbar .on{color:var(--red)}
 .sug{display:none}
-html.thc .sug{display:block;margin:10px 0 4px;padding:14px;border-radius:16px;background:color-mix(in srgb,var(--red) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--red) 40%,transparent)}
-.sug small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--red)}.sug b{display:block;font:400 22px/1.3 "Black Han Sans",sans-serif;margin:4px 0 2px}.sug p{margin:0 0 10px;font-size:14px;color:var(--mute)}
-.sug .sgo{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;padding:12px;border-radius:12px;background:var(--red);color:#1a120b;font-weight:700;cursor:pointer}.sug .skeep{all:unset;display:block;width:100%;text-align:center;padding:10px 0 0;color:var(--mute);font-size:14px;cursor:pointer}
+html.thc .sug{display:block;margin:10px 0 4px;padding:16px;border-radius:16px;background:var(--acc-soft)}
+.sug small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--acc,var(--red))}.sug b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;margin:4px 0 2px}.sug p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.sug .sgo{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;padding:12px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}.sug .skeep{all:unset;display:block;width:100%;text-align:center;padding:10px 0 0;color:var(--mute);font-size:14px;cursor:pointer}
 
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -677,7 +695,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
     <div class="btns" style="margin-top:8px"><button class="btn" type="button" id="icChange">이 참가자 동의 다시 묻기</button></div>
   </div>
   <div class="btns" style="margin-top:8px"><a class="btn" href="care.html">직원용 안내와 체크 카드</a></div>
-  <label class="mtog" style="margin-top:12px"><input type="checkbox" id="thTog"><span><b>새 디자인 미리 보기 (구리색)</b><br><span class="note">검은 바탕에 구리색 하나로 꾸민 시안이에요. 끄면 원래대로 돌아가요.</span></span></label>
+  <label class="mtog" style="margin-top:12px"><input type="checkbox" id="thTog"><span><b>새 디자인 미리 보기</b><br><span class="note">글꼴과 카드 구성을 다듬고 새 색을 입힌 시안이에요. 끄면 원래대로 돌아가요. 켜고 끈 뒤 앱을 다시 열면 글꼴까지 바뀌어요.</span></span></label>
   <label class="mtog" style="margin-top:12px"><input type="checkbox" id="heavyTog"><span><b>정밀 인식 (영상 분석)</b><br><span class="note">랙이나 스미스 머신 기둥에 몸이 가려질 때 더 잘 잡는 큰 모델로 영상을 분석해요. 두세 배 느리고, 처음 한 번 30MB를 받아요. 실시간 분석은 그대로 빠른 모델을 써요.</span></span></label>
 </section>
 <section class="msec">
@@ -1842,7 +1860,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.26';
+const APP_VER='2.27';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -2588,7 +2606,7 @@ document.querySelectorAll('#exs .ex').forEach(b=>b.insertAdjacentHTML('afterbegi
 // ---------- easy mode, institution mode, safety screen ----------
 if(INST)document.documentElement.classList.add('inst');
 const EASY=store.get('easy')==='1';if(EASY){document.documentElement.classList.add('easy');voiceOn=true}
-$('thTog').checked=document.documentElement.classList.contains('thc');$('thTog').onchange=e=>{store.set('th',e.target.checked?'c':'');document.documentElement.classList.toggle('thc',e.target.checked);try{renderHome()}catch(x){}};
+$('thTog').checked=document.documentElement.classList.contains('thc');$('thTog').onchange=e=>{store.set('th',e.target.checked?'c':'');location.reload()};
 $('heavyTog').checked=heavyOn();$('heavyTog').onchange=e=>store.set('heavy',e.target.checked?'1':'0');
 $('easyTog').checked=EASY;$('instTog').checked=INST;$('instBar').hidden=!INST;
 $('easyTog').onchange=e=>{store.set('easy',e.target.checked?'1':'0');location.reload()};
