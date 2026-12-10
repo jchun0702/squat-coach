@@ -316,7 +316,7 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
 .srow input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 6px;font:600 16px "IBM Plex Sans KR",sans-serif;text-align:center;background:var(--bg);color:var(--ink)}
 .srow .prev{font-size:12px;color:var(--mute);text-align:center}
 .srow button{height:40px;border:0;border-radius:10px;background:var(--bg);color:var(--mute);font-size:18px;cursor:pointer}
-@keyframes spop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}.srow.pop button{animation:spop .35s ease-out}@media (prefers-reduced-motion:reduce){.srow.pop button{animation:none}}.pk{position:relative}.pkrec{position:absolute;top:6px;left:6px;font-style:normal;font-size:10px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:1px 5px}.srow.wu{opacity:.75}.srow.wu .num{color:var(--mute);font-weight:700}.srow.done button{background:var(--grn);color:#fff}.srow.done input{border-color:transparent;background:color-mix(in srgb,var(--grn) 14%,var(--bg))}
+@keyframes spop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}.srow.pop button{animation:spop .35s ease-out}@media (prefers-reduced-motion:reduce){.srow.pop button{animation:none}}.pk{position:relative;align-content:start}.pkrec{position:absolute;z-index:2;top:4px;left:4px;box-shadow:0 1px 3px rgba(0,0,0,.3);font-style:normal;font-size:10px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:1px 5px}.srow.wu{opacity:.75}.srow.wu .num{color:var(--mute);font-weight:700}.srow.done button{background:var(--grn);color:#fff}.srow.done input{border-color:transparent;background:color-mix(in srgb,var(--grn) 14%,var(--bg))}
 .wadd{border:0;background:none;color:var(--red);font:600 14px "IBM Plex Sans KR",sans-serif;padding:6px 0;cursor:pointer}
 .rest{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .rest[hidden]{display:none}.rest b{font-size:24px;flex:1}.rest span{font-size:13px}
@@ -1804,7 +1804,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.25';
+const APP_VER='2.25.1';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
