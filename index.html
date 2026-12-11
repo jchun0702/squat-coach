@@ -1895,7 +1895,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.30';
+const APP_VER='2.31';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -2395,11 +2395,11 @@ const ro=new ResizeObserver(()=>{drawChart();draw()});ro.observe($('stage'));ro.
 // ---------- routines and workout log ----------
 
 // exercises the app can only log (no pose analysis): machines, cables, dumbbells, bodyweight
-const MX={latpull:['랫풀다운','back'],pullup:['풀업','back'],seatedrow:['시티드 케이블 로우','back'],dbrow:['원암 덤벨 로우','back'],
- chestpress:['머신 체스트 프레스','chest'],dbbench:['덤벨 벤치프레스','chest'],inclinedb:['인클라인 덤벨 프레스','chest'],pecdeck:['펙덱 플라이','chest'],dip:['딥스','chest'],
+const MX={latpull:['랫풀다운','back'],pullup:['풀업','back','bw'],seatedrow:['시티드 케이블 로우','back'],dbrow:['원암 덤벨 로우','back'],
+ chestpress:['머신 체스트 프레스','chest'],dbbench:['덤벨 벤치프레스','chest'],inclinedb:['인클라인 덤벨 프레스','chest'],pecdeck:['펙덱 플라이','chest'],dip:['딥스','chest','bw'],
  shpress:['머신 숄더 프레스','shoulder'],dbshpress:['덤벨 숄더 프레스','shoulder'],facepull:['페이스 풀','shoulder'],reardelt:['리어 델트 플라이','shoulder'],
  legpress:['레그 프레스','quad'],hack:['핵 스쿼트','quad'],legext:['레그 익스텐션','quad'],gobletsq:['고블릿 스쿼트','quad'],lunge:['덤벨 런지','quad'],
- legcurl:['레그 컬','ham'],hipabd:['힙 어브덕션 머신','glute'],kickback:['케이블 킥백','glute'],glutebr:['글루트 브리지','glute'],
+ legcurl:['레그 컬','ham'],hipabd:['힙 어브덕션 머신','glute'],kickback:['케이블 킥백','glute'],glutebr:['글루트 브리지','glute','bw'],
  pushdown:['케이블 푸시다운','arm'],hammer:['해머 컬','arm'],cablecurl:['케이블 컬','arm'],calf:['카프 레이즈',null],
  tbarrow:['티바 로우','back'],
  machrow:['머신 로우','back'],
@@ -2412,7 +2412,7 @@ const MX={latpull:['랫풀다운','back'],pullup:['풀업','back'],seatedrow:['�
  inclinemach:['인클라인 머신 프레스','chest'],
  cablefly:['케이블 크로스오버','chest'],
  dbfly:['덤벨 플라이','chest'],
- pushup:['푸시업','chest'],
+ pushup:['푸시업','chest','bw'],
  assistdip:['어시스트 딥스 머신','chest'],
  smithohp:['스미스 머신 숄더 프레스','shoulder'],
  machlat:['머신 레터럴 레이즈','shoulder'],
@@ -2486,24 +2486,54 @@ const MX={latpull:['랫풀다운','back'],pullup:['풀업','back'],seatedrow:['�
  wristcurl:['리스트 컬 (손목)','arm'],
  abmach:['앱도미널 크런치 머신','core'],
  rotary:['로터리 토르소 머신 (옆구리)','core'],
- cablecrunch:['케이블 크런치','core'],
- hangleg:['행잉 레그 레이즈','core'],
- captain:['캡틴스 체어 레그 레이즈','core'],
+ cablecrunch:['케이블 크런치','core','bw'],
+ hangleg:['행잉 레그 레이즈','core','bw'],
+ captain:['캡틴스 체어 레그 레이즈','core','bw'],
  crunch:['크런치','core'],
- decsitup:['디클라인 싯업','core'],
- plank:['플랭크 (횟수 칸에 초)','core'],
+ decsitup:['디클라인 싯업','core','bw'],
+ plank:['플랭크','core','t'],
  rollout:['복근 롤아웃 (AB 슬라이드)','core'],
  abcoaster:['앱 코스터 머신','core'],
- benchsitup:['싯업 (복근 벤치)','core'],
- lyleg:['라잉 레그 레이즈','core'],
- bicycle:['바이시클 크런치','core'],
- russian:['러시안 트위스트','core'],
- sideplank:['사이드 플랭크 (횟수 칸에 초)','core'],
- deadbug:['데드버그','core'],
- woodchop:['케이블 우드찹','core']};
-const partN=k=>{const p=LIBP(k);return REG[p]?REG[p].n:p==='core'?'복근':XMUS[k]==='calf'?'종아리':k==='hipadd'?'허벅지 안쪽':''};
+ benchsitup:['싯업 (복근 벤치)','core','bw'],
+ lyleg:['라잉 레그 레이즈','core','bw'],
+ bicycle:['바이시클 크런치','core','bw'],
+ russian:['러시안 트위스트','core','bw'],
+ sideplank:['사이드 플랭크','core','t'],
+ deadbug:['데드버그','core','bw'],
+ woodchop:['케이블 우드찹','core'],
+ kneepush:['무릎 대고 푸시업','chest','bw'],
+ diamondpush:['다이아몬드 푸시업','arm','bw'],
+ pikepush:['파이크 푸시업','shoulder','bw'],
+ chairdip:['의자 딥스','arm','bw'],
+ invrow:['인버티드 로우 (책상, 낮은 철봉)','back','bw'],
+ superman:['슈퍼맨 (엎드려 등 들기)','back','bw'],
+ bwlunge:['맨몸 런지','quad','bw'],
+ bwsplit:['맨몸 불가리안 스플릿 스쿼트','glute','bw'],
+ jumpsq:['점프 스쿼트','quad','bw'],
+ wallsit:['벽에 기대 앉기','quad','t'],
+ sglbridge:['한 다리 글루트 브리지','glute','bw'],
+ calfbw:['맨몸 카프 레이즈',null,'bw'],
+ mountain:['마운틴 클라이머','core','bw'],
+ burpee:['버피','quad','bw'],
+ st_ham:['허벅지 뒤 스트레칭 (앉아서 숙이기)','stretch','t'],
+ st_quad:['허벅지 앞 스트레칭 (서서 발 잡기)','stretch','t'],
+ st_hipflex:['고관절 앞 스트레칭 (한 무릎 꿇고)','stretch','t'],
+ st_glute:['엉덩이 스트레칭 (누워서 4자)','stretch','t'],
+ st_chest:['가슴 스트레칭 (문틀에 팔)','stretch','t'],
+ st_lat:['등 옆 스트레칭 (아기 자세에서 옆으로)','stretch','t'],
+ st_child:['아기 자세','stretch','t'],
+ st_catcow:['고양이 소 자세','stretch','bw'],
+ st_shoulder:['어깨 뒤 스트레칭 (팔 가로로)','stretch','t'],
+ st_tri:['팔 뒤 스트레칭 (머리 뒤로)','stretch','t'],
+ st_calf:['종아리 스트레칭 (벽 밀기)','stretch','t'],
+ st_thor:['등 위쪽 돌리기 (옆으로 누워)','stretch','bw'],
+ st_neck:['목 옆 스트레칭','stretch','t'],
+ st_adduct:['허벅지 안쪽 스트레칭 (나비 자세)','stretch','t']};
+const partN=k=>{const p=LIBP(k);return REG[p]?REG[p].n:p==='core'?'복근':p==='stretch'?'스트레칭':XMUS[k]==='calf'?'종아리':k==='hipadd'?'허벅지 안쪽':''};
+// 'bw' = bodyweight (kg optional), 't' = held for seconds (no kg)
+const exU=k=>EX[k]?(EX[k].easy?'bw':''):(MX[k]&&MX[k][2])||'';
 const LIBN=k=>EX[k]?EX[k].name:MX[k]?MX[k][0]:k,LIBP=k=>EX[k]?EX[k].prime:MX[k]?MX[k][1]:null,canAna=k=>!!EX[k];
-const MODEN={novice:'운동 입문',hyp:'근육 크게',str:'무게 늘리기',joint:'관절 편하게'};
+const MODEN={novice:'운동 입문',hyp:'근육 크게',str:'무게 늘리기',joint:'관절 편하게',home:'집에서 맨몸',stretch:'스트레칭'};
 // built-in routines: structure inspired by common programs (full body for beginners, 5x5 strength, push/pull/legs, upper/lower), written in our own words
 const RTB=[
  {id:'b_nov',n:'처음 시작하는 전신 루틴',mode:['novice'],freq:'주 3회, A와 B를 번갈아',rest:90,
@@ -2530,7 +2560,26 @@ const RTB=[
  {id:'b_joint',n:'관절 편한 머신 위주 루틴',mode:['joint','novice'],freq:'주 2~3회, A와 B를 번갈아',rest:60,
   d:'궤도가 정해진 머신으로 무릎과 허리 부담을 줄입니다. 아프지 않은 범위에서, 12~15회가 가능한 무게로.',
   days:[{n:'A',it:[['legpress',3,12],['legcurl',3,12],['chestpress',3,12],['seatedrow',3,12],['shpress',2,12]]},
-   {n:'B',it:[['legext',2,15],['hipabd',2,15],['latpull',3,12],['pecdeck',2,15],['pushdown',2,15]]}]}];
+   {n:'B',it:[['legext',2,15],['hipabd',2,15],['latpull',3,12],['pecdeck',2,15],['pushdown',2,15]]}]},
+ {id:'b_home1',n:'집에서 하는 맨몸 전신 (입문)',mode:['home','novice'],freq:'주 3회, A와 B를 번갈아',rest:60,
+  d:'기구 없이 방 한 칸이면 됩니다. 매 세트 2~3회는 더 할 수 있을 만큼에서 멈추고, 쉬워지면 횟수를 2회씩 늘리세요.',
+  days:[{n:'A',it:[['bwsquat',3,12],['kneepush',3,8],['glutebr',3,15],['invrow',3,8],['plank',3,30]]},{n:'B',it:[['bwlunge',3,10],['pushup',3,8],['sglbridge',3,10],['superman',3,12],['sideplank',2,20]]}]},
+ {id:'b_home2',n:'맨몸으로 근육 키우기 (중급)',mode:['home','hyp'],freq:'주 4회, 상체 하체 번갈아',rest:75,
+  d:'맨몸이라도 세트마다 거의 끝까지 하면 근육이 자랍니다. 20회가 넘게 쉬워지면 더 어려운 동작으로 바꾸세요.',
+  days:[{n:'상체',it:[['pushup',4,12],['pikepush',3,8],['invrow',4,10],['chairdip',3,10],['diamondpush',2,10],['plank',3,45]]},
+   {n:'하체',it:[['bwsplit',4,10],['jumpsq',3,10],['sglbridge',3,12],['wallsit',3,45],['calfbw',3,20],['lyleg',3,12]]}]},
+ {id:'b_core',n:'10분 복근',mode:['home'],freq:'주 3~5회, 다른 운동 뒤에',rest:30,
+  d:'짧게 자주. 허리가 바닥에서 뜨지 않게 배에 힘을 준 채로 합니다.',
+  days:[{n:'복근',it:[['crunch',3,15],['lyleg',3,12],['bicycle',3,20],['plank',2,40],['deadbug',2,10]]}]},
+ {id:'b_st_post',n:'운동 뒤 10분 스트레칭',mode:['stretch'],freq:'운동 끝나고 매번',rest:10,
+  d:'숫자는 버티는 초입니다. 아프지 않고 당기는 느낌까지만, 숨을 천천히 쉬며 버팁니다. 좌우 한 번씩이 한 세트예요.',
+  days:[{n:'전신',it:[['st_quad',2,30],['st_ham',2,30],['st_hipflex',2,30],['st_glute',2,30],['st_chest',2,30],['st_lat',2,30],['st_calf',2,30]]}]},
+ {id:'b_st_am',n:'아침 5분 몸 풀기',mode:['stretch'],freq:'매일 아침',rest:10,
+  d:'자고 일어나 굳은 몸을 가볍게 풉니다. 반동 없이 천천히.',
+  days:[{n:'아침',it:[['st_catcow',1,10],['st_child',1,30],['st_thor',1,8],['st_hipflex',1,30],['st_ham',1,30],['st_shoulder',1,30]]}]},
+ {id:'b_st_desk',n:'오래 앉아 있던 날 스트레칭',mode:['stretch'],freq:'공부나 일 사이사이',rest:10,
+  d:'오래 앉아 있으면 굳기 쉬운 고관절 앞, 가슴, 등 위쪽, 목을 풉니다.',
+  days:[{n:'앉은 뒤',it:[['st_hipflex',2,30],['st_chest',2,30],['st_thor',1,8],['st_neck',2,20],['st_tri',1,30],['st_glute',2,30]]}]}];
 const escH=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rtAll=()=>[...(CU().routines||[]),...RTB],rtGet=id=>rtAll().find(r=>r.id===id);
 const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -2588,14 +2637,22 @@ const XPOSE={
  hangleg:{h:[30,13],sh:[30,19],el:[30,12],wr:[30,5],hip:[30,36],kn:[30,45],an:[30,53],toe:[33,54],p:`<line class="xp-eqs" x1="12" y1="4" x2="48" y2="4"/>`},
  plank:{h:[48,40],sh:[43,44],el:[43,53],wr:[50,53],hip:[28,47],kn:[18,50],an:[8,53],toe:[9,55],p:''},
  abmach:{h:[24,12],sh:[24,18],el:[30,22],wr:[27,17],hip:[24,36],kn:[38,36],an:[38,50],toe:[42,51],p:PAD(18,37,20,3)+PAD(18,10,4,26)},
- kneel:{h:[30,16],sh:[30,22],el:[34,18],wr:[31,13],hip:[30,38],kn:[30,53],an:[18,54],toe:[16,55],p:`<line class="xp-eqs" x1="31" y1="13" x2="36" y2="2"/>`}};
+ kneel:{h:[30,16],sh:[30,22],el:[34,18],wr:[31,13],hip:[30,38],kn:[30,53],an:[18,54],toe:[16,55],p:`<line class="xp-eqs" x1="31" y1="13" x2="36" y2="2"/>`},
+ hamst:{h:[37,41],sh:[31,43],el:[37,48],wr:[44,51],hip:[19,52],kn:[32,53],an:[45,53],toe:[47,50],p:''},
+ quadst:{h:[31,6],sh:[30,12],el:[28,21],wr:[25,30],hip:[30,30],kn:[31,42],an:[30,53],toe:[34,54],kn2:[29,42],an2:[24,32],p:''},
+ hipfl:{h:[29,12],sh:[29,18],el:[30,26],wr:[32,33],hip:[27,36],kn:[40,40],an:[38,54],toe:[44,55],kn2:[20,53],an2:[9,54],p:''},
+ doorst:{h:[32,8],sh:[31,14],el:[24,13],wr:[19,8],hip:[30,32],kn:[30,43],an:[30,54],toe:[34,55],p:PAD(15,2,3,53)},
+ child:{h:[40,51],sh:[34,49],el:[42,52],wr:[50,53],hip:[19,47],kn:[29,54],an:[17,54],toe:[15,55],p:''},
+ catcow:{h:[47,40],sh:[42,41],el:[42,48],wr:[42,55],hip:[22,41],kn:[22,54],an:[10,54],toe:[9,55],p:''},
+ xbody:{h:[31,6],sh:[30,12],el:[36,16],wr:[25,16],hip:[30,31],kn:[30,43],an:[30,54],toe:[34,55],p:''},
+ trist:{h:[31,7],sh:[30,13],el:[33,3],wr:[27,10],hip:[30,31],kn:[30,43],an:[30,54],toe:[34,55],p:''}};
 // which picture each exercise uses
 const XMAP={squat:'squat',frontsquat:'frontsquat',bss:'bss',deadlift:'deadlift',rdl:'rdl',hipthrust:'hipthrust',bench:'bench',ohp:'ohp',row:'row',curl:'curl',skull:'skull',lateral:'lateral',
  latpull:'latpull',pullup:'pullup',seatedrow:'seatedrow',dbrow:'dbrow',chestpress:'chestpress',dbbench:'dbbench',inclinedb:'incline',pecdeck:'pecdeck',dip:'dip',shpress:'dbsh',dbshpress:'dbsh',
  facepull:'facepull',reardelt:'reardelt',legpress:'legpress',hack:'squat',legext:'legext',gobletsq:'goblet',lunge:'lunge',legcurl:'legcurl',hipabd:'hipabd',kickback:'kickback',glutebr:'glutebr',
  pushdown:'pushdown',hammer:'hammer',cablecurl:'cablecurl',calf:'calf',bwsquat:'bwsq',sts:'sts',wallpush:'wallpush',
  tbarrow:'row',machrow:'seatedrow',assistpull:'pullup',straightarm:'latpull',pullover:'latpull',shrug:'deadlift',backext:'rdl',smithbench:'bench',inclinemach:'incline',cablefly:'pecdeck',dbfly:'dbbench',pushup:'wallpush',assistdip:'dip',smithohp:'ohp',machlat:'lateral',cablelat:'lateral',frontraise:'lateral',revpec:'reardelt',smithsq:'squat',pendulum:'squat',vsquat:'squat',stepup:'lunge',smithbss:'bss',seatlegcurl:'legcurl',lylegcurl:'legcurl',hipthrustm:'hipthrust',glutemach:'kickback',hipadd:'hipabd',seatcalf:'calf',dbcurl:'curl',ezcurl:'curl',preacher:'curl',machcurl:'cablecurl',inclinecurl:'curl',concurl:'hammer',ohtri:'pushdown',machtri:'pushdown',ropepush:'pushdown',dbkick:'pushdown',
- highrow:'seatedrow',lowrow:'seatedrow',cablerow1:'seatedrow',latmach:'latpull',cgpull:'latpull',onearmlat:'latpull',chinup:'pullup',pendlay:'row',dbpullover:'dbbench',declinemach:'chestpress',widechest:'chestpress',inclinebb:'incline',declinebench:'bench',smithincline:'incline',lowfly:'pecdeck',inclinefly:'incline',arnold:'dbsh',uprow:'lateral',cablerear:'reardelt',landmine:'ohp',beltsq:'squat',seatlegpress:'legpress',smithlunge:'lunge',walklunge:'lunge',revlunge:'lunge',sissy:'squat',standlegcurl:'legcurl',dbrdl:'rdl',goodmorning:'rdl',pullthru:'rdl',smithht:'hipthrust',cableabd:'hipabd',sumo:'deadlift',trapbar:'deadlift',standcalf:'calf',lpcalf:'legpress',cableoh:'pushdown',closebench:'bench',seatdip:'dip',onearmpush:'pushdown',spider:'curl',revcurl:'curl',cablehammer:'hammer',wristcurl:'curl',abmach:'abmach',rotary:'abmach',cablecrunch:'kneel',hangleg:'hangleg',captain:'hangleg',crunch:'crunch',decsitup:'crunch',plank:'plank',rollout:'plank',abcoaster:'abmach',benchsitup:'crunch',lyleg:'crunch',bicycle:'crunch',russian:'abmach',sideplank:'plank',deadbug:'crunch',woodchop:'kneel'};
+ highrow:'seatedrow',lowrow:'seatedrow',cablerow1:'seatedrow',latmach:'latpull',cgpull:'latpull',onearmlat:'latpull',chinup:'pullup',pendlay:'row',dbpullover:'dbbench',declinemach:'chestpress',widechest:'chestpress',inclinebb:'incline',declinebench:'bench',smithincline:'incline',lowfly:'pecdeck',inclinefly:'incline',arnold:'dbsh',uprow:'lateral',cablerear:'reardelt',landmine:'ohp',beltsq:'squat',seatlegpress:'legpress',smithlunge:'lunge',walklunge:'lunge',revlunge:'lunge',sissy:'squat',standlegcurl:'legcurl',dbrdl:'rdl',goodmorning:'rdl',pullthru:'rdl',smithht:'hipthrust',cableabd:'hipabd',sumo:'deadlift',trapbar:'deadlift',standcalf:'calf',lpcalf:'legpress',cableoh:'pushdown',closebench:'bench',seatdip:'dip',onearmpush:'pushdown',spider:'curl',revcurl:'curl',cablehammer:'hammer',wristcurl:'curl',abmach:'abmach',rotary:'abmach',cablecrunch:'kneel',hangleg:'hangleg',captain:'hangleg',crunch:'crunch',decsitup:'crunch',plank:'plank',rollout:'plank',abcoaster:'abmach',benchsitup:'crunch',lyleg:'crunch',bicycle:'crunch',russian:'abmach',sideplank:'plank',deadbug:'crunch',woodchop:'kneel',kneepush:'wallpush',diamondpush:'wallpush',pikepush:'wallpush',chairdip:'dip',invrow:'row',superman:'plank',bwlunge:'lunge',bwsplit:'bss',jumpsq:'bwsq',wallsit:'sts',sglbridge:'glutebr',calfbw:'calf',mountain:'plank',burpee:'bwsq',st_ham:'hamst',st_quad:'quadst',st_hipflex:'hipfl',st_glute:'crunch',st_chest:'doorst',st_lat:'child',st_child:'child',st_catcow:'catcow',st_shoulder:'xbody',st_tri:'trist',st_calf:'wallpush',st_thor:'crunch',st_neck:'xbody',st_adduct:'hamst'};
 // second position of each move; the animation goes back and forth between XPOSE and this
 const XB={
  squat:{h:[31,8],sh:[30,14],el:[25,17],wr:[29,12],hip:[29,32],kn:[31,43]},
@@ -2638,7 +2695,9 @@ const XB={
  hangleg:{kn:[40,34],an:[40,43],toe:[44,43]},
  plank:{hip:[28,46]},
  abmach:{h:[33,21],sh:[30,25],el:[36,28],wr:[33,23]},
- kneel:{h:[45,31],sh:[40,33],el:[45,27],wr:[42,22],hip:[29,39]}};
+ kneel:{h:[45,31],sh:[40,33],el:[45,27],wr:[42,22],hip:[29,39]},
+ hamst:{h:[40,45],sh:[34,46],wr:[47,51]},quadst:{an2:[23,30]},hipfl:{hip:[30,38],kn:[42,42]},doorst:{h:[34,8],sh:[33,14],hip:[32,32]},
+ child:{wr:[52,53],sh:[35,50]},catcow:{h:[47,44],hip:[22,39]},xbody:{wr:[23,15],el:[37,15]},trist:{wr:[26,8]}};
 // joints at time t (0 = XPOSE, 1 = XB); equipment held by a hand or foot moves with it
 function xJ(k,t){const P=XPOSE[XMAP[k]]||XPOSE.squat,B=XB[XMAP[k]]||{},J={...P};if(!t)return J;
   for(const j in B)if(j!=='m'&&P[j])J[j]=[P[j][0]+(B[j][0]-P[j][0])*t,P[j][1]+(B[j][1]-P[j][1])*t];
@@ -2649,7 +2708,7 @@ function xJ(k,t){const P=XPOSE[XMAP[k]]||XPOSE.squat,B=XB[XMAP[k]]||{},J={...P};
     return cab?el.replace(/x1="[^"]+" y1="[^"]+"/,`x1="${a('x1')+dx}" y1="${a('y1')+dy}"`):`<g transform="translate(${dx} ${dy})">${el}</g>`});
   return J}
 // the working muscle of each exercise, drawn as a red muscle shape on the right side of the right body part
-const XMUS={uprow:'sdelt',cablerear:'rdelt',cableabd:'gmed',standcalf:'calf',lpcalf:'calf',cableoh:'tri',closebench:'tri',seatdip:'tri',onearmpush:'tri',spider:'bi',revcurl:'bi',cablehammer:'bi',machlat:'sdelt',cablelat:'sdelt',frontraise:'fdelt',revpec:'rdelt',seatcalf:'calf',dbcurl:'bi',ezcurl:'bi',preacher:'bi',machcurl:'bi',inclinecurl:'bi',concurl:'bi',ohtri:'tri',machtri:'tri',ropepush:'tri',dbkick:'tri',skull:'tri',pushdown:'tri',dip:'chest',curl:'bi',hammer:'bi',cablecurl:'bi',hipabd:'gmed',facepull:'rdelt',reardelt:'rdelt',lateral:'sdelt',calf:'calf'};
+const XMUS={diamondpush:'tri',pikepush:'fdelt',chairdip:'tri',calfbw:'calf',st_ham:'ham',st_quad:'quad',st_hipflex:'quad',st_glute:'glute',st_chest:'chest',st_lat:'back',st_child:'back',st_catcow:'back',st_shoulder:'rdelt',st_tri:'tri',st_calf:'calf',st_thor:'back',uprow:'sdelt',cablerear:'rdelt',cableabd:'gmed',standcalf:'calf',lpcalf:'calf',cableoh:'tri',closebench:'tri',seatdip:'tri',onearmpush:'tri',spider:'bi',revcurl:'bi',cablehammer:'bi',machlat:'sdelt',cablelat:'sdelt',frontraise:'fdelt',revpec:'rdelt',seatcalf:'calf',dbcurl:'bi',ezcurl:'bi',preacher:'bi',machcurl:'bi',inclinecurl:'bi',concurl:'bi',ohtri:'tri',machtri:'tri',ropepush:'tri',dbkick:'tri',skull:'tri',pushdown:'tri',dip:'chest',curl:'bi',hammer:'bi',cablecurl:'bi',hipabd:'gmed',facepull:'rdelt',reardelt:'rdelt',lateral:'sdelt',calf:'calf'};
 const MUSN={bi:'팔 앞쪽 (이두)',tri:'팔 뒤쪽 (삼두)',fdelt:'어깨 앞쪽',sdelt:'어깨 옆쪽',rdelt:'어깨 뒤쪽',gmed:'엉덩이 옆쪽',calf:'종아리'};
 const xMus=k=>XMUS[k]||({quad:'quad',ham:'ham',glute:'glute',chest:'chest',back:'back',shoulder:'fdelt',arm:'bi'})[LIBP(k)]||null;
 function exPic(k,J){const P=J||XPOSE[XMAP[k]]||XPOSE.squat,m=xMus(k),r1=v=>Math.round(v*10)/10;
@@ -2684,7 +2743,7 @@ function exPic(k,J){const P=J||XPOSE[XMAP[k]]||XPOSE.squat,m=xMus(k),r1=v=>Math.
   return `<svg class="xpic" data-k="${k}" viewBox="0 0 60 60" aria-hidden="true"><line class="xp-fl" x1="0" y1="56" x2="60" y2="56"/>${P.p||''}<g class="xp-b">${far}${torso}${near}</g>${hl}<circle class="xp-h" cx="${r1(P.h[0])}" cy="${r1(P.h[1])}" r="4.3"/></svg>`}
 // ---------- exercise picker: pictures, body part filter, search ----------
 let pickCb=null,pickPart='all';
-const PICKP=[['all','전체'],['chest','가슴'],['back','등'],['shoulder','어깨'],['arm','팔'],['glute','엉덩이'],['quad','허벅지 앞'],['ham','허벅지 뒤'],['core','복근'],['etc','기타']];
+const PICKP=[['all','전체'],['chest','가슴'],['back','등'],['shoulder','어깨'],['arm','팔'],['glute','엉덩이'],['quad','허벅지 앞'],['ham','허벅지 뒤'],['core','복근'],['stretch','스트레칭'],['etc','기타']];
 // exercises done lately, newest first (from the workout log and pose analyses)
 function recentEx(){const L=[...(CU().wlog||[]).map(w=>[w.at,w.items.map(i=>i.ex)]),...(CU().hist||[]).map(h=>[h.at,[h.ex]])].sort((a,b)=>b[0]-a[0]),o=[];
   L.forEach(([,ks])=>ks.forEach(k=>{if(!o.includes(k))o.push(k)}));return o.slice(0,6)}
@@ -2819,7 +2878,7 @@ function renderRd(){const r=rtGet(rdId);if(!r){setTab('rt');return}const mine=(C
    ${r.d?`<p class="lede" style="margin:10px 0 14px">${escH(r.d)}</p>`:''}
    ${backDay!=null?`<p class="planon"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>${bkTxt(backDay)} 기록: 아래에서 그날 한 운동의 '시작'을 누르세요.</p>`:(CU().plan||{}).rid===r.id?`<p class="planon">이번 주 루틴으로 정해 두었어요. 홈의 '오늘의 루틴'에서 다음 운동이 이어집니다.</p>`:`<button type="button" class="btn pri big" id="rdPlan" style="margin:0 0 6px">이번 주 이 루틴 해 보기</button><p class="note" style="margin:0 0 14px">첫 운동을 바로 시작하고, 홈의 '오늘의 루틴'에 다음 운동이 차례로 나와요.</p>`}
    ${r.days.map((d,di)=>`<div class="card"><div class="chd"><b>${r.days.length>1?escH(d.n):'운동 목록'}</b><span>${d.it.length}개</span></div>
-     ${d.it.map(([k,ns,nr])=>`<div class="rdi">${exPic(k)}<div><b>${escH(LIBN(k))}</b><span>${ns}세트 × ${nr}회${partN(k)?', '+partN(k):''}</span></div>${canAna(k)?'<em>📷 분석</em>':''}</div>`).join('')}
+     ${d.it.map(([k,ns,nr])=>`<div class="rdi">${exPic(k)}<div><b>${escH(LIBN(k))}</b><span>${ns}세트 × ${nr}${exU(k)==='t'?'초':'회'}${partN(k)?', '+partN(k):''}</span></div>${canAna(k)?'<em>📷 분석</em>':''}</div>`).join('')}
      <button type="button" class="btn pri big" data-start="${r.id}" data-day="${di}" style="margin-top:10px">${r.days.length>1?escH(d.n)+' ':''}시작</button></div>`).join('')}
    <div class="btns">${mine?`<button class="btn" type="button" data-edit="${r.id}">고치기</button>`:`<button class="btn" type="button" data-copy="${r.id}">내 루틴으로 복사해 고치기</button>`}<button class="btn" type="button" id="rdBack">목록으로</button></div>`;
   const sec=$('rdBody');if($('rdPlan'))$('rdPlan').onclick=()=>planSet(r.id);sec.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>woStart(b.dataset.start,+b.dataset.day));
@@ -2832,7 +2891,7 @@ function reOpen(r,isNew){RE=r;reIsNew=isNew;setTab('re')}
 const libOpts=()=>`<option value="">운동 고르기</option><optgroup label="자세 분석까지 되는 운동">${Object.keys(EX).map(k=>`<option value="${k}">${EX[k].name}</option>`).join('')}</optgroup><optgroup label="기록만 하는 운동">${Object.keys(MX).map(k=>`<option value="${k}">${MX[k][0]}</option>`).join('')}</optgroup>`;
 function renderRe(){if(!RE){setTab('rt');return}$('reName').value=RE.n;$('reDel').hidden=reIsNew;
   $('reDays').innerHTML=RE.days.map((d,di)=>`<div class="reday"><div class="rdh"><input data-dn="${di}" value="${escH(d.n)}" maxlength="15" aria-label="날 이름">${RE.days.length>1?`<button type="button" data-dd="${di}" aria-label="이 날 지우기">✕</button>`:''}</div>
-    <div class="reit" style="font-size:12px;color:var(--mute)"><span>운동</span><span>세트</span><span>횟수</span><span></span></div>
+    <div class="reit" style="font-size:12px;color:var(--mute)"><span>운동</span><span>세트</span><span>횟수/초</span><span></span></div>
     ${d.it.map((it,ii)=>`<div class="reit" data-i="${ii}"><span class="reN">${exPic(it[0])}${escH(LIBN(it[0]))}</span><input type="number" inputmode="numeric" min="1" max="10" value="${it[1]}" data-s="${di},${ii}" aria-label="세트"><input type="number" inputmode="numeric" min="1" max="50" value="${it[2]}" data-r="${di},${ii}" aria-label="횟수"><span class="ops"><button type="button" class="hdl" aria-label="끌어서 순서 바꾸기">≡</button><button type="button" data-rm="${di},${ii}" aria-label="빼기">✕</button></span></div>`).join('')}
     <button type="button" class="wadd" data-addp="${di}">+ 운동 추가</button></div>`).join('');
   const W=$('reDays'),ix=v=>v.split(',').map(Number);
@@ -2863,11 +2922,11 @@ function renderRw(){setTimeout(()=>{popKey=null},0);const w=CU().wo;if(!w){setTa
   $('rwTitle').textContent=w.name;
   const done=w.items.reduce((a,i)=>a+i.sets.filter(s=>s.done).length,0),all=w.items.reduce((a,i)=>a+i.sets.length,0);
   $('rwSub').textContent=w.back?`${bkTxt(w.back)} 기록, 세트 ${done}/${all}`:`${fmtT(woEl(w)/1000)} 운동${w.pz?' (멈춤)':''}, 세트 ${done}/${all}`;woState();
-  $('rwList').innerHTML=w.items.map((it,ii)=>{const L=lastOf(it.ex);
+  $('rwList').innerHTML=w.items.map((it,ii)=>{const L=lastOf(it.ex),U=exU(it.ex);
     return `<div class="wex"><div class="wh">${exPic(it.ex)}<b>${escH(LIBN(it.ex))}</b><span>${canAna(it.ex)?`<button type="button" data-ana="${ii}">자세 분석</button>`:''}${w.items.length>1?`<button type="button" class="x" data-ord aria-label="운동 순서 바꾸기">≡</button>`:''}<button type="button" class="x sw" data-swap="${ii}" aria-label="같은 부위 다른 운동으로 바꾸기">⇄</button><button type="button" class="x" data-rmx="${ii}" aria-label="이 운동 빼기">✕</button></span></div>
-    <p class="wn">목표 ${it.sets.length}세트 × ${it.goal}회${L?', 지난번 '+L.map(s=>s.kg+'kg×'+s.reps).join(' '):''}</p>
-    <div class="srow hd"><span>세트</span><span>지난번</span><span>kg</span><span>회</span><span></span></div>
-    ${it.sets.map((s,si)=>`<div class="srow${s.done?' done':''}${s.w?' wu':''}${s.done&&popKey===ii+','+si?' pop':''}"><span class="num">${s.w?'W':si+1-it.sets.filter(x=>x.w).length}</span><span class="prev">${(()=>{const j=si-it.sets.filter(x=>x.w).length;return !s.w&&L&&L[j]?L[j].kg+'×'+L[j].reps:'-'})()}</span><input type="number" inputmode="decimal" min="0" max="500" step="0.5" value="${s.kg}" data-kg="${ii},${si}" aria-label="${si+1}세트 무게"><input type="number" inputmode="numeric" min="0" max="100" value="${s.reps}" data-rp="${ii},${si}" aria-label="${si+1}세트 횟수"><button type="button" data-ok="${ii},${si}" aria-label="${si+1}세트 완료" aria-pressed="${s.done}">✓</button></div>${s.ana&&histById(s.ana)?`<button type="button" class="wana" data-hv="${s.ana}">📷 ${si+1}세트 자세 분석: ${anaLine(histById(s.ana))} 〉</button>`:''}`).join('')}
+    <p class="wn">목표 ${it.sets.length}세트 × ${it.goal}${U==='t'?'초':'회'}${L?', 지난번 '+L.map(s=>(+s.kg?s.kg+'kg×':'')+s.reps).join(' '):''}</p>
+    <div class="srow hd"><span>세트</span><span>지난번</span><span>${U==='t'?'':'kg'}</span><span>${U==='t'?'초':'회'}</span><span></span></div>
+    ${it.sets.map((s,si)=>`<div class="srow${s.done?' done':''}${s.w?' wu':''}${s.done&&popKey===ii+','+si?' pop':''}"><span class="num">${s.w?'W':si+1-it.sets.filter(x=>x.w).length}</span><span class="prev">${(()=>{const j=si-it.sets.filter(x=>x.w).length;return !s.w&&L&&L[j]?(+L[j].kg?L[j].kg+'×':'')+L[j].reps:'-'})()}</span><input type="number" inputmode="decimal" min="0" max="500" step="0.5" value="${s.kg}" data-kg="${ii},${si}" aria-label="${si+1}세트 무게"${U==='t'?' disabled placeholder="—"':U==='bw'?' placeholder="맨몸"':''}><input type="number" inputmode="numeric" min="0" max="100" value="${s.reps}" data-rp="${ii},${si}" aria-label="${si+1}세트 횟수"><button type="button" data-ok="${ii},${si}" aria-label="${si+1}세트 완료" aria-pressed="${s.done}">✓</button></div>${s.ana&&histById(s.ana)?`<button type="button" class="wana" data-hv="${s.ana}">📷 ${si+1}세트 자세 분석: ${anaLine(histById(s.ana))} 〉</button>`:''}`).join('')}
     ${(()=>{const ws=it.sets.filter(x=>!x.w),dn=ws.filter(x=>x.done),last=dn[dn.length-1],nx=ws.find(x=>!x.done);
       if(!last||!nx||it.nosug===dn.length||!(+last.kg>0)||+last.reps<+it.goal+2||+nx.kg>+last.kg)return'';const up=Math.round((+last.kg*1.025)/2.5)*2.5||+last.kg+2.5,to=up>+last.kg?up:+last.kg+2.5;
       return `<div class="sug"><small>다음 세트</small><b>조금 더 무겁게 해 볼까요?</b><p>${last.reps}회 했어요. 목표는 ${it.goal}회예요.</p><button type="button" class="sgo" data-sug="${ii},${to}">${to}kg로 하기</button><button type="button" class="skeep" data-nosug="${ii}">${last.kg}kg 그대로</button></div>`})()}
