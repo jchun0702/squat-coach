@@ -1256,7 +1256,7 @@ const EX={
     if(r.issues.length&&r.grade==='ok'){r.grade='mid';r.label='확인'}
     r.rows=[['가장 숙인 상체',Math.round(m.trunk)+'°'],['가장 굽힌 무릎',Math.round(kMin)+'°'],['바와 발 중앙 최대',pct(barMax)],['맨 위 엉덩이 각도',Math.round(topHip)+'°'],['내림 / 올림',sec(r.down,r.up)]]},
   tips:[['정옆에서','정옆에서 찍어야 상체 각도와 바가 몸에 붙는지를 잴 수 있습니다.'],['얼마나 숙이나','허벅지 뒤가 당기는 곳까지가 끝입니다. 유연성에 따라 다르니 등이 말리기 전에 멈추세요.'],['재지 못하는 것','등이 둥글게 말리는지는 관절 점으로 알 수 없습니다. 거울로 함께 보세요.']]},
- hipthrust:{name:'힙 쓰러스트',prime:'glute',how:['벤치 모서리에 날개뼈 아래쪽을 대고 앉아, 바를 골반 위에 얹습니다. 패드를 대면 덜 아픕니다.','발은 엉덩이너비로, 맨 위에서 정강이가 바닥과 수직이 되는 거리에 둡니다.','턱을 살짝 당기고 발뒤꿈치로 바닥을 밀어 엉덩이를 올립니다. 맨 위에서 어깨, 엉덩이, 무릎이 일직선이 됩니다.','맨 위에서 엉덩이에 힘을 1초 주고, 천천히 내려옵니다.'],sig:m=>1-m.hip/180,
+ hipthrust:{name:'힙 쓰러스트',prime:'glute',how:['벤치 모서리에 날개뼈 아래쪽을 대고 앉아, 바를 골반 위에 얹습니다. 패드를 대면 덜 아픕니다.','발은 엉덩이너비로, 맨 위에서 정강이가 바닥과 수직이 되는 거리에 둡니다.','턱을 살짝 당기고 발뒤꿈치로 바닥을 밀어 엉덩이를 올립니다. 맨 위에서 어깨, 엉덩이, 무릎이 일직선이 됩니다.','맨 위에서 엉덩이에 힘을 1초 주고, 엉덩이를 바닥 쪽으로 수직으로 천천히 내립니다.'],sig:m=>1-m.hip/180,
   hint:'<b>옆에서</b> 엉덩이 높이로 찍으세요. 어깨, 엉덩이, 무릎, 발이 모두 보여야 합니다.',
   gauges:[['엉덩이 각도',m=>m.hip],['무릎 각도',m=>m.knee],['정강이 기울기',m=>m.shin]],
   meter:['잠금: 맨 위에서 엉덩이를 끝까지 폈는지','잠금',m=>lockPos(m.hip,170)],
@@ -1264,13 +1264,13 @@ const EX={
   arcs:['hip','knee'],
   rules:[['맨 위','엉덩이를 끝까지 펴 어깨, 엉덩이, 무릎이 일직선','엉덩이 각도 170° 이상 좋음, 160° 이상 근처',['nsca','app']],
     ['맨 위 허리','일직선에서 멈추고 허리를 젖히지 않음','옷 때문에 허리 곡선은 볼 수 없어, 엉덩이가 어깨와 무릎을 잇는 선보다 10° 넘게 올라가면 허리 젖힘 가능으로 알림 (앱 기준)',['app']],
-    ['내려가는 깊이와 방향','어깨를 축으로 엉덩이를 바닥 쪽으로 곧게 내림','맨 위에서 맨 아래까지 엉덩이가 앞뒤로 몸통 길이의 25% 넘게 움직이면 알림, 깊이는 몸통 길이 대비로 표시 (앱 기준)',['app']],
+    ['내려가는 깊이와 방향','엉덩이를 바닥 쪽으로 수직으로 내림 (벤치 쪽이나 발 쪽으로 밀리지 않게)','맨 위에서 맨 아래까지 엉덩이가 앞뒤로 몸통 길이의 25% 넘게 움직이면 알림, 깊이는 몸통 길이 대비로 표시 (앱 기준)',['app']],
     ['발 위치','맨 위에서 정강이가 바닥과 거의 수직, 무릎 약 90°','맨 위 무릎이 75° 아래면 발이 가까움, 110° 넘으면 멂으로 알림',['app']],
     ['왜 이 운동인가','훈련한 여성 13명에서 같은 10RM 무게로 힙 쓰러스트가 백스쿼트보다 엉덩이 근육 근전도가 높았고(평균 위쪽 69.5% 대 29.4%), 허벅지 앞(외측광근)은 비슷했음','엉덩이가 주동근인 운동으로 추천',['contreras']]],
   judge(r,F,a,bi,b){const m=F[bi].m,ia=F[a].m.hip<=F[b].m.hip?a:b,bot=F[ia].m.hip,G=htGeo(F[bi].lm,F[ia].lm),hipS=G&&G.over>0?Math.max(m.hip,180):m.hip;
     r.grade=hipS>=170?'ok':hipS>=160?'mid':'bad';
     if(G&&G.over>10){r.grade='mid';r.issues.push(['overH',`맨 위에서 엉덩이가 어깨와 무릎을 잇는 선보다 ${Math.round(G.over)}° 더 올라갔습니다. 이만큼 더 올리면 엉덩이가 아니라 허리가 젖혀지며 올라간 것일 가능성이 큽니다. 일직선에서 멈추고 갈비뼈를 내리세요.`,['선 위 '+Math.round(G.over)+'°','0~10°']])}
-    if(G&&Math.abs(G.dx)>.25){const toB=G.dx<0;r.issues.push(['pathH',toB?`내려갈 때 엉덩이가 벤치 쪽(뒤)으로 몸통 길이의 ${Math.round(-G.dx*100)}%만큼 빠집니다. 앉듯이 뒤로 빠지면 엉덩이보다 허리와 허벅지 앞이 많이 쓰입니다. 어깨를 축으로 엉덩이를 바닥 쪽으로 곧게 내리세요.`:`내려갈 때 엉덩이가 발 쪽(앞)으로 몸통 길이의 ${Math.round(G.dx*100)}%만큼 밀립니다. 등이 벤치에서 미끄러지거나 발이 너무 가까울 수 있습니다. 날개뼈 아래를 벤치에 고정하세요.`,[(toB?'뒤로 ':'앞으로 ')+Math.round(Math.abs(G.dx)*100)+'%','25% 이내']])}r.label={ok:'끝까지 폄',mid:'조금 덜 폄',bad:'덜 폄'}[r.grade];
+    if(G&&Math.abs(G.dx)>.25){const toB=G.dx<0;r.issues.push(['pathH',toB?`내려갈 때 엉덩이가 벤치 쪽(뒤)으로 몸통 길이의 ${Math.round(-G.dx*100)}%만큼 빠집니다. 앉듯이 뒤로 빠지면 엉덩이보다 허리와 허벅지 앞이 많이 쓰입니다. 의자에 앉듯 뒤로 빠지지 말고, 엉덩이를 지금 자리에서 바닥 쪽으로 수직으로(엘리베이터처럼 똑바로 아래로) 내리세요.`:`내려갈 때 엉덩이가 발 쪽(앞)으로 몸통 길이의 ${Math.round(G.dx*100)}%만큼 밀립니다. 등이 벤치에서 미끄러지거나 발이 너무 가까울 수 있습니다. 날개뼈 아래를 벤치에 고정하세요.`,[(toB?'뒤로 ':'앞으로 ')+Math.round(Math.abs(G.dx)*100)+'%','25% 이내']])}r.label={ok:'끝까지 폄',mid:'조금 덜 폄',bad:'덜 폄'}[r.grade];
     if(r.grade!=='ok')r.issues.push(['lockH',`맨 위 엉덩이 각도가 ${Math.round(m.hip)}°입니다. 엉덩이를 조금 더 밀어 올려 어깨, 엉덩이, 무릎을 일직선으로 맞춰 보세요.`,[Math.round(m.hip)+'°','170° 이상']]);
     if(m.knee<75)r.issues.push(['feetClose',`맨 위 무릎이 ${Math.round(m.knee)}°로 많이 굽혀졌습니다. 발을 조금 앞으로 옮기면 엉덩이에 더 실립니다.`,[Math.round(m.knee)+'°','90° 안팎']]);
     else if(m.knee>110)r.issues.push(['feetFar',`맨 위 무릎이 ${Math.round(m.knee)}°로 많이 펴졌습니다. 발을 조금 엉덩이 쪽으로 당겨 보세요. 발이 멀면 허벅지 뒤가 더 쓰입니다.`,[Math.round(m.knee)+'°','90° 안팎']]);
@@ -1412,8 +1412,8 @@ function renderFocus(){const F=FOCUS[EXK];['focusHow','focusAn'].forEach(id=>{co
   box.hidden=false;box.innerHTML=`<b>${F.q}</b><div class="schips">${F.o.map(([k,n])=>`<button type="button" data-fo="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')}</div><p class="note" style="margin:6px 0 0">${o[2]}${auto?' (내 목표 부위로 골랐어요)':''}</p><details class="fev"><summary>왜 그런가요?</summary><p class="note">${F.ev}</p></details>`;
   box.querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{const u=CU();u.focus=u.focus||{};u.focus[EXK]=b.dataset.fo;saveUsers();renderFocus();try{renderGoalHow()}catch(e){}
     if(S.frames.length&&S.src!=='demo'&&S.src!=='live'){const t=S.t;analyse();S.t=t;renderAll();updHist();queueSend()}})})}
-const SHORT={focusHipD:'엉덩이를 조금 높게 시작',focusQuadD:'엉덩이를 조금 낮게 시작',focusHamR:'무릎을 더 펴고 숙이기',focusGlR:'무릎을 조금 더 굽히기',focusLat:'바를 배꼽 쪽으로',focusUpper:'바를 가슴 아래로',focusUp:'상체를 조금 세우기',overH:'허리 말고 엉덩이로',pathH:'엉덩이를 곧게 내리세요',depth:'조금 더 앉으세요',depthNear:'한 뼘만 더',trunkShin:'가슴을 세우세요',heel:'뒤꿈치 붙이세요',hipFirstS:'가슴과 엉덩이 같이',valgus:'무릎을 바깥으로',shift:'양발에 고르게',depthB:'조금 더 내려가세요',kneeToe:'앞발을 조금 앞으로',trunkB:'몸통을 세우세요',romB:'가슴까지 내리세요',lockB:'끝까지 펴세요',touchHigh:'조금 더 아래에 닿게',touchLow:'조금 더 위에 닿게',forearm:'전완을 수직으로',hipLift:'엉덩이 붙이세요',barAway:'바를 몸에 붙이세요',shBehind:'어깨를 바 위로',hipFirst:'등 각도 유지',lockD:'끝까지 서세요',lockO:'팔을 끝까지',barFwd:'바를 머리 위로',leanBack:'허리 젖히지 마세요',kneeDip:'무릎 고정',romO:'쇄골까지 내리세요',upright:'더 숙이세요',leanG:'엉덩이 목표: 더 숙이기',jerk:'반동 없이',romR:'끝까지 당기세요'};
-const FIRST={overH:'맨 위에서 더 올리려 하지 말고 어깨, 엉덩이, 무릎이 일직선인 곳에서 멈추세요. 그 이상은 허리가 대신 젖혀지는 것입니다.',pathH:'내려가는 길을 먼저 고치세요. 어깨를 벤치에 고정한 채 엉덩이가 바닥 쪽으로 곧게 오르내리면 엉덩이에 힘이 계속 실립니다.',depth:'깊이를 먼저 챙기세요. 무게보다 허벅지가 평행까지 내려가는 것이 우선입니다.',depthNear:'거의 다 왔습니다. 한 뼘만 더 앉는 연습을 해 보세요.',trunkShin:'상체와 정강이를 평행하게 맞추는 연습을 해 보세요. 고블릿 스쿼트가 감을 잡는 데 도움이 됩니다.',heel:'발 전체로 바닥을 누르는 감각부터 챙기세요. 발목이 뻣뻣하다면 발목 가동성 운동을 함께 해 보세요.',hipFirstS:'일어설 때 가슴과 엉덩이가 같이 올라오게 연습해 보세요. 무게를 조금 줄이면 쉬워집니다.',valgus:'무릎 방향부터 잡아 보세요. 무릎이 발끝 방향을 따라가게 밀어내는 연습이 좋습니다.',shift:'좌우 균형부터 맞춰 보세요. 거울 앞에서 가볍게 반복하며 양발 무게를 느껴 보세요.',depthB:'깊이부터 챙기세요. 앞무릎이 90°쯤 굽혀질 때까지 내려가는 것이 기준입니다.',kneeToe:'앞발 위치를 반 발짝 앞으로 옮겨 보세요.',trunkB:'몸통 각도를 정해 두고 매번 같게 해 보세요.',romB:'가동 범위부터 챙기세요. 무게를 조금 줄이고 가슴까지 내리는 연습이 좋습니다.',lockB:'매 반복 팔을 끝까지 펴는 습관을 들여 보세요.',touchHigh:'바가 닿는 위치를 가슴 가운데에서 조금 아래로 옮겨 보세요.',touchLow:'바가 닿는 위치를 가슴 가운데로 올려 보세요.',forearm:'그립 너비를 조절해 바닥에서 전완이 수직이 되게 맞춰 보세요.',hipLift:'엉덩이를 벤치에 붙이는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.',barAway:'바를 몸에 붙이는 것부터 챙기세요. 겨드랑이에 힘을 주고 바를 몸 쪽으로 당긴다는 느낌이 도움이 됩니다.',shBehind:'시작 자세에서 어깨가 바 바로 위나 조금 앞에 오게 자리를 다시 잡아 보세요.',hipFirst:'바닥에서 출발할 때 등 각도를 유지한 채 다리로 바닥을 밀어 보세요.',lockD:'맨 위에서 엉덩이를 끝까지 미는 마무리를 챙겨 보세요.',lockO:'머리 위에서 팔꿈치를 끝까지 펴는 마무리를 챙겨 보세요.',barFwd:'바가 얼굴을 지나면 머리를 바 아래로 넣어 바가 발 중앙 위에 오게 해 보세요.',leanBack:'몸통 힘부터 챙기세요. 엉덩이와 배에 힘을 주면 허리가 덜 젖혀집니다.',kneeDip:'스트릭트 프레스라면 무릎을 고정하고 팔과 어깨로만 밀어 보세요.',romO:'매 반복 바를 쇄골 높이까지 내려 보세요.',upright:'상체를 더 숙이는 것부터 챙기세요. 엉덩이를 뒤로 빼면 숙이기가 쉬워집니다.',jerk:'무게를 줄이고 상체 각도를 고정한 채 당겨 보세요.',romR:'바를 몸통까지 끝까지 당기는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.'};
+const SHORT={focusHipD:'엉덩이를 조금 높게 시작',focusQuadD:'엉덩이를 조금 낮게 시작',focusHamR:'무릎을 더 펴고 숙이기',focusGlR:'무릎을 조금 더 굽히기',focusLat:'바를 배꼽 쪽으로',focusUpper:'바를 가슴 아래로',focusUp:'상체를 조금 세우기',overH:'허리 말고 엉덩이로',pathH:'엉덩이를 수직으로 내리기',depth:'조금 더 앉으세요',depthNear:'한 뼘만 더',trunkShin:'가슴을 세우세요',heel:'뒤꿈치 붙이세요',hipFirstS:'가슴과 엉덩이 같이',valgus:'무릎을 바깥으로',shift:'양발에 고르게',depthB:'조금 더 내려가세요',kneeToe:'앞발을 조금 앞으로',trunkB:'몸통을 세우세요',romB:'가슴까지 내리세요',lockB:'끝까지 펴세요',touchHigh:'조금 더 아래에 닿게',touchLow:'조금 더 위에 닿게',forearm:'전완을 수직으로',hipLift:'엉덩이 붙이세요',barAway:'바를 몸에 붙이세요',shBehind:'어깨를 바 위로',hipFirst:'등 각도 유지',lockD:'끝까지 서세요',lockO:'팔을 끝까지',barFwd:'바를 머리 위로',leanBack:'허리 젖히지 마세요',kneeDip:'무릎 고정',romO:'쇄골까지 내리세요',upright:'더 숙이세요',leanG:'엉덩이 목표: 더 숙이기',jerk:'반동 없이',romR:'끝까지 당기세요'};
+const FIRST={overH:'맨 위에서 더 올리려 하지 말고 어깨, 엉덩이, 무릎이 일직선인 곳에서 멈추세요. 그 이상은 허리가 대신 젖혀지는 것입니다.',pathH:'엉덩이가 내려가는 방향을 먼저 고치세요. 엉덩이는 엘리베이터처럼 바닥을 향해 수직으로 내려갔다가 그대로 올라와야 해요. 머리 쪽(벤치 쪽)으로 빠지거나 발 쪽으로 밀리지 않게, 어깨는 벤치에 붙인 채 움직이세요.',depth:'깊이를 먼저 챙기세요. 무게보다 허벅지가 평행까지 내려가는 것이 우선입니다.',depthNear:'거의 다 왔습니다. 한 뼘만 더 앉는 연습을 해 보세요.',trunkShin:'상체와 정강이를 평행하게 맞추는 연습을 해 보세요. 고블릿 스쿼트가 감을 잡는 데 도움이 됩니다.',heel:'발 전체로 바닥을 누르는 감각부터 챙기세요. 발목이 뻣뻣하다면 발목 가동성 운동을 함께 해 보세요.',hipFirstS:'일어설 때 가슴과 엉덩이가 같이 올라오게 연습해 보세요. 무게를 조금 줄이면 쉬워집니다.',valgus:'무릎 방향부터 잡아 보세요. 무릎이 발끝 방향을 따라가게 밀어내는 연습이 좋습니다.',shift:'좌우 균형부터 맞춰 보세요. 거울 앞에서 가볍게 반복하며 양발 무게를 느껴 보세요.',depthB:'깊이부터 챙기세요. 앞무릎이 90°쯤 굽혀질 때까지 내려가는 것이 기준입니다.',kneeToe:'앞발 위치를 반 발짝 앞으로 옮겨 보세요.',trunkB:'몸통 각도를 정해 두고 매번 같게 해 보세요.',romB:'가동 범위부터 챙기세요. 무게를 조금 줄이고 가슴까지 내리는 연습이 좋습니다.',lockB:'매 반복 팔을 끝까지 펴는 습관을 들여 보세요.',touchHigh:'바가 닿는 위치를 가슴 가운데에서 조금 아래로 옮겨 보세요.',touchLow:'바가 닿는 위치를 가슴 가운데로 올려 보세요.',forearm:'그립 너비를 조절해 바닥에서 전완이 수직이 되게 맞춰 보세요.',hipLift:'엉덩이를 벤치에 붙이는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.',barAway:'바를 몸에 붙이는 것부터 챙기세요. 겨드랑이에 힘을 주고 바를 몸 쪽으로 당긴다는 느낌이 도움이 됩니다.',shBehind:'시작 자세에서 어깨가 바 바로 위나 조금 앞에 오게 자리를 다시 잡아 보세요.',hipFirst:'바닥에서 출발할 때 등 각도를 유지한 채 다리로 바닥을 밀어 보세요.',lockD:'맨 위에서 엉덩이를 끝까지 미는 마무리를 챙겨 보세요.',lockO:'머리 위에서 팔꿈치를 끝까지 펴는 마무리를 챙겨 보세요.',barFwd:'바가 얼굴을 지나면 머리를 바 아래로 넣어 바가 발 중앙 위에 오게 해 보세요.',leanBack:'몸통 힘부터 챙기세요. 엉덩이와 배에 힘을 주면 허리가 덜 젖혀집니다.',kneeDip:'스트릭트 프레스라면 무릎을 고정하고 팔과 어깨로만 밀어 보세요.',romO:'매 반복 바를 쇄골 높이까지 내려 보세요.',upright:'상체를 더 숙이는 것부터 챙기세요. 엉덩이를 뒤로 빼면 숙이기가 쉬워집니다.',jerk:'무게를 줄이고 상체 각도를 고정한 채 당겨 보세요.',romR:'바를 몸통까지 끝까지 당기는 것부터 챙기세요. 무게를 조금 줄이면 쉬워집니다.'};
 const WHY={overH:'엉덩이를 끝까지 편 뒤 더 올라가는 높이는 대부분 허리를 젖혀서 만든 것입니다. 엉덩이 근육 일은 늘지 않고 허리 부담만 늘어납니다.',pathH:'엉덩이가 뒤로 빠지면 무릎을 많이 굽혀 허벅지 앞으로 밀게 되고, 앞으로 밀리면 등이 벤치에서 미끄러집니다. 둘 다 엉덩이에 실리는 힘이 줄어듭니다.',depth:'깊이가 얕으면 엉덩이와 허벅지 근육이 일하는 구간이 짧아집니다. 깊게 앉은 훈련에서 엉덩이 근육이 더 커졌다는 연구가 있습니다 (Kubo 2019).',
  depthNear:'평행 근처까지 왔다면 거의 다 왔습니다. 마지막 한 뼘이 엉덩이 근육이 가장 늘어나는 구간입니다.',
  trunkShin:'상체가 체형에 비해 많이 숙여지면 무게가 허리 쪽으로 쏠립니다.',
@@ -1780,6 +1780,10 @@ const seek=t=>new Promise(r=>{
   const to=setTimeout(done,2500);vid.addEventListener('seeked',done);
   if(Math.abs(vid.currentTime-t)<1e-3&&vid.readyState>=2){done();return}
   vid.currentTime=t});
+// Leaving the app mid-analysis: the phone stops decoding, seeks time out and frames come back blank, which used to look like a bad
+// video and restart everything in the slow play-through mode. Now the loop simply waits until the app is back, then re-reads that frame.
+let hidTick=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidTick++});
+const awake=()=>document.hidden?new Promise(r=>{const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);$('status').textContent='다시 돌아왔어요. 멈춘 곳부터 이어서 분석합니다';setTimeout(r,400)}};document.addEventListener('visibilitychange',f)}):Promise.resolve();
 const fcv=document.createElement('canvas'),fcx=fcv.getContext('2d',{willReadFrequently:true});
 // Copy the frame into a small canvas: works the same on iOS Safari and Android Chrome, and is much faster than a 4K frame.
 let LTS=0;  // last timestamp given to the pose engine; it must always grow, across videos and live mode
@@ -1846,7 +1850,7 @@ async function loadVideo(file){
     for(;;){
       F.length=0;found=0;blanks=0;let redo=false;base=ts+1000;
       if(mode==='seek'){
-        for(let t=0;t<dur;t+=step){await seek(t);await one(t);
+        for(let t=0;t<dur;t+=step){await awake();const h0=hidTick;await seek(t);if(hidTick!==h0||document.hidden){await awake();await seek(t)}await one(t);
           if(F.length===12){
             if(blanks>=10){mode='play';redo=true;break}            // frames come out empty: read the video while it plays instead
             if(found<4&&!rotTried&&await probeRot()){redo=true;break}
@@ -1858,7 +1862,7 @@ async function loadVideo(file){
         if(!ok){mode='seek';continue}
         let last=-1;
         await new Promise((res,rej)=>{let busy=false,end=false;const fin=()=>{end=true;clearInterval(iv);res()};vid.onended=fin;
-          const iv=setInterval(async()=>{if(busy||end)return;busy=true;try{
+          const iv=setInterval(async()=>{if(busy||end||document.hidden)return;busy=true;try{
             const t=vid.currentTime;if(vid.ended||t>=dur-.02){fin();return}
             if(vid.paused){vid.play().catch(()=>{})}
             if(t-last>=step*.9){last=t;await one(t)}}catch(e){end=true;clearInterval(iv);rej(e)}busy=false},20)});
@@ -1891,7 +1895,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.29';
+const APP_VER='2.30';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -2488,7 +2492,15 @@ const MX={latpull:['랫풀다운','back'],pullup:['풀업','back'],seatedrow:['�
  crunch:['크런치','core'],
  decsitup:['디클라인 싯업','core'],
  plank:['플랭크 (횟수 칸에 초)','core'],
- rollout:['복근 롤아웃 (AB 슬라이드)','core']};
+ rollout:['복근 롤아웃 (AB 슬라이드)','core'],
+ abcoaster:['앱 코스터 머신','core'],
+ benchsitup:['싯업 (복근 벤치)','core'],
+ lyleg:['라잉 레그 레이즈','core'],
+ bicycle:['바이시클 크런치','core'],
+ russian:['러시안 트위스트','core'],
+ sideplank:['사이드 플랭크 (횟수 칸에 초)','core'],
+ deadbug:['데드버그','core'],
+ woodchop:['케이블 우드찹','core']};
 const partN=k=>{const p=LIBP(k);return REG[p]?REG[p].n:p==='core'?'복근':XMUS[k]==='calf'?'종아리':k==='hipadd'?'허벅지 안쪽':''};
 const LIBN=k=>EX[k]?EX[k].name:MX[k]?MX[k][0]:k,LIBP=k=>EX[k]?EX[k].prime:MX[k]?MX[k][1]:null,canAna=k=>!!EX[k];
 const MODEN={novice:'운동 입문',hyp:'근육 크게',str:'무게 늘리기',joint:'관절 편하게'};
@@ -2583,7 +2595,7 @@ const XMAP={squat:'squat',frontsquat:'frontsquat',bss:'bss',deadlift:'deadlift',
  facepull:'facepull',reardelt:'reardelt',legpress:'legpress',hack:'squat',legext:'legext',gobletsq:'goblet',lunge:'lunge',legcurl:'legcurl',hipabd:'hipabd',kickback:'kickback',glutebr:'glutebr',
  pushdown:'pushdown',hammer:'hammer',cablecurl:'cablecurl',calf:'calf',bwsquat:'bwsq',sts:'sts',wallpush:'wallpush',
  tbarrow:'row',machrow:'seatedrow',assistpull:'pullup',straightarm:'latpull',pullover:'latpull',shrug:'deadlift',backext:'rdl',smithbench:'bench',inclinemach:'incline',cablefly:'pecdeck',dbfly:'dbbench',pushup:'wallpush',assistdip:'dip',smithohp:'ohp',machlat:'lateral',cablelat:'lateral',frontraise:'lateral',revpec:'reardelt',smithsq:'squat',pendulum:'squat',vsquat:'squat',stepup:'lunge',smithbss:'bss',seatlegcurl:'legcurl',lylegcurl:'legcurl',hipthrustm:'hipthrust',glutemach:'kickback',hipadd:'hipabd',seatcalf:'calf',dbcurl:'curl',ezcurl:'curl',preacher:'curl',machcurl:'cablecurl',inclinecurl:'curl',concurl:'hammer',ohtri:'pushdown',machtri:'pushdown',ropepush:'pushdown',dbkick:'pushdown',
- highrow:'seatedrow',lowrow:'seatedrow',cablerow1:'seatedrow',latmach:'latpull',cgpull:'latpull',onearmlat:'latpull',chinup:'pullup',pendlay:'row',dbpullover:'dbbench',declinemach:'chestpress',widechest:'chestpress',inclinebb:'incline',declinebench:'bench',smithincline:'incline',lowfly:'pecdeck',inclinefly:'incline',arnold:'dbsh',uprow:'lateral',cablerear:'reardelt',landmine:'ohp',beltsq:'squat',seatlegpress:'legpress',smithlunge:'lunge',walklunge:'lunge',revlunge:'lunge',sissy:'squat',standlegcurl:'legcurl',dbrdl:'rdl',goodmorning:'rdl',pullthru:'rdl',smithht:'hipthrust',cableabd:'hipabd',sumo:'deadlift',trapbar:'deadlift',standcalf:'calf',lpcalf:'legpress',cableoh:'pushdown',closebench:'bench',seatdip:'dip',onearmpush:'pushdown',spider:'curl',revcurl:'curl',cablehammer:'hammer',wristcurl:'curl',abmach:'abmach',rotary:'abmach',cablecrunch:'kneel',hangleg:'hangleg',captain:'hangleg',crunch:'crunch',decsitup:'crunch',plank:'plank',rollout:'plank'};
+ highrow:'seatedrow',lowrow:'seatedrow',cablerow1:'seatedrow',latmach:'latpull',cgpull:'latpull',onearmlat:'latpull',chinup:'pullup',pendlay:'row',dbpullover:'dbbench',declinemach:'chestpress',widechest:'chestpress',inclinebb:'incline',declinebench:'bench',smithincline:'incline',lowfly:'pecdeck',inclinefly:'incline',arnold:'dbsh',uprow:'lateral',cablerear:'reardelt',landmine:'ohp',beltsq:'squat',seatlegpress:'legpress',smithlunge:'lunge',walklunge:'lunge',revlunge:'lunge',sissy:'squat',standlegcurl:'legcurl',dbrdl:'rdl',goodmorning:'rdl',pullthru:'rdl',smithht:'hipthrust',cableabd:'hipabd',sumo:'deadlift',trapbar:'deadlift',standcalf:'calf',lpcalf:'legpress',cableoh:'pushdown',closebench:'bench',seatdip:'dip',onearmpush:'pushdown',spider:'curl',revcurl:'curl',cablehammer:'hammer',wristcurl:'curl',abmach:'abmach',rotary:'abmach',cablecrunch:'kneel',hangleg:'hangleg',captain:'hangleg',crunch:'crunch',decsitup:'crunch',plank:'plank',rollout:'plank',abcoaster:'abmach',benchsitup:'crunch',lyleg:'crunch',bicycle:'crunch',russian:'abmach',sideplank:'plank',deadbug:'crunch',woodchop:'kneel'};
 // second position of each move; the animation goes back and forth between XPOSE and this
 const XB={
  squat:{h:[31,8],sh:[30,14],el:[25,17],wr:[29,12],hip:[29,32],kn:[31,43]},
