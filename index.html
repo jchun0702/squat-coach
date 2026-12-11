@@ -412,6 +412,24 @@ html.kb .rest,html.kb .tabbar,html.kb .wobar{display:none}
 .shift{transition:transform .18s ease}
 .ordm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
 .ordm[hidden]{display:none}
+.tour{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) 0 calc(14px + env(safe-area-inset-bottom,0px))}.tour[hidden]{display:none}html.touring{overflow:hidden}
+.ttop{display:flex;justify-content:space-between;align-items:center;padding:0 16px;min-height:44px}.ttop span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tskip{border:0;background:none;color:var(--mute);font:600 15px "IBM Plex Sans KR",sans-serif;padding:10px 4px;cursor:pointer}
+.tslides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tslides::-webkit-scrollbar{display:none}
+.ts{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:0 28px;box-sizing:border-box;text-align:center;min-height:0}
+.ts h3{font-size:25px;line-height:1.35;margin:26px 0 10px;word-break:keep-all}.ts p{font-size:16px;line-height:1.65;color:var(--mute);margin:0 auto;max-width:340px;word-break:keep-all}
+.tart{height:min(40vh,300px);display:grid;place-items:center}.tart svg.xpic{width:100%;height:100%}
+.tphone{position:relative;width:150px;height:260px;border:6px solid var(--ink);border-radius:30px;background:var(--panel);display:grid;place-items:center;padding:20px 10px;box-sizing:border-box}
+.tphone .xpic,.tvid .xpic{width:120px;height:120px}.tphone .tok{position:absolute;right:-18px;top:30px;width:44px;height:44px;border-radius:50%;background:var(--grn);color:#fff;font:700 24px/44px sans-serif;font-style:normal}
+.tcard{width:250px;padding:16px;border-radius:20px;background:var(--panel);text-align:left;position:relative}.tcard>b{display:block;font-size:18px;margin-bottom:10px}
+.tsr{display:grid;grid-template-columns:20px 1fr 1fr 34px;gap:6px;align-items:center;margin:6px 0;font-size:15px;font-weight:600}.tsr i{height:30px;border-radius:9px;background:var(--bg);color:var(--mute);display:grid;place-items:center;font-style:normal}.tsr.d i{background:var(--grn);color:#fff}
+.tring{position:absolute;right:-22px;bottom:-26px;width:76px;height:76px;border-radius:50%;background:#141414;display:grid;place-items:center;color:#fff;font-weight:700}.tring svg{position:absolute;inset:6px;transform:rotate(-90deg)}.tring circle{fill:none;stroke:#333;stroke-width:4}.tring circle.a{stroke:var(--red);stroke-dasharray:100;stroke-dashoffset:35}
+.tshot{width:100%;max-width:320px}.tshot svg{width:100%;height:auto}
+.tvid{position:relative;width:240px;height:200px;border-radius:18px;background:var(--panel);border:3px solid var(--ink);display:grid;place-items:center;padding-bottom:30px;box-sizing:border-box}.tpills{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.tcue{width:260px}.tcue small{font-size:13px;color:var(--mute);font-weight:700}.tcue div{display:flex;align-items:center;gap:12px;margin-top:8px}.tcue svg.dir{width:52px;height:52px;color:var(--red);background:var(--bg);border-radius:12px;padding:6px;flex:none}.tcue b{font-size:20px}
+.tlock svg{width:130px;height:130px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}.tlock circle{fill:var(--red);stroke:none}
+.tdots{display:flex;justify-content:center;gap:8px;padding:14px 0}.tdots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:var(--line);transition:width .2s;cursor:pointer}.tdots button.on{width:24px;background:var(--ink)}
+.tfoot{padding:0 20px;max-width:520px;margin:0 auto;width:100%;box-sizing:border-box}.tfoot .chk{justify-content:center;color:var(--mute)}.tfoot .btn{width:100%;margin:0}
 .endc small{font-weight:700;color:var(--mute)}.endc h3{font-size:28px;margin:2px 0 12px}.ends{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .ends div{background:var(--panel);border-radius:14px;padding:12px 8px;text-align:center;font-size:13px;color:var(--mute)}.ends b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
 .endc ul{margin:0 0 14px;padding-left:18px;font-size:15px;line-height:1.6}.endc li{margin:4px 0}
@@ -869,18 +887,11 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
 <div class="consent" id="ob" hidden role="dialog" aria-labelledby="obT"><div class="cbox obox">
   <div class="obdots" id="obDots"></div><h3 id="obT"></h3><p class="note" id="obSub"></p><div class="obopts" id="obOpts"></div>
   <div class="btns" style="margin-top:14px"><button class="btn pri" type="button" id="obNext">다음</button><button class="btn" type="button" id="obSkip">건너뛰기</button></div></div></div>
-<div class="consent" id="howto" hidden role="dialog" aria-labelledby="hTitle">
-  <div class="cbox">
-    <h3 id="hTitle">앱 쓰는 법</h3>
-    <ol class="steps small">
-      <li><b>운동</b>: 첫 화면에서 하체, 가슴, 등, 어깨 중 부위를 고르고 운동을 누르면 하는 방법과 폰 세울 위치가 나옵니다.</li>
-      <li><b>방법</b>: 자세를 읽어 보고, 아래 "내 몸 비율"에 키와 뼈 길이, 나이대 등을 넣으면 체형에 맞춰 판정합니다. 몰라도 비워 두면 됩니다.</li>
-      <li><b>분석</b>: 안내된 위치에 폰을 세우고 찍은 영상을 불러오거나 "실시간 분석"을 누릅니다. 분석하는 동안 뼈대가 영상 위에 그려집니다.</li>
-      <li><b>결과</b>: 반복마다 맞음, 틀림을 눌러 주세요. 점이 어긋나면 "점 고치기"로 옮기고, 영상 아래 버튼으로 느리게 보거나 그래프를 끌어 장면을 찾습니다.</li>
-    </ol>
-    <label class="chk"><input type="checkbox" id="hNever"> 다시 보지 않기</label>
-    <div class="btns"><button class="btn pri" id="hClose" type="button">시작하기</button><a class="btn" href="guide.html" style="text-decoration:none">자세한 설명서</a></div>
-  </div>
+<div class="tour" id="howto" hidden role="dialog" aria-label="앱 쓰는 법">
+  <div class="ttop"><span id="tCnt"></span><button type="button" class="tskip" id="tSkip">건너뛰기</button></div>
+  <div class="tslides" id="tSl"></div>
+  <div class="tdots" id="tDots"></div>
+  <div class="tfoot"><label class="chk" id="tNeverL"><input type="checkbox" id="hNever" checked> 다시 보지 않기</label><button class="btn pri big" id="hClose" type="button">다음</button></div>
 </div>
 
 <div class="tprog" id="tprog" hidden role="status" aria-live="polite"><div class="row"><span id="tpMsg"></span><span id="tpStep"></span></div><div class="tb"><i id="tpBar"></i></div></div>
@@ -1945,10 +1956,29 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.32';
+const APP_VER='2.33';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
-function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
-$('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
+// first-open tour: one picture and two short lines per page, swipe or tap 다음, the last page starts the app
+const TOUR=[
+  {t:'카메라로 자세를 봐 주는 운동 기록장',d:'폰으로 찍기만 하면 뼈대를 그려 자세를 확인해 드려요. 운동 기록도 한곳에 남아요.',art:()=>`<div class="tphone">${exPic('squat')}<i class="tok">✓</i></div>`},
+  {t:'루틴을 고르고 바로 시작',d:'홈의 오늘 카드에서 시작을 누르세요. 세트를 마칠 때마다 ✓, 쉬는 시간은 앱이 재 드려요.',art:()=>`<div class="tcard"><b>백스쿼트</b>${[['40','8',1],['40','8',1],['40','8',0]].map(([k,r,d],i)=>`<div class="tsr${d?' d':''}"><span>${i+1}</span><span>${k}kg</span><span>${r}회</span><i>✓</i></div>`).join('')}<div class="tring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle class="a" cx="20" cy="20" r="16"/></svg><span>1:30</span></div></div>`},
+  {t:'폰은 옆에서, 허리 아래 높이로',d:'2~3m 떨어져 머리부터 발끝까지 화면에 들어오게 두세요. 물병이나 가방에 기대 바닥에 두면 돼요.',art:()=>`<div class="tshot">${shotSVG('floor')}</div>`},
+  {t:'찍은 영상을 넣거나 실시간으로',d:'분석 탭에서 운동을 고르고 영상을 불러오세요. 반복마다 좋음과 고칠 점을 알려 드려요.',art:()=>`<div class="tvid">${exPic('deadlift')}<div class="tpills"><span class="pill ok">1회</span><span class="pill ok">2회</span><span class="pill mid">3회</span></div></div>`},
+  {t:'고칠 점은 한 번에 하나만',d:'결과 맨 위의 한 가지만 다음 세트에 챙겨 보세요. 장면을 눌러 다시 볼 수도 있어요.',art:()=>`<div class="tcard tcue"><small>다음 세트엔 이것 하나만</small><div>${dirSVG('depth')}<b>조금 더 앉으세요</b></div></div>`},
+  {t:'영상은 내 폰 밖으로 나가지 않아요',d:'분석은 폰 안에서만 해요. 기록도 폰에 저장되니, 폰을 바꿀 땐 나 탭에서 백업해 두세요.',art:()=>`<div class="tlock"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="28" width="40" height="28" rx="6"/><path d="M20 28v-8a12 12 0 0 1 24 0v8"/><circle cx="32" cy="42" r="4"/></svg></div>`}];
+let tourI=0;
+function tourGo(i,smooth){const sl=$('tSl');tourI=Math.max(0,Math.min(TOUR.length-1,i));sl.scrollTo({left:tourI*sl.clientWidth,behavior:smooth?'smooth':'auto'});tourSync()}
+function tourSync(){const last=tourI===TOUR.length-1;$('tDots').innerHTML=TOUR.map((_,k)=>`<button type="button" data-k="${k}" class="${k===tourI?'on':''}" aria-label="${k+1}쪽"></button>`).join('');
+  $('tDots').querySelectorAll('button').forEach(b=>b.onclick=()=>tourGo(+b.dataset.k,1));
+  $('hClose').textContent=last?'시작하기':'다음';$('tNeverL').style.visibility=last?'visible':'hidden';$('tSkip').style.visibility=last?'hidden':'visible';$('tCnt').textContent=`${tourI+1} / ${TOUR.length}`}
+function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;
+  $('tSl').innerHTML=TOUR.map(x=>`<section class="ts"><div class="tart">${x.art()}</div><h3>${x.t}</h3><p>${x.d}</p></section>`).join('');
+  $('hNever').checked=true;$('howto').hidden=false;document.documentElement.classList.add('touring');requestAnimationFrame(()=>tourGo(0))}
+function tourEnd(seen){if(seen)store.set('seenUse','1');$('howto').hidden=true;document.documentElement.classList.remove('touring')}
+$('tSl').addEventListener('scroll',()=>{const sl=$('tSl'),i=Math.round(sl.scrollLeft/(sl.clientWidth||1));if(i!==tourI){tourI=i;tourSync()}},{passive:true});
+$('hClose').onclick=()=>{if(tourI<TOUR.length-1)tourGo(tourI+1,1);else tourEnd($('hNever').checked)};
+$('tSkip').onclick=()=>tourEnd(true);
+document.addEventListener('keydown',e=>{if($('howto').hidden)return;if(e.key==='ArrowRight')tourGo(tourI+1,1);if(e.key==='ArrowLeft')tourGo(tourI-1,1);if(e.key==='Escape')tourEnd(true)});
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let anonId=store.get('anonId');if(!anonId){anonId='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);store.set('anonId',anonId)}
 let consent=store.get('consent'),bodyOk=store.get('consentBody')==='1',consentV=store.get('consentV'),sid=null,sendTimer=null;
