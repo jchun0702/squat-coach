@@ -391,6 +391,12 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
 .rest.mini{left:auto;right:12px;padding:6px;border-radius:99px;gap:0}
 .rest.mini .rinfo{display:none}.rest.mini .rring{width:58px;height:58px}.rest.mini .rring b{font-size:15px;line-height:58px}
 html.kb .rest,html.kb .tabbar,html.kb .wobar{display:none}
+/* this week's plan sheet */
+.pa{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.pa.col{display:grid;align-items:start}
+.pa small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.pa .fbk{margin:0}
+.stp{display:flex;align-items:center;gap:10px}.stp b{min-width:44px;text-align:center;font-size:20px}
+.stp button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}.stp button:disabled{opacity:.35}
+.wkadj{grid-column:1/-1;justify-self:start;margin-top:6px}
 /* reorder: press the handle and slide */
 .hdl{touch-action:none;cursor:grab;border:0;background:none;color:var(--mute);width:34px;height:40px;font-size:20px;line-height:1;flex:none}
 .dragging{position:relative;z-index:30;box-shadow:0 12px 28px rgba(0,0,0,.28);transform-origin:center;transition:none!important;background:var(--panel);border-radius:14px}
@@ -1885,7 +1891,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.28';
+const APP_VER='2.29';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -2937,15 +2943,34 @@ function renderWoLog(){const A=[...(CU().wlog||[]),...(CU().cardio||[]).map(c=>(
   $('woList').querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{if(!confirm('이 유산소 기록을 지울까요?'))return;const u=CU();u.cardio=(u.cardio||[]).filter(c=>c.id!==b.dataset.cdel);saveUsers();renderLog()})}
 $('woGo').onclick=()=>setTab('rt');
 // next day of the routine used last time, for the home card
-function rtPlan(){const u=CU(),p=u.plan;if(!p||!rtGet(p.rid))return null;const r=rtGet(p.rid),W=(u.wlog||[]).filter(x=>x.rid===p.rid);
-  const since=W.filter(x=>x.at>=p.at).length,wk=W.filter(x=>x.at>=weekStart()).length,f=+((r.freq||'').match(/(\d)/)||[])[1]||r.days.length;return{r,di:since%r.days.length,wk,f}}
+// plan.rep: 'cycle' goes day by day and starts over, 'same' repeats the last day. plan.nx: a day picked by hand for the next workout.
+function rtPlan(){const u=CU(),p=u.plan;if(!p||!rtGet(p.rid))return null;const r=rtGet(p.rid),n=r.days.length,W=(u.wlog||[]).filter(x=>x.rid===p.rid).sort((a,b)=>b.at-a.at);
+  const since=W.filter(x=>x.at>=p.at),wk=W.filter(x=>x.at>=weekStart()).length,f=+((r.freq||'').match(/(\d)/)||[])[1]||n,last=since[0];
+  let di=!last?0:last.day==null?since.length%n:p.rep==='same'?last.day%n:(last.day+1)%n;
+  if(p.nx&&!W.some(x=>(x.end||x.at)>p.nx.at))di=Math.min(p.nx.di,n-1);return{r,di,wk,f}}
+// days a week the person wants to train: set by hand, else the routine's own number, else 3
+function wkGoal(){const u=CU(),pl=rtPlan();return u.wkGoal||(pl&&pl.f)||3}
+function openPlanAdj(){const u=CU();if(!u.plan){const nx=rtNext();if(nx){u.plan={rid:nx.r.id,at:0};saveUsers()}}
+  let m=$('pam');if(!m){m=document.createElement('div');m.id='pam';m.className='ordm';m.innerHTML='<div class="box" role="dialog" aria-label="이번 주 계획"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><b style="font-size:18px">이번 주 계획</b><button type="button" class="btn pri" id="pamOk" style="flex:none;width:auto;padding:8px 18px;margin:0">완료</button></div><div id="pamB"></div></div>';document.body.appendChild(m);
+    m.onclick=e=>{if(e.target===m)closePlanAdj()};$('pamOk').onclick=closePlanAdj}
+  const draw=()=>{const pl=rtPlan(),p=u.plan,g=wkGoal();
+    $('pamB').innerHTML=`<div class="pa"><div><b>일주일에 운동할 날</b><small>${u.wkGoal?'직접 정한 목표':'루틴에 맞춘 기본값'}</small></div><div class="stp"><button type="button" data-g="-1" aria-label="하루 줄이기" ${g<=1?'disabled':''}>−</button><b class="num">${g}일</b><button type="button" data-g="1" aria-label="하루 늘리기" ${g>=7?'disabled':''}>+</button></div></div>`+
+     (pl?`<div class="pa col"><div><b>다음에 할 날</b><small>${escH(pl.r.n)}. 고르면 그 날부터 이어서 돌아가요.</small></div><div class="fbk">${pl.r.days.map((d,i)=>`<button type="button" data-pd="${i}" aria-pressed="${i===pl.di}">${escH(d.n)}</button>`).join('')}</div></div>
+     <div class="pa col"><div><b>루틴 돌리는 방법</b></div><div class="fbk"><button type="button" data-rep="cycle" aria-pressed="${p.rep!=='same'}">순서대로 계속 돌기</button><button type="button" data-rep="same" aria-pressed="${p.rep==='same'}">같은 날 반복</button></div><small>${p.rep==='same'?'마지막에 한 날을 다음에도 다시 해요.':pl.r.days.map(d=>escH(d.n)).join(' → ')+' → 처음부터 다시'}</small></div>`:'<p class="note">루틴을 하나 시작하면 다음에 할 날과 돌리는 방법도 여기서 바꿀 수 있어요.</p>')+
+     `<button type="button" class="btn" id="pamRt" style="width:100%;margin-top:6px">다른 루틴 고르기</button>`;
+    $('pamB').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{u.wkGoal=Math.max(1,Math.min(7,g+ +b.dataset.g));saveUsers();draw()});
+    $('pamB').querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{p.nx={di:+b.dataset.pd,at:Date.now()};saveUsers();draw()});
+    $('pamB').querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{p.rep=b.dataset.rep;delete p.nx;saveUsers();draw()});
+    $('pamRt').onclick=()=>{m.hidden=true;setTab('rt')}};
+  draw();m.hidden=false}
+function closePlanAdj(){$('pam').hidden=true;if(curTab==='home')renderHome()}
 function rtNext(){const pl=rtPlan();if(pl)return pl;const W=CU().wlog||[],l=W.find(x=>rtGet(x.rid));if(!l)return null;const r=rtGet(l.rid);return{r,di:(l.day+1)%r.days.length}}
 function planSet(id){const u=CU();if(backDay!=null){woStart(id,0);return}if(woStart(id,0)){u.plan={rid:id,at:Date.now()-1000};saveUsers()}}
 function rtHomeBase(){const u=CU(),nx=rtNext();
   if(u.wo){const w=u.wo,dn=w.items.reduce((a,i)=>a+i.sets.filter(x=>x.done).length,0),al=w.items.reduce((a,i)=>a+i.sets.length,0),nx=w.items.find(i=>i.sets.some(x=>!x.done)),mn=Math.max(1,Math.round((Date.now()-w.at)/60000)),el=Math.round(woEl(w)/60000);
     $('hRtBody').innerHTML=`<p class="note" style="margin:0 0 6px">${w.pz?'잠시 멈춘 운동이 있어요':'운동 중이에요'}</p><p style="margin:0 0 4px"><b>${escH(w.name)}</b></p><p class="note" style="margin:0 0 8px">${mn<120?mn+'분 전에 시작':'어제 이전에 시작'}, ${el}분 운동, 세트 ${dn}/${al} 끝${nx?`, 다음은 ${escH(LIBN(nx.ex))}`:''}</p><div class="wkbar">${w.items.map(i=>`<i class="${i.sets.every(x=>x.done)?'on':''}"></i>`).join('')}</div><div class="rbtns"><button type="button" class="go" id="hRtGo">${dn?'이어서 운동하기':'운동 시작하기'}</button><button type="button" id="hRtEnd">${dn?'여기까지 저장':'취소'}</button></div>`;
     $('hRtGo').onclick=()=>{setTab('rw');woResume()};$('hRtEnd').onclick=()=>{if(dn){setTab('rw');$('rwDone').click()}else if(confirm('이 운동을 취소할까요?')){delete u.wo;saveUsers();renderRtHome();if(typeof woBar==='function')woBar()}};return}
-  if(nx){const d=nx.r.days[nx.di];$('hRtBody').innerHTML=`${nx.f?`<p class="note" style="margin:0 0 6px">이번 주 루틴, ${nx.wk}/${nx.f}번 했어요</p><div class="wkbar">${Array.from({length:nx.f},(_,i)=>`<i class="${i<nx.wk?'on':''}"></i>`).join('')}</div>`:''}<p style="margin:0 0 4px"><b>${escH(nx.r.n)}${nx.r.days.length>1?' '+escH(d.n):''}</b></p><p class="note" style="margin:0 0 10px">${d.it.map(i=>escH(LIBN(i[0]))).join(', ')}</p><div class="rbtns"><button type="button" class="go" id="hRtGo">시작</button></div>`;$('hRtGo').onclick=()=>woStart(nx.r.id,nx.di);return}
+  if(nx){const d=nx.r.days[nx.di];$('hRtBody').innerHTML=`${nx.f?`<p class="note" style="margin:0 0 6px">이번 주 루틴, ${nx.wk}/${wkGoal()}번 했어요</p><div class="wkbar">${Array.from({length:Math.max(wkGoal(),nx.wk)},(_,i)=>`<i class="${i<nx.wk?'on':''}"></i>`).join('')}</div>`:''}<p style="margin:0 0 4px"><b>${escH(nx.r.n)}${nx.r.days.length>1?' '+escH(d.n):''}</b></p><p class="note" style="margin:0 0 10px">${d.it.map(i=>escH(LIBN(i[0]))).join(', ')}</p><div class="rbtns"><button type="button" class="go" id="hRtGo">시작</button><button type="button" id="hRtAdj">계획 바꾸기</button></div>`;$('hRtGo').onclick=()=>woStart(nx.r.id,nx.di);$('hRtAdj').onclick=openPlanAdj;return}
   const b=[...RTB].sort((a,c)=>rtFit(c)-rtFit(a))[0];
   $('hRtBody').innerHTML=`<p class="note" style="margin:0 0 6px">내 목표에 맞는 추천</p><p style="margin:0 0 10px"><b>${escH(b.n)}</b>, ${escH(b.freq)}</p><div class="rbtns"><button type="button" class="go" id="hRtGo">${b.days.length>1?escH(b.days[0].n)+' ':''}시작</button><button type="button" id="hRtSee">다른 루틴 보기</button></div>`;
   $('hRtGo').onclick=()=>woStart(b.id,0);$('hRtSee').onclick=()=>setTab('rt')}
@@ -2968,7 +2993,7 @@ function renderRtHome(){const u=CU(),t=d0(Date.now()),rest=isRest(t),R=dayRows(t
   if(rest&&!done){$('hRtBody').innerHTML=`<p class="restmsg"><b>오늘은 쉬는 날이에요</b></p><p class="note" style="margin:0">푹 쉬고 회복하세요.${nx?` 다음 운동은 ${escH(nx.r.n)}${nx.r.days.length>1?' '+escH(nx.r.days[nx.di].n):''}이에요.`:''}</p>`;return}
   rtHomeBase();
   if(done){const nxt=nx?`<p class="note" style="margin:10px 0 0">다음 운동: <b>${escH(nx.r.n)}${nx.r.days.length>1?' '+escH(nx.r.days[nx.di].n):''}</b></p>`:'';
-    $('hRtBody').innerHTML=`<p class="restmsg"><b>오늘 운동 끝! 잘했어요</b></p>${R.html}${nxt}<div class="rbtns" style="margin-top:8px"><button type="button" id="hRtMore">하나 더 하기</button></div>`;
+    $('hRtBody').innerHTML=`<p class="restmsg"><b>오늘 운동 끝! 잘했어요</b></p>${R.html}${nxt}<div class="rbtns" style="margin-top:8px"><button type="button" id="hRtMore">하나 더 하기</button>${nx?'<button type="button" id="hRtAdj">계획 바꾸기</button>':''}</div>`;if($('hRtAdj'))$('hRtAdj').onclick=openPlanAdj;
     bindCdel($('hRtBody'),renderHome);$('hRtMore').onclick=()=>nx?woStart(nx.r.id,nx.di):setTab('rt')}}
 $('hRt').onclick=()=>setTab(CU().wo?'rw':'rt');
 $('hFree').onclick=()=>{backDay=null;woStart(null)};
@@ -3139,8 +3164,8 @@ function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate(
 function renderHome(){const h=CU().hist||[],ws=weekStart(),wk=h.filter(x=>x.at>=ws),now=new Date();
   $('hDate').textContent=`${now.getMonth()+1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일`;
   {const u=CU(),W=(u.wlog||[]).filter(x=>x.at>=ws),C=(u.cardio||[]).filter(x=>x.at>=ws),days=new Set([...W,...C,...wk].map(x=>d0(x.at))).size;
-   {const pl=rtPlan&&rtPlan(),goal=pl&&pl.f?pl.f:3,n=new Set([...W,...C].map(x=>d0(x.at))).size;
-    $('hWk').innerHTML=`<small>이번 주 목표</small><div><div class="big">${n}<span> / ${goal}</span></div><div class="lbl">운동한 날</div></div><div class="streak"><b>${streakW()}주</b>연속 운동</div><div class="seg">${Array.from({length:Math.max(goal,n)},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`}
+   {const goal=wkGoal(),n=new Set([...W,...C].map(x=>d0(x.at))).size;
+    $('hWk').innerHTML=`<small>이번 주 목표</small><div><div class="big">${n}<span> / ${goal}</span></div><div class="lbl">운동한 날</div></div><div class="streak"><b>${streakW()}주</b>연속 운동</div><div class="seg">${Array.from({length:Math.max(goal,n)},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><button type="button" class="lnk wkadj" id="hWkAdj">목표 바꾸기</button>`;$('hWkAdj').onclick=openPlanAdj}
    $('hHello').textContent=days?`이번 주 ${days}일 운동했어요`:'이번 주 첫 운동을 시작해 볼까요?';
    $('hWeekN').textContent=[W.length?`루틴 ${W.length}번`:'',C.length?`유산소 ${C.length}번`:'',wk.length?`분석 ${wk.length}번`:''].filter(Boolean).join(', ')||'아직 기록이 없어요';}
   {const td=d0(Date.now());if(hSel==null)hSel=td-DAY;
