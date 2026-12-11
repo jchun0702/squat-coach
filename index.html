@@ -372,9 +372,34 @@ body[data-view=me] [data-tab~=me].band:first-of-type{padding-bottom:0}
 .srow button{height:40px;border:0;border-radius:10px;background:var(--bg);color:var(--mute);font-size:18px;cursor:pointer}
 @keyframes spop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}.srow.pop button{animation:spop .35s ease-out}@media (prefers-reduced-motion:reduce){.srow.pop button{animation:none}}.pk{position:relative;align-content:start}.pkrec{position:absolute;z-index:2;top:4px;left:4px;box-shadow:0 1px 3px rgba(0,0,0,.3);font-style:normal;font-size:10px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:1px 5px}.srow.wu{opacity:.75}.srow.wu .num{color:var(--mute);font-weight:700}.srow.done button{background:var(--grn);color:#fff}.srow.done input{border-color:transparent;background:color-mix(in srgb,var(--grn) 14%,var(--bg))}
 .wadd{border:0;background:none;color:var(--red);font:600 14px "IBM Plex Sans KR",sans-serif;padding:6px 0;cursor:pointer}
-.rest{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.rest[hidden]{display:none}.rest b{font-size:24px;flex:1}.rest span{font-size:13px}
-.rest button{border:0;border-radius:99px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg);font:600 14px "IBM Plex Sans KR",sans-serif}
+/* rest timer as a floating widget: ring + seconds, next set, small buttons; tap the ring to shrink it to a bubble */
+.rest{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;align-items:center;gap:14px;background:#15181b;color:#f3f4f2;border-radius:26px;padding:12px 14px 12px 12px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.06) inset;animation:rin .28s cubic-bezier(.2,.9,.3,1.2);transition:left .25s,right .25s,bottom .25s,padding .25s,border-radius .25s}
+@keyframes rin{from{transform:translateY(24px) scale(.96);opacity:0}}
+.rest[hidden]{display:none}
+.rring{position:relative;flex:none;width:72px;height:72px;border:0;padding:0;background:none;color:inherit;cursor:pointer}
+.rring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.rring circle{fill:none;stroke-width:6}.rring .rbg{stroke:rgba(255,255,255,.12)}
+.rring .rfg{stroke:var(--red);stroke-linecap:round;stroke-dasharray:100 100;transition:stroke-dashoffset .9s linear}
+.rring b{position:relative;font:800 20px/72px "IBM Plex Sans KR",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rinfo{flex:1;min-width:0;display:grid;gap:2px}
+.rinfo span{font-size:12px;opacity:.65}.rinfo small{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbt{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rbt button{border:0;border-radius:99px;padding:7px 10px;background:rgba(255,255,255,.1);color:#f3f4f2;font:600 13px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.rbt #restSkip{background:var(--red);color:#fff}
+.rest.end .rfg{stroke:#ffd166}.rest.end{animation:rend .6s ease 2}
+@keyframes rend{50%{transform:scale(1.03)}}
+.rest.mini{left:auto;right:12px;padding:6px;border-radius:99px;gap:0}
+.rest.mini .rinfo{display:none}.rest.mini .rring{width:58px;height:58px}.rest.mini .rring b{font-size:15px;line-height:58px}
+html.kb .rest,html.kb .tabbar,html.kb .wobar{display:none}
+/* reorder: press the handle and slide */
+.hdl{touch-action:none;cursor:grab;border:0;background:none;color:var(--mute);width:34px;height:40px;font-size:20px;line-height:1;flex:none}
+.dragging{position:relative;z-index:30;box-shadow:0 12px 28px rgba(0,0,0,.28);transform-origin:center;transition:none!important;background:var(--panel);border-radius:14px}
+.shift{transition:transform .18s ease}
+.ordm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
+.ordm[hidden]{display:none}
+.ordm .box{width:100%;max-height:80dvh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:rin .25s ease}
+.ordm .orow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:14px;background:var(--panel);margin-bottom:8px;touch-action:pan-y}
+.ordm .orow .xpic{width:40px;height:40px;flex:none}.ordm .orow b{flex:1;min-width:0;font-size:15px}.ordm .orow small{color:var(--mute);font-size:12px}
 .wobar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:24;border:0;border-radius:16px;padding:12px 14px;background:var(--red);color:#fff;font:600 14px "IBM Plex Sans KR",sans-serif;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .wobar[hidden]{display:none}
 .reday{background:var(--panel);border-radius:18px;padding:14px;margin:12px 0}
@@ -475,7 +500,7 @@ body[data-view=me] [data-tab~=me] .gq:first-of-type{margin-top:0}
   <div class="card restset"><div class="chd"><b>쉬는 시간</b><button type="button" class="lnk" id="rwSw">스톱워치</button></div><div class="fbk" id="rwRest" role="group" aria-label="쉬는 시간"></div><p class="note" style="margin:0">세트를 완료(✓)하면 저절로 시작합니다. 누르면 지금 바로 시작합니다.</p></div>
   <div class="btns" style="margin-top:0"><button class="btn pri" type="button" id="rwDone">운동 끝내기</button><button class="btn" type="button" id="rwQuit">기록하지 않고 그만두기</button></div>
 </section>
-<div class="rest" id="rest" hidden><span id="restL">쉬는 시간</span><b class="num" id="restT">1:30</b><button type="button" id="restPause">멈춤</button><button type="button" id="restPlus">+30초</button><button type="button" id="restSkip">끝</button></div>
+<div class="rest" id="rest" hidden role="timer" aria-live="off"><button type="button" class="rring" id="restMin" aria-label="작게 보기, 크게 보기"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" class="rbg"/><circle cx="32" cy="32" r="28" class="rfg" id="restArc" pathLength="100"/></svg><b class="num" id="restT">1:30</b></button><div class="rinfo"><span id="restL">쉬는 시간</span><small id="restNx"></small><div class="rbt"><button type="button" id="restMinus">−15초</button><button type="button" id="restPlus">+30초</button><button type="button" id="restPause">멈춤</button><button type="button" id="restSkip">건너뛰기</button></div></div></div>
 <button class="wobar" id="wobar" type="button" hidden></button>
 <nav class="tabbar" id="tabbar" aria-label="화면"><button type="button" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></button><button type="button" data-t="flow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm8 3.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><span>분석</span></button><button type="button" data-t="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"/></svg><span>기록</span></button><button type="button" data-t="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0"/></svg><span>나</span></button></nav>
 
@@ -1860,7 +1885,7 @@ async function loadVideo(file){
 // ---------- anonymous summaries (opt-in) ----------
 // Set DATA_URL to the deployed Google Apps Script web app URL to turn collection on. Empty means off.
 const DATA_URL='https://script.google.com/macros/s/AKfycbx0kBTcMs8y1p4W2k_yP0rnUrrBV2YkVTr0FFK0xe4G4omu6B3YbxkRyjq1YyYQfhl4/exec';
-const APP_VER='2.27';
+const APP_VER='2.28';
 // how-to popup: shows on each visit until "다시 보지 않기" is ticked, and never on top of the consent sheet
 function showHowto(force){if(!force&&(store.get('seenUse')==='1'||!$('consent').hidden))return;$('hNever').checked=!!force&&store.get('seenUse')==='1';$('howto').hidden=false}
 $('hClose').onclick=()=>{if($('hNever').checked)store.set('seenUse','1');$('howto').hidden=true};
@@ -2404,7 +2429,61 @@ const MX={latpull:['랫풀다운','back'],pullup:['풀업','back'],seatedrow:['�
  ohtri:['오버헤드 트라이셉스 익스텐션','arm'],
  machtri:['머신 트라이셉스 익스텐션','arm'],
  ropepush:['로프 푸시다운','arm'],
- dbkick:['덤벨 킥백 (팔)','arm']};
+ dbkick:['덤벨 킥백 (팔)','arm'],
+ highrow:['하이 로우 머신','back'],
+ lowrow:['로우 로우 머신','back'],
+ cablerow1:['원암 케이블 로우','back'],
+ latmach:['랫풀다운 머신 (플레이트)','back'],
+ cgpull:['클로즈 그립 랫풀다운','back'],
+ onearmlat:['원암 케이블 랫풀다운','back'],
+ chinup:['친업','back'],
+ pendlay:['펜들레이 로우','back'],
+ dbpullover:['덤벨 풀오버','back'],
+ declinemach:['디클라인 체스트 프레스 머신','chest'],
+ widechest:['와이드 체스트 프레스 머신','chest'],
+ inclinebb:['인클라인 바벨 벤치프레스','chest'],
+ declinebench:['디클라인 벤치프레스','chest'],
+ smithincline:['스미스 머신 인클라인 프레스','chest'],
+ lowfly:['로우 케이블 플라이','chest'],
+ inclinefly:['인클라인 덤벨 플라이','chest'],
+ arnold:['아놀드 프레스','shoulder'],
+ uprow:['업라이트 로우','shoulder'],
+ cablerear:['케이블 리어 델트 플라이','shoulder'],
+ landmine:['랜드마인 프레스','shoulder'],
+ beltsq:['벨트 스쿼트 머신','quad'],
+ seatlegpress:['시티드 레그 프레스','quad'],
+ smithlunge:['스미스 머신 런지','quad'],
+ walklunge:['워킹 런지','quad'],
+ revlunge:['리버스 런지','glute'],
+ sissy:['시시 스쿼트','quad'],
+ standlegcurl:['스탠딩 레그 컬','ham'],
+ dbrdl:['덤벨 루마니안 데드리프트','ham'],
+ goodmorning:['굿모닝','ham'],
+ pullthru:['케이블 풀스루','glute'],
+ smithht:['스미스 머신 힙 쓰러스트','glute'],
+ cableabd:['케이블 힙 어브덕션','glute'],
+ sumo:['스모 데드리프트','glute'],
+ trapbar:['트랩바 데드리프트','glute'],
+ standcalf:['스탠딩 카프 레이즈 머신',null],
+ lpcalf:['레그 프레스 카프 레이즈',null],
+ cableoh:['케이블 오버헤드 트라이셉스 익스텐션','arm'],
+ closebench:['클로즈 그립 벤치프레스','arm'],
+ seatdip:['시티드 딥스 머신','arm'],
+ onearmpush:['원암 케이블 푸시다운','arm'],
+ spider:['스파이더 컬','arm'],
+ revcurl:['리버스 컬','arm'],
+ cablehammer:['케이블 해머 컬 (로프)','arm'],
+ wristcurl:['리스트 컬 (손목)','arm'],
+ abmach:['앱도미널 크런치 머신','core'],
+ rotary:['로터리 토르소 머신 (옆구리)','core'],
+ cablecrunch:['케이블 크런치','core'],
+ hangleg:['행잉 레그 레이즈','core'],
+ captain:['캡틴스 체어 레그 레이즈','core'],
+ crunch:['크런치','core'],
+ decsitup:['디클라인 싯업','core'],
+ plank:['플랭크 (횟수 칸에 초)','core'],
+ rollout:['복근 롤아웃 (AB 슬라이드)','core']};
+const partN=k=>{const p=LIBP(k);return REG[p]?REG[p].n:p==='core'?'복근':XMUS[k]==='calf'?'종아리':k==='hipadd'?'허벅지 안쪽':''};
 const LIBN=k=>EX[k]?EX[k].name:MX[k]?MX[k][0]:k,LIBP=k=>EX[k]?EX[k].prime:MX[k]?MX[k][1]:null,canAna=k=>!!EX[k];
 const MODEN={novice:'운동 입문',hyp:'근육 크게',str:'무게 늘리기',joint:'관절 편하게'};
 // built-in routines: structure inspired by common programs (full body for beginners, 5x5 strength, push/pull/legs, upper/lower), written in our own words
@@ -2486,13 +2565,19 @@ const XPOSE={
  calf:{h:[31,6],sh:[30,12],el:[30,22],wr:[31,31],hip:[30,30],kn:[30,41],an:[30,50],toe:[37,53],p:PAD(27,53,14,3)+DB(31,32)},
  bwsq:{h:[35,17],sh:[31,23],el:[38,24],wr:[45,24],hip:[22,39],kn:[37,43],an:[30,54],toe:[37,55],p:BEN(6,41,13)+PAD(6,27,2.5,14)},
  sts:{h:[28,16],sh:[27,22],el:[31,28],wr:[34,25],hip:[22,38],kn:[36,39],an:[36,54],toe:[42,55],p:BEN(11,40,15)+PAD(11,26,2.5,14)},
- wallpush:{h:[42,12],sh:[38,17],el:[44,18],wr:[50,17],hip:[28,33],kn:[23,43],an:[18,54],toe:[24,55],p:PAD(51,2,3,54)}};
+ wallpush:{h:[42,12],sh:[38,17],el:[44,18],wr:[50,17],hip:[28,33],kn:[23,43],an:[18,54],toe:[24,55],p:PAD(51,2,3,54)},
+ crunch:{h:[6,50],sh:[12,51],el:[9,45],wr:[6,47],hip:[29,52],kn:[38,42],an:[45,54],toe:[50,55],p:''},
+ hangleg:{h:[30,13],sh:[30,19],el:[30,12],wr:[30,5],hip:[30,36],kn:[30,45],an:[30,53],toe:[33,54],p:`<line class="xp-eqs" x1="12" y1="4" x2="48" y2="4"/>`},
+ plank:{h:[48,40],sh:[43,44],el:[43,53],wr:[50,53],hip:[28,47],kn:[18,50],an:[8,53],toe:[9,55],p:''},
+ abmach:{h:[24,12],sh:[24,18],el:[30,22],wr:[27,17],hip:[24,36],kn:[38,36],an:[38,50],toe:[42,51],p:PAD(18,37,20,3)+PAD(18,10,4,26)},
+ kneel:{h:[30,16],sh:[30,22],el:[34,18],wr:[31,13],hip:[30,38],kn:[30,53],an:[18,54],toe:[16,55],p:`<line class="xp-eqs" x1="31" y1="13" x2="36" y2="2"/>`}};
 // which picture each exercise uses
 const XMAP={squat:'squat',frontsquat:'frontsquat',bss:'bss',deadlift:'deadlift',rdl:'rdl',hipthrust:'hipthrust',bench:'bench',ohp:'ohp',row:'row',curl:'curl',skull:'skull',lateral:'lateral',
  latpull:'latpull',pullup:'pullup',seatedrow:'seatedrow',dbrow:'dbrow',chestpress:'chestpress',dbbench:'dbbench',inclinedb:'incline',pecdeck:'pecdeck',dip:'dip',shpress:'dbsh',dbshpress:'dbsh',
  facepull:'facepull',reardelt:'reardelt',legpress:'legpress',hack:'squat',legext:'legext',gobletsq:'goblet',lunge:'lunge',legcurl:'legcurl',hipabd:'hipabd',kickback:'kickback',glutebr:'glutebr',
  pushdown:'pushdown',hammer:'hammer',cablecurl:'cablecurl',calf:'calf',bwsquat:'bwsq',sts:'sts',wallpush:'wallpush',
- tbarrow:'row',machrow:'seatedrow',assistpull:'pullup',straightarm:'latpull',pullover:'latpull',shrug:'deadlift',backext:'rdl',smithbench:'bench',inclinemach:'incline',cablefly:'pecdeck',dbfly:'dbbench',pushup:'wallpush',assistdip:'dip',smithohp:'ohp',machlat:'lateral',cablelat:'lateral',frontraise:'lateral',revpec:'reardelt',smithsq:'squat',pendulum:'squat',vsquat:'squat',stepup:'lunge',smithbss:'bss',seatlegcurl:'legcurl',lylegcurl:'legcurl',hipthrustm:'hipthrust',glutemach:'kickback',hipadd:'hipabd',seatcalf:'calf',dbcurl:'curl',ezcurl:'curl',preacher:'curl',machcurl:'cablecurl',inclinecurl:'curl',concurl:'hammer',ohtri:'pushdown',machtri:'pushdown',ropepush:'pushdown',dbkick:'pushdown'};
+ tbarrow:'row',machrow:'seatedrow',assistpull:'pullup',straightarm:'latpull',pullover:'latpull',shrug:'deadlift',backext:'rdl',smithbench:'bench',inclinemach:'incline',cablefly:'pecdeck',dbfly:'dbbench',pushup:'wallpush',assistdip:'dip',smithohp:'ohp',machlat:'lateral',cablelat:'lateral',frontraise:'lateral',revpec:'reardelt',smithsq:'squat',pendulum:'squat',vsquat:'squat',stepup:'lunge',smithbss:'bss',seatlegcurl:'legcurl',lylegcurl:'legcurl',hipthrustm:'hipthrust',glutemach:'kickback',hipadd:'hipabd',seatcalf:'calf',dbcurl:'curl',ezcurl:'curl',preacher:'curl',machcurl:'cablecurl',inclinecurl:'curl',concurl:'hammer',ohtri:'pushdown',machtri:'pushdown',ropepush:'pushdown',dbkick:'pushdown',
+ highrow:'seatedrow',lowrow:'seatedrow',cablerow1:'seatedrow',latmach:'latpull',cgpull:'latpull',onearmlat:'latpull',chinup:'pullup',pendlay:'row',dbpullover:'dbbench',declinemach:'chestpress',widechest:'chestpress',inclinebb:'incline',declinebench:'bench',smithincline:'incline',lowfly:'pecdeck',inclinefly:'incline',arnold:'dbsh',uprow:'lateral',cablerear:'reardelt',landmine:'ohp',beltsq:'squat',seatlegpress:'legpress',smithlunge:'lunge',walklunge:'lunge',revlunge:'lunge',sissy:'squat',standlegcurl:'legcurl',dbrdl:'rdl',goodmorning:'rdl',pullthru:'rdl',smithht:'hipthrust',cableabd:'hipabd',sumo:'deadlift',trapbar:'deadlift',standcalf:'calf',lpcalf:'legpress',cableoh:'pushdown',closebench:'bench',seatdip:'dip',onearmpush:'pushdown',spider:'curl',revcurl:'curl',cablehammer:'hammer',wristcurl:'curl',abmach:'abmach',rotary:'abmach',cablecrunch:'kneel',hangleg:'hangleg',captain:'hangleg',crunch:'crunch',decsitup:'crunch',plank:'plank',rollout:'plank'};
 // second position of each move; the animation goes back and forth between XPOSE and this
 const XB={
  squat:{h:[31,8],sh:[30,14],el:[25,17],wr:[29,12],hip:[29,32],kn:[31,43]},
@@ -2530,7 +2615,12 @@ const XB={
  calf:{h:[31,3],sh:[30,9],el:[30,19],wr:[31,28],hip:[30,27],kn:[30,38],an:[30,47]},
  bwsq:{h:[31,8],sh:[30,14],el:[37,15],wr:[44,15],hip:[29,32],kn:[31,43]},
  sts:{h:[37,6],sh:[36,12],el:[40,18],wr:[43,15],hip:[35,30],kn:[37,42]},
- wallpush:{h:[46,11],sh:[42,16],el:[44,24],hip:[30,32],kn:[24,43]}};
+ wallpush:{h:[46,11],sh:[42,16],el:[44,24],hip:[30,32],kn:[24,43]},
+ crunch:{h:[13,42],sh:[17,46],el:[15,39],wr:[12,41]},
+ hangleg:{kn:[40,34],an:[40,43],toe:[44,43]},
+ plank:{hip:[28,46]},
+ abmach:{h:[33,21],sh:[30,25],el:[36,28],wr:[33,23]},
+ kneel:{h:[45,31],sh:[40,33],el:[45,27],wr:[42,22],hip:[29,39]}};
 // joints at time t (0 = XPOSE, 1 = XB); equipment held by a hand or foot moves with it
 function xJ(k,t){const P=XPOSE[XMAP[k]]||XPOSE.squat,B=XB[XMAP[k]]||{},J={...P};if(!t)return J;
   for(const j in B)if(j!=='m'&&P[j])J[j]=[P[j][0]+(B[j][0]-P[j][0])*t,P[j][1]+(B[j][1]-P[j][1])*t];
@@ -2541,7 +2631,7 @@ function xJ(k,t){const P=XPOSE[XMAP[k]]||XPOSE.squat,B=XB[XMAP[k]]||{},J={...P};
     return cab?el.replace(/x1="[^"]+" y1="[^"]+"/,`x1="${a('x1')+dx}" y1="${a('y1')+dy}"`):`<g transform="translate(${dx} ${dy})">${el}</g>`});
   return J}
 // the working muscle of each exercise, drawn as a red muscle shape on the right side of the right body part
-const XMUS={machlat:'sdelt',cablelat:'sdelt',frontraise:'fdelt',revpec:'rdelt',seatcalf:'calf',dbcurl:'bi',ezcurl:'bi',preacher:'bi',machcurl:'bi',inclinecurl:'bi',concurl:'bi',ohtri:'tri',machtri:'tri',ropepush:'tri',dbkick:'tri',skull:'tri',pushdown:'tri',dip:'chest',curl:'bi',hammer:'bi',cablecurl:'bi',hipabd:'gmed',facepull:'rdelt',reardelt:'rdelt',lateral:'sdelt',calf:'calf'};
+const XMUS={uprow:'sdelt',cablerear:'rdelt',cableabd:'gmed',standcalf:'calf',lpcalf:'calf',cableoh:'tri',closebench:'tri',seatdip:'tri',onearmpush:'tri',spider:'bi',revcurl:'bi',cablehammer:'bi',machlat:'sdelt',cablelat:'sdelt',frontraise:'fdelt',revpec:'rdelt',seatcalf:'calf',dbcurl:'bi',ezcurl:'bi',preacher:'bi',machcurl:'bi',inclinecurl:'bi',concurl:'bi',ohtri:'tri',machtri:'tri',ropepush:'tri',dbkick:'tri',skull:'tri',pushdown:'tri',dip:'chest',curl:'bi',hammer:'bi',cablecurl:'bi',hipabd:'gmed',facepull:'rdelt',reardelt:'rdelt',lateral:'sdelt',calf:'calf'};
 const MUSN={bi:'팔 앞쪽 (이두)',tri:'팔 뒤쪽 (삼두)',fdelt:'어깨 앞쪽',sdelt:'어깨 옆쪽',rdelt:'어깨 뒤쪽',gmed:'엉덩이 옆쪽',calf:'종아리'};
 const xMus=k=>XMUS[k]||({quad:'quad',ham:'ham',glute:'glute',chest:'chest',back:'back',shoulder:'fdelt',arm:'bi'})[LIBP(k)]||null;
 function exPic(k,J){const P=J||XPOSE[XMAP[k]]||XPOSE.squat,m=xMus(k),r1=v=>Math.round(v*10)/10;
@@ -2576,7 +2666,7 @@ function exPic(k,J){const P=J||XPOSE[XMAP[k]]||XPOSE.squat,m=xMus(k),r1=v=>Math.
   return `<svg class="xpic" data-k="${k}" viewBox="0 0 60 60" aria-hidden="true"><line class="xp-fl" x1="0" y1="56" x2="60" y2="56"/>${P.p||''}<g class="xp-b">${far}${torso}${near}</g>${hl}<circle class="xp-h" cx="${r1(P.h[0])}" cy="${r1(P.h[1])}" r="4.3"/></svg>`}
 // ---------- exercise picker: pictures, body part filter, search ----------
 let pickCb=null,pickPart='all';
-const PICKP=[['all','전체'],['chest','가슴'],['back','등'],['shoulder','어깨'],['arm','팔'],['glute','엉덩이'],['quad','허벅지 앞'],['ham','허벅지 뒤'],['etc','기타']];
+const PICKP=[['all','전체'],['chest','가슴'],['back','등'],['shoulder','어깨'],['arm','팔'],['glute','엉덩이'],['quad','허벅지 앞'],['ham','허벅지 뒤'],['core','복근'],['etc','기타']];
 // exercises done lately, newest first (from the workout log and pose analyses)
 function recentEx(){const L=[...(CU().wlog||[]).map(w=>[w.at,w.items.map(i=>i.ex)]),...(CU().hist||[]).map(h=>[h.at,[h.ex]])].sort((a,b)=>b[0]-a[0]),o=[];
   L.forEach(([,ks])=>ks.forEach(k=>{if(!o.includes(k))o.push(k)}));return o.slice(0,6)}
@@ -2584,14 +2674,14 @@ function openPicker(cb,part){pickCb=cb;pickPart=part||'all';$('pkQ').value='';re
 function renderPicker(){const q=$('pkQ').value.trim();
   $('pkParts').innerHTML=PICKP.map(([k,n])=>`<button type="button" data-p="${k}" aria-pressed="${k===pickPart}">${n}</button>`).join('');
   $('pkParts').querySelectorAll('button').forEach(b=>b.onclick=()=>{pickPart=b.dataset.p;renderPicker()});
-  const all=[...Object.keys(EX),...Object.keys(MX)].filter(k=>{const p=LIBP(k)||'etc';return(pickPart==='all'||p===pickPart)&&(!q||LIBN(k).includes(q))});
+  const all=[...Object.keys(EX),...Object.keys(MX)].filter(k=>{const p=LIBP(k)||'etc';return(pickPart==='all'||q||p===pickPart)&&(!q||LIBN(k).replace(/\s/g,'').includes(q.replace(/\s/g,'')))});
   const sel=goalNow().sel||[],rec=recentEx();all.sort((a,b)=>{const ra=rec.indexOf(a),rb=rec.indexOf(b);if(!q&&(ra>=0||rb>=0))return(ra<0?99:ra)-(rb<0?99:rb);return(sel.includes(LIBP(b))-sel.includes(LIBP(a)))||(canAna(b)-canAna(a))});
-  $('pkGrid').innerHTML=all.length?all.map(k=>`<button type="button" class="pk" data-k="${k}">${!q&&recentEx().indexOf(k)>=0?'<i class="pkrec">최근</i>':''}<span class="pkpic">${exPic(k)}<span class="pkplay" data-ani="${k}" role="button" aria-label="${escH(LIBN(k))} 동작 보기">▶</span></span><b>${escH(LIBN(k))}</b><span>${MUSN[xMus(k)]||(LIBP(k)?REG[LIBP(k)].n:'종아리')}${canAna(k)?'<em>자세 분석</em>':''}</span></button>`).join(''):'<p class="note">찾는 운동이 없어요.</p>';
+  $('pkGrid').innerHTML=all.length?all.map(k=>`<button type="button" class="pk" data-k="${k}">${!q&&recentEx().indexOf(k)>=0?'<i class="pkrec">최근</i>':''}<span class="pkpic">${exPic(k)}<span class="pkplay" data-ani="${k}" role="button" aria-label="${escH(LIBN(k))} 동작 보기">▶</span></span><b>${escH(LIBN(k))}</b><span>${MUSN[xMus(k)]||partN(k)}${canAna(k)?'<em>자세 분석</em>':''}</span></button>`).join(''):'<p class="note">찾는 운동이 없어요.</p>';
   $('pkGrid').querySelectorAll('.pk').forEach(b=>b.onclick=()=>{$('picker').hidden=true;const f=pickCb;pickCb=null;if(f)f(b.dataset.k)})}
 // ---------- tap a picture: the move plays back and forth ----------
 let aniK=null,aniRaf=0,aniT0=0;
 function aniOpen(k){aniK=k;const e=EX[k];$('aniT').textContent=LIBN(k);
-  $('aniSub').textContent=(LIBP(k)?REG[LIBP(k)].n:'종아리')+(canAna(k)?', 카메라 자세 분석 가능':'');
+  $('aniSub').textContent=partN(k)+(canAna(k)?', 카메라 자세 분석 가능':'');
   $('aniHow').innerHTML=e&&e.how?e.how.map(x=>`<li>${escH(x)}</li>`).join(''):'';$('aniHow').hidden=!(e&&e.how);
   $('ani').hidden=false;aniT0=performance.now();cancelAnimationFrame(aniRaf);aniStep()}
 function aniStep(){if(!aniK||$('ani').hidden)return;const ph=((performance.now()-aniT0)/2600)%1,u=ph<.5?ph*2:2-ph*2,t=u*u*(3-2*u);
@@ -2711,7 +2801,7 @@ function renderRd(){const r=rtGet(rdId);if(!r){setTab('rt');return}const mine=(C
    ${r.d?`<p class="lede" style="margin:10px 0 14px">${escH(r.d)}</p>`:''}
    ${backDay!=null?`<p class="planon"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>${bkTxt(backDay)} 기록: 아래에서 그날 한 운동의 '시작'을 누르세요.</p>`:(CU().plan||{}).rid===r.id?`<p class="planon">이번 주 루틴으로 정해 두었어요. 홈의 '오늘의 루틴'에서 다음 운동이 이어집니다.</p>`:`<button type="button" class="btn pri big" id="rdPlan" style="margin:0 0 6px">이번 주 이 루틴 해 보기</button><p class="note" style="margin:0 0 14px">첫 운동을 바로 시작하고, 홈의 '오늘의 루틴'에 다음 운동이 차례로 나와요.</p>`}
    ${r.days.map((d,di)=>`<div class="card"><div class="chd"><b>${r.days.length>1?escH(d.n):'운동 목록'}</b><span>${d.it.length}개</span></div>
-     ${d.it.map(([k,ns,nr])=>`<div class="rdi">${exPic(k)}<div><b>${escH(LIBN(k))}</b><span>${ns}세트 × ${nr}회${LIBP(k)?', '+REG[LIBP(k)].n:''}</span></div>${canAna(k)?'<em>📷 분석</em>':''}</div>`).join('')}
+     ${d.it.map(([k,ns,nr])=>`<div class="rdi">${exPic(k)}<div><b>${escH(LIBN(k))}</b><span>${ns}세트 × ${nr}회${partN(k)?', '+partN(k):''}</span></div>${canAna(k)?'<em>📷 분석</em>':''}</div>`).join('')}
      <button type="button" class="btn pri big" data-start="${r.id}" data-day="${di}" style="margin-top:10px">${r.days.length>1?escH(d.n)+' ':''}시작</button></div>`).join('')}
    <div class="btns">${mine?`<button class="btn" type="button" data-edit="${r.id}">고치기</button>`:`<button class="btn" type="button" data-copy="${r.id}">내 루틴으로 복사해 고치기</button>`}<button class="btn" type="button" id="rdBack">목록으로</button></div>`;
   const sec=$('rdBody');if($('rdPlan'))$('rdPlan').onclick=()=>planSet(r.id);sec.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>woStart(b.dataset.start,+b.dataset.day));
@@ -2725,16 +2815,15 @@ const libOpts=()=>`<option value="">운동 고르기</option><optgroup label="�
 function renderRe(){if(!RE){setTab('rt');return}$('reName').value=RE.n;$('reDel').hidden=reIsNew;
   $('reDays').innerHTML=RE.days.map((d,di)=>`<div class="reday"><div class="rdh"><input data-dn="${di}" value="${escH(d.n)}" maxlength="15" aria-label="날 이름">${RE.days.length>1?`<button type="button" data-dd="${di}" aria-label="이 날 지우기">✕</button>`:''}</div>
     <div class="reit" style="font-size:12px;color:var(--mute)"><span>운동</span><span>세트</span><span>횟수</span><span></span></div>
-    ${d.it.map((it,ii)=>`<div class="reit"><span class="reN">${exPic(it[0])}${escH(LIBN(it[0]))}</span><input type="number" inputmode="numeric" min="1" max="10" value="${it[1]}" data-s="${di},${ii}" aria-label="세트"><input type="number" inputmode="numeric" min="1" max="50" value="${it[2]}" data-r="${di},${ii}" aria-label="횟수"><span class="ops"><button type="button" data-up="${di},${ii}" aria-label="위로">↑</button><button type="button" data-dn2="${di},${ii}" aria-label="아래로">↓</button><button type="button" data-rm="${di},${ii}" aria-label="빼기">✕</button></span></div>`).join('')}
+    ${d.it.map((it,ii)=>`<div class="reit" data-i="${ii}"><span class="reN">${exPic(it[0])}${escH(LIBN(it[0]))}</span><input type="number" inputmode="numeric" min="1" max="10" value="${it[1]}" data-s="${di},${ii}" aria-label="세트"><input type="number" inputmode="numeric" min="1" max="50" value="${it[2]}" data-r="${di},${ii}" aria-label="횟수"><span class="ops"><button type="button" class="hdl" aria-label="끌어서 순서 바꾸기">≡</button><button type="button" data-rm="${di},${ii}" aria-label="빼기">✕</button></span></div>`).join('')}
     <button type="button" class="wadd" data-addp="${di}">+ 운동 추가</button></div>`).join('');
   const W=$('reDays'),ix=v=>v.split(',').map(Number);
   W.querySelectorAll('[data-dn]').forEach(e=>e.onchange=()=>{RE.days[+e.dataset.dn].n=e.value.trim()||'하루'});
   W.querySelectorAll('[data-s]').forEach(e=>e.onchange=()=>{const[a,b]=ix(e.dataset.s);RE.days[a].it[b][1]=Math.max(1,Math.min(10,+e.value||1))});
   W.querySelectorAll('[data-r]').forEach(e=>e.onchange=()=>{const[a,b]=ix(e.dataset.r);RE.days[a].it[b][2]=Math.max(1,Math.min(50,+e.value||1))});
-  W.querySelectorAll('[data-up]').forEach(e=>e.onclick=()=>{const[a,b]=ix(e.dataset.up);if(b>0){const L=RE.days[a].it;[L[b-1],L[b]]=[L[b],L[b-1]];renderRe()}});
+  W.querySelectorAll('.reday').forEach((D,di)=>dragSort(D,'.reit[data-i]',(f,t)=>{const L=RE.days[di].it;L.splice(t,0,L.splice(f,1)[0]);renderRe()}));
   W.querySelectorAll('[data-rm]').forEach(e=>e.onclick=()=>{const[a,b]=ix(e.dataset.rm);RE.days[a].it.splice(b,1);renderRe()});
   W.querySelectorAll('[data-dd]').forEach(e=>e.onclick=()=>{RE.days.splice(+e.dataset.dd,1);renderRe()});
-  W.querySelectorAll('[data-dn2]').forEach(e=>e.onclick=()=>{const[a,b]=ix(e.dataset.dn2),L=RE.days[a].it;if(b<L.length-1){[L[b+1],L[b]]=[L[b],L[b+1]];renderRe()}});
   W.querySelectorAll('[data-addp]').forEach(e=>e.onclick=()=>openPicker(k=>{RE.days[+e.dataset.addp].it.push([k,3,10]);renderRe()}))}
 $('reName').onchange=()=>{if(RE)RE.n=$('reName').value.trim().slice(0,30)||'내 루틴'};
 $('reAddDay').onclick=()=>{RE.days.push({n:(RE.days.length+1)+'일차',it:[]});renderRe()};
@@ -2757,7 +2846,7 @@ function renderRw(){setTimeout(()=>{popKey=null},0);const w=CU().wo;if(!w){setTa
   const done=w.items.reduce((a,i)=>a+i.sets.filter(s=>s.done).length,0),all=w.items.reduce((a,i)=>a+i.sets.length,0);
   $('rwSub').textContent=w.back?`${bkTxt(w.back)} 기록, 세트 ${done}/${all}`:`${fmtT(woEl(w)/1000)} 운동${w.pz?' (멈춤)':''}, 세트 ${done}/${all}`;woState();
   $('rwList').innerHTML=w.items.map((it,ii)=>{const L=lastOf(it.ex);
-    return `<div class="wex"><div class="wh">${exPic(it.ex)}<b>${escH(LIBN(it.ex))}</b><span>${canAna(it.ex)?`<button type="button" data-ana="${ii}">자세 분석</button>`:''}<button type="button" class="x" data-mv="${ii},-1" aria-label="위로" ${ii?'':'disabled'}>↑</button><button type="button" class="x" data-mv="${ii},1" aria-label="아래로" ${ii<w.items.length-1?'':'disabled'}>↓</button><button type="button" class="x sw" data-swap="${ii}" aria-label="같은 부위 다른 운동으로 바꾸기">⇄</button><button type="button" class="x" data-rmx="${ii}" aria-label="이 운동 빼기">✕</button></span></div>
+    return `<div class="wex"><div class="wh">${exPic(it.ex)}<b>${escH(LIBN(it.ex))}</b><span>${canAna(it.ex)?`<button type="button" data-ana="${ii}">자세 분석</button>`:''}${w.items.length>1?`<button type="button" class="x" data-ord aria-label="운동 순서 바꾸기">≡</button>`:''}<button type="button" class="x sw" data-swap="${ii}" aria-label="같은 부위 다른 운동으로 바꾸기">⇄</button><button type="button" class="x" data-rmx="${ii}" aria-label="이 운동 빼기">✕</button></span></div>
     <p class="wn">목표 ${it.sets.length}세트 × ${it.goal}회${L?', 지난번 '+L.map(s=>s.kg+'kg×'+s.reps).join(' '):''}</p>
     <div class="srow hd"><span>세트</span><span>지난번</span><span>kg</span><span>회</span><span></span></div>
     ${it.sets.map((s,si)=>`<div class="srow${s.done?' done':''}${s.w?' wu':''}${s.done&&popKey===ii+','+si?' pop':''}"><span class="num">${s.w?'W':si+1-it.sets.filter(x=>x.w).length}</span><span class="prev">${(()=>{const j=si-it.sets.filter(x=>x.w).length;return !s.w&&L&&L[j]?L[j].kg+'×'+L[j].reps:'-'})()}</span><input type="number" inputmode="decimal" min="0" max="500" step="0.5" value="${s.kg}" data-kg="${ii},${si}" aria-label="${si+1}세트 무게"><input type="number" inputmode="numeric" min="0" max="100" value="${s.reps}" data-rp="${ii},${si}" aria-label="${si+1}세트 횟수"><button type="button" data-ok="${ii},${si}" aria-label="${si+1}세트 완료" aria-pressed="${s.done}">✓</button></div>${s.ana&&histById(s.ana)?`<button type="button" class="wana" data-hv="${s.ana}">📷 ${si+1}세트 자세 분석: ${anaLine(histById(s.ana))} 〉</button>`:''}`).join('')}
@@ -2784,7 +2873,7 @@ function renderRw(){setTimeout(()=>{popKey=null},0);const w=CU().wo;if(!w){setTa
   W.querySelectorAll('[data-sug]').forEach(e=>e.onclick=()=>{const[a,kg]=e.dataset.sug.split(',').map(Number),it=w.items[a];it.sets.forEach(x=>{if(!x.done&&!x.w)x.kg=kg});saveUsers();renderRw()});
   W.querySelectorAll('[data-nosug]').forEach(e=>e.onclick=()=>{const it=w.items[+e.dataset.nosug];it.nosug=it.sets.filter(x=>!x.w&&x.done).length;saveUsers();renderRw()});
   W.querySelectorAll('[data-addset]').forEach(e=>e.onclick=()=>{const it=w.items[+e.dataset.addset],l=it.sets[it.sets.length-1];it.sets.push({kg:l?l.kg:'',reps:l?l.reps:it.goal,done:false});saveUsers();const y=scrollY;renderRw();scrollTo(0,y)});
-  W.querySelectorAll('[data-mv]').forEach(e=>e.onclick=()=>{const[a,d]=ix(e.dataset.mv),b=a+d;if(b<0||b>=w.items.length)return;[w.items[a],w.items[b]]=[w.items[b],w.items[a]];saveUsers();renderRw()});
+  W.querySelectorAll('[data-ord]').forEach(e=>e.onclick=openOrd);
   W.querySelectorAll('[data-rmx]').forEach(e=>e.onclick=()=>{if(!confirm(LIBN(w.items[+e.dataset.rmx].ex)+'을(를) 오늘 운동에서 뺄까요?'))return;w.items.splice(+e.dataset.rmx,1);saveUsers();renderRw()});
   W.querySelectorAll('[data-ana]').forEach(e=>e.onclick=()=>{woAna=+e.dataset.ana;setExercise(w.items[woAna].ex);setTab('an')});
   W.querySelectorAll('[data-hv]').forEach(e=>e.onclick=()=>openAna(e.dataset.hv))}
@@ -2901,38 +2990,72 @@ const bkTxt=t=>{const d=new Date(t);return `${d.getMonth()+1}월 ${d.getDate()}�
 function woState(){const w=CU().wo,el=$('rwState');if(!el||!w)return;if(w.back){el.className='wostate pz';el.innerHTML=`<svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><b>${bkTxt(w.back)} 운동을 기록하는 중이에요</b>`;return}el.className='wostate'+(w.pz?' pz':'');
   el.innerHTML=w.pz?`<i class="dot"></i><b>잠시 멈춤</b><button type="button" id="rwRes">이어서 하기</button>`:`<i class="dot"></i><b>운동 중</b><button type="button" id="rwPz">잠시 멈춤</button>`;
   if($('rwRes'))$('rwRes').onclick=woResume;if($('rwPz'))$('rwPz').onclick=()=>woPause(false)}
-// leaving the app during a rest or the stopwatch is part of the workout: keep everything running and show the rest outside the app.
+// leaving the app during a rest or the stopwatch is part of the workout: keep everything running. No notice on leaving (Jin: a notice that
+// does not count down is just noise); only one notice when the rest is over, saying which set is next.
 // leaving with nothing running still pauses the workout clock.
 const timerOn=()=>!!((restEnd&&restLeft==null&&restEnd>1)||swT0);
-function onLeave(){if(timerOn()){restNote();return}woPause(true)}
+function onLeave(){if(timerOn())return;woPause(true)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)onLeave();else restNoteClose()});
 window.addEventListener('pagehide',onLeave);
 // a notice on the lock screen and notification list: the browser cannot count down outside the app, so it says when the rest ends
 async function notif(title,body){try{if(!('Notification' in window)||Notification.permission!=='granted'||!navigator.serviceWorker)return;const r=await navigator.serviceWorker.ready;await r.showNotification(title,{body,tag:'rest',renotify:true,icon:'icon-192.png',badge:'icon-192.png',vibrate:[200,100,200]})}catch(e){}}
-function restNote(){const w=CU().wo;if(swT0){notif('스톱워치가 계속 돌아가요',`${w?w.name+', ':''}앱으로 돌아오면 이어서 볼 수 있어요`);return}
-  const d=new Date(restEnd),hm=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
-  notif(`쉬는 시간 ${fmtT(Math.ceil((restEnd-Date.now())/1000))} 남음`,`${hm}에 끝나요${w?'. 다음: '+nextSetTxt(w):''}`)}
 async function restNoteClose(){try{const r=await navigator.serviceWorker.ready;(await r.getNotifications({tag:'rest'})).forEach(n=>n.close())}catch(e){}}
-function nextSetTxt(w){for(const it of w.items){const i=it.sets.findIndex(s=>!s.done);if(i>=0)return `${LIBN(it.ex)} ${i+1}세트`}return '마무리'}
+function nextSetTxt(w,full){for(const it of w.items){const i=it.sets.findIndex(s=>!s.done&&!s.w);if(i>=0){const s=it.sets[i];return `${LIBN(it.ex)} ${i+1-it.sets.filter((x,j)=>j<i&&x.w).length}세트${full&&s.kg?` ${s.kg}kg × ${s.reps}`:full&&s.reps?` ${s.reps}회`:''}`}}return '마무리'}
 // ask once, from a tap (✓ on a set), so the rest can show outside the app
 function askNotif(){try{if('Notification' in window&&Notification.permission==='default'&&store.get('notifAsk')!=='1'){store.set('notifAsk','1');Notification.requestPermission().catch(()=>{})}}catch(e){}}
 // ---------- rest timer and the "운동 중" bar ----------
-let restEnd=0,restLeft=null,swT0=0,swAcc=0;  // countdown end, seconds left while paused, stopwatch start and paused total
-function restStart(sec){swT0=0;swAcc=0;restLeft=null;restEnd=Date.now()+sec*1000;$('restL').textContent='쉬는 시간';$('restPlus').hidden=false;$('restPause').textContent='멈춤';$('rest').hidden=false;woTick()}
-function restStop(){restEnd=0;restLeft=null;swT0=0;swAcc=0;$('rest').hidden=true}
-function swStart(){restEnd=0;restLeft=null;swAcc=0;swT0=Date.now();$('restL').textContent='스톱워치';$('restPlus').hidden=true;$('restPause').textContent='멈춤';$('rest').hidden=false;woTick()}
+let restEnd=0,restLeft=null,swT0=0,swAcc=0,restTot=90;  // countdown end, seconds left while paused, stopwatch start and paused total
+function restStart(sec){swT0=0;swAcc=0;restLeft=null;restTot=sec;restEnd=Date.now()+sec*1000;$('rest').classList.remove('end');$('restL').textContent='쉬는 시간';$('restPlus').hidden=false;$('restMinus').hidden=false;$('restPause').textContent='멈춤';$('rest').hidden=false;woTick()}
+function restStop(){restEnd=0;restLeft=null;swT0=0;swAcc=0;$('rest').hidden=true;$('rest').classList.remove('end')}
+function restMini(on){$('rest').classList.toggle('mini',on);store.set('restMini',on?'1':'')}
+restMini(store.get('restMini')==='1');$('restMin').onclick=()=>restMini(!$('rest').classList.contains('mini'));
+function swStart(){restEnd=0;restLeft=null;swAcc=0;swT0=Date.now();$('restL').textContent='스톱워치';$('restNx').textContent='';$('restPlus').hidden=true;$('restMinus').hidden=true;$('rest').classList.remove('end');$('restPause').textContent='멈춤';$('rest').hidden=false;woTick()}
 const swOn=()=>swT0||swAcc,swSec=()=>(swAcc+(swT0?Date.now()-swT0:0))/1000;
-$('restPlus').onclick=()=>{if(restLeft!=null)restLeft+=30;else restEnd+=30000;woTick()};$('restSkip').onclick=restStop;$('rwSw').onclick=swStart;
+$('restPlus').onclick=()=>{restTot+=30;if(restLeft!=null)restLeft+=30;else restEnd+=30000;woTick()};
+$('restMinus').onclick=()=>{if(restLeft!=null)restLeft=Math.max(1,restLeft-15);else restEnd=Math.max(Date.now()+1000,restEnd-15000);woTick()};$('restSkip').onclick=restStop;$('rwSw').onclick=swStart;
 $('restPause').onclick=()=>{if(swOn()){if(swT0){swAcc+=Date.now()-swT0;swT0=0;$('restPause').textContent='계속'}else{swT0=Date.now();$('restPause').textContent='멈춤'}}
   else if(restLeft==null){restLeft=Math.max(0,(restEnd-Date.now())/1000);restEnd=1;$('restPause').textContent='계속'}else{restEnd=Date.now()+restLeft*1000;restLeft=null;$('restPause').textContent='멈춤'}woTick()};
 function woTick(){const w=CU().wo;
   if(swOn())$('restT').textContent=fmtT(swSec());
   else if(restLeft!=null)$('restT').textContent=fmtT(Math.ceil(restLeft));
-  else if(restEnd){const left=(restEnd-Date.now())/1000;if(left<=0){restStop();if(document.hidden)notif('쉬는 시간 끝','다음 세트를 시작하세요');try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{say('쉬는 시간 끝')}catch(e){}}else $('restT').textContent=fmtT(Math.ceil(left))}
+  else if(restEnd){const left=(restEnd-Date.now())/1000;if(left<=0)restDone(w);else $('restT').textContent=fmtT(Math.ceil(left))}
+  if(!$('rest').hidden){const arc=$('restArc'),sw=swOn();let f=sw?(swSec()%60)/60:restLeft!=null?restLeft/restTot:Math.max(0,(restEnd-Date.now())/1000)/restTot;arc.style.strokeDashoffset=String(100-Math.min(1,f)*100);
+    if(!sw&&w)$('restNx').textContent='다음: '+nextSetTxt(w,1)}
   const showBar=!!w&&curTab!=='rw'&&curTab!=='goal'&&$('rest').hidden&&!(woAna!=null&&FLOW.includes(curTab));$('wobar').hidden=!showBar;
   if(showBar)$('wobar').textContent=w.back?`${bkTxt(w.back)} 기록 중: ${w.name} 〉 돌아가기`:w.pz?`잠시 멈춘 운동: ${w.name} 〉 이어서 하기`:`운동 중: ${w.name}, ${fmtT(woEl(w)/1000)} 〉 돌아가기`;
   if(w&&curTab==='rw'){const done=w.items.reduce((a,i)=>a+i.sets.filter(s=>s.done).length,0),all=w.items.reduce((a,i)=>a+i.sets.length,0);$('rwSub').textContent=w.back?`${bkTxt(w.back)} 기록, 세트 ${done}/${all}`:`${fmtT(woEl(w)/1000)} 운동${w.pz?' (멈춤)':''}, 세트 ${done}/${all}`}}
 $('wobar').onclick=()=>{setTab('rw');woResume()};
+// rest over: show "next set" for a moment, buzz and speak; one notice if the app is in the background
+function restDone(w){const nx=w?nextSetTxt(w,1):'';restEnd=0;restLeft=null;$('restT').textContent='0:00';$('restL').textContent='쉬는 시간 끝';$('restArc').style.strokeDashoffset='100';$('rest').classList.add('end');
+  if(document.hidden)notif('다음 세트 할 시간이에요',nx&&nx!=='마무리'?nx:'운동을 이어서 하세요');
+  try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{say('다음 세트 할 시간이에요')}catch(e){}
+  setTimeout(()=>{if(!restEnd&&!swOn()&&$('rest').classList.contains('end'))restStop()},6000)}
+// ---------- drag to reorder: press the ≡ handle and slide; the others glide aside ----------
+function dragSort(box,rowSel,onDrop){
+  box.querySelectorAll(rowSel+' .hdl').forEach(h=>h.onpointerdown=ev=>{
+    const rows=[...box.querySelectorAll(rowSel)],row=h.closest(rowSel),from=rows.indexOf(row);if(from<0)return;
+    ev.preventDefault();try{h.setPointerCapture(ev.pointerId)}catch(e){}
+    const R=rows.map(r=>r.getBoundingClientRect()),gap=rows.length>1?Math.max(0,R[1].top-R[0].bottom):6,step=R[from].height+gap,y0=ev.clientY,sc=box.closest('.box'),pos=()=>sc?sc.scrollTop:scrollY,sy0=pos();
+    let to=from,raf=0,lastY=y0;row.classList.add('dragging');rows.forEach(r=>{if(r!==row)r.classList.add('shift')});try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
+    const place=()=>{const dy=lastY-y0+(pos()-sy0),mid=R[from].top+R[from].height/2+dy;row.style.transform=`translateY(${dy}px) scale(1.02)`;
+      to=from;for(let i=0;i<rows.length;i++){const m=R[i].top+R[i].height/2;if(i<from&&mid<m){to=i;break}if(i>from&&mid>m)to=i}
+      rows.forEach((r,i)=>{if(r===row)return;const sh=from<to&&i>from&&i<=to?-step:from>to&&i<from&&i>=to?step:0;r.style.transform=sh?`translateY(${sh}px)`:''})};
+    const edge=()=>{const T=sc?sc.getBoundingClientRect():{top:0,bottom:innerHeight},e=lastY<T.top+70?-8:lastY>T.bottom-(sc?70:130)?8:0;if(e){const b=pos();sc?sc.scrollTop+=e:scrollBy(0,e);if(pos()!==b)place()}raf=requestAnimationFrame(edge)};raf=requestAnimationFrame(edge);
+    h.onpointermove=e=>{lastY=e.clientY;place()};
+    h.onpointerup=h.onpointercancel=()=>{cancelAnimationFrame(raf);h.onpointermove=h.onpointerup=h.onpointercancel=null;rows.forEach(r=>{r.classList.remove('dragging','shift');r.style.transform=''});if(to!==from)onDrop(from,to)}})}
+// workout screen: a short list sheet for the order, so big set tables don't have to be dragged around
+function openOrd(){const w=CU().wo;if(!w)return;let m=$('ordm');if(!m){m=document.createElement('div');m.id='ordm';m.className='ordm';m.innerHTML='<div class="box" role="dialog" aria-label="운동 순서"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><b style="font-size:18px">운동 순서</b><button type="button" class="btn pri" id="ordOk" style="flex:none;width:auto;padding:8px 18px;margin:0">완료</button></div><p class="note" style="margin:4px 0 12px">오른쪽 ≡를 누른 채로 위아래로 옮기세요.</p><div id="ordL"></div></div>';document.body.appendChild(m);
+    m.onclick=e=>{if(e.target===m)closeOrd()};$('ordOk').onclick=closeOrd}
+  const draw=()=>{$('ordL').innerHTML=w.items.map((it,i)=>{const d=it.sets.filter(s=>s.done&&!s.w).length,n=it.sets.filter(s=>!s.w).length;return `<div class="orow" data-i="${i}">${exPic(it.ex)}<b>${escH(LIBN(it.ex))}<br><small>${d}/${n}세트${d===n&&n?' 끝':''}</small></b><button type="button" class="hdl" aria-label="끌어서 순서 바꾸기">≡</button></div>`}).join('');
+    dragSort($('ordL'),'.orow',(f,t)=>{w.items.splice(t,0,w.items.splice(f,1)[0]);saveUsers();draw()})};
+  draw();m.hidden=false}
+function closeOrd(){$('ordm').hidden=true;renderRw()}
+// iPhone: while the keyboard is up, fixed bars (tab bar, rest widget) ride up into the page and can stay stuck mid-screen after it closes.
+// Hide them while typing, and nudge the page once the keyboard is gone so they come back to the bottom.
+(()=>{const H=document.documentElement,typing=t=>t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea');
+  document.addEventListener('focusin',e=>{if(typing(e.target))H.classList.add('kb')});
+  document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing(document.activeElement)){H.classList.remove('kb');scrollTo(scrollX,scrollY)}},120));
+  const vv=window.visualViewport;if(vv)vv.addEventListener('resize',()=>{if(vv.height>innerHeight*.85&&!typing(document.activeElement))H.classList.remove('kb')})})();
 $('rwList').addEventListener('click',()=>woResume(),true);$('rwList').addEventListener('focusin',()=>woResume());setInterval(woTick,1000);
 
 // ---------- "이렇게 두면 돼요": three ways to set the phone, drawn to scale (lifter 170cm = 100px) ----------
